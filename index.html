@@ -369,6 +369,19 @@
         border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 700; min-height: 36px;
       }
       .dialog .due-hint { margin: 6px 0 0; font-size: 14px; color: var(--dim); }
+      /* Recommence (completed reminders only): pick a new time and the
+         reminder moves back to Upcoming, counting down from now. */
+      .recommence-box { margin-top: 16px; border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+      .recommence-title { display: flex; align-items: center; gap: 6px; font-size: 16px; }
+      .recommence-copy { margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--dim); }
+      .recommence-box .chips-row { margin-top: 12px; }
+      .recommence-btn {
+        margin-top: 14px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+        border: 0; border-radius: 999px; color: #fff;
+        background-image: linear-gradient(180deg, var(--accent-start), var(--accent-end));
+        box-shadow: 0 4px 10px rgba(60,40,110,0.25);
+        padding: 13px; font-size: 16px; font-weight: 700;
+      }
       .meta {
         margin: 16px 0 0; border-top: 1px solid var(--border); padding-top: 12px;
         display: flex; flex-direction: column; gap: 6px; font-size: 14px;
@@ -741,6 +754,25 @@
         if (selectedId === id) closeDetail();
         render();
       }
+      /* Recommence a completed reminder: back to Upcoming counting
+         down from now, keeping its (possibly just-edited) title and
+         subtext. It leaves Completed, and the snooze tally starts
+         fresh for the new run. */
+      function recommenceReminder(id, title, note, minutes) {
+        var r = reminders.find(function (x) { return x.id === id; });
+        if (!r || r.status !== "done") return;
+        r.title = title;
+        r.note = note || null;
+        r.status = "pending";
+        r.completedAt = null;
+        r.dueAt = Date.now() + minutes * 60000;
+        r.snoozeCount = 0;
+        r.createdAt = Date.now();
+        notifiedIds.delete(r.id);
+        actionError = "";
+        if (selectedId === id) closeDetail();
+        render();
+      }
       function deleteReminder(id) {
         reminders = reminders.filter(function (x) { return x.id !== id; });
         actionError = "";
@@ -1089,7 +1121,19 @@
                   }).join("") +
                 "</div>" +
                 '<p class="due-hint" id="detail-due-hint"></p>'
-              : "") +
+              :
+                '<div class="recommence-box">' +
+                  '<strong class="recommence-title">' + icon("history", "icon-sm") + " Recommence</strong>" +
+                  '<p class="recommence-copy">Start this reminder again. Pick a new time and it moves back to Upcoming, counting down from now.</p>' +
+                  '<div class="chips-row" role="group" aria-label="Recommence in">' +
+                    '<div class="chips" id="recommence-chips"></div>' +
+                    '<input id="recommence-custom" class="custom-input tabular" type="number" inputmode="numeric" min="1" max="1440" placeholder="Custom" aria-label="Custom minutes to recommence in" />' +
+                    '<span class="unit">min</span>' +
+                  "</div>" +
+                  '<button type="button" class="recommence-btn" id="detail-recommence">' + icon("history", "icon-sm") +
+                    '<span id="recommence-btn-label">Start again in 10m</span></button>' +
+                "</div>"
+              ) +
               '<dl class="meta">' +
                 '<div class="row"><dt>Due</dt><dd>' + esc(formatStamp(r.dueAt)) + "</dd></div>" +
                 '<div class="row"><dt>Set</dt><dd>' + esc(formatStamp(r.createdAt)) + "</dd></div>" +
@@ -1161,6 +1205,48 @@
           els.modalSlot.querySelector("#detail-title").addEventListener("input", liveRecolour);
           els.modalSlot.querySelector("#detail-note").addEventListener("input", liveRecolour);
           updateHint();
+        } else {
+          /* Completed: wire up the Recommence time picker — the usual
+             preset chips plus Custom, same as the main form. */
+          var recommenceMinutes = 10;
+          var rChips = els.modalSlot.querySelector("#recommence-chips");
+          var rCustom = els.modalSlot.querySelector("#recommence-custom");
+          var rLabel = els.modalSlot.querySelector("#recommence-btn-label");
+          var renderRecommenceChips = function () {
+            var customActive = rCustom.value.trim() !== "";
+            rChips.innerHTML = PRESETS.map(function (p) {
+              var selected = !customActive && recommenceMinutes === p;
+              return '<button type="button" class="chip tabular" data-recommence-preset="' + p + '" aria-pressed="' + selected + '">' + p + "m</button>";
+            }).join("");
+            rCustom.classList.toggle("active", customActive);
+            var chosen = customActive ? Number(rCustom.value) : recommenceMinutes;
+            rLabel.textContent = Number.isInteger(chosen) && chosen >= 1 && chosen <= 1440
+              ? "Start again in " + chosen + "m"
+              : "Start again";
+          };
+          rChips.addEventListener("click", function (event) {
+            var btn = event.target.closest("[data-recommence-preset]");
+            if (!btn) return;
+            recommenceMinutes = Number(btn.getAttribute("data-recommence-preset"));
+            rCustom.value = "";
+            renderRecommenceChips();
+          });
+          rCustom.addEventListener("input", renderRecommenceChips);
+          renderRecommenceChips();
+          els.modalSlot.querySelector("#detail-recommence").addEventListener("click", function () {
+            var t = els.modalSlot.querySelector("#detail-title").value.trim();
+            var n = els.modalSlot.querySelector("#detail-note").value.trim();
+            var err = els.modalSlot.querySelector("#detail-error");
+            var chosen = rCustom.value.trim() ? Number(rCustom.value) : recommenceMinutes;
+            if (!t) { err.textContent = "Give the reminder a title first."; err.hidden = false; return; }
+            if (!Number.isInteger(chosen) || chosen < 1 || chosen > 1440) {
+              err.textContent = "Pick a time, or enter custom minutes between 1 and 1440.";
+              err.hidden = false;
+              rCustom.focus();
+              return;
+            }
+            recommenceReminder(r.id, t, n, chosen);
+          });
         }
       }
       function detailStatusLine(r, now) {

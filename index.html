@@ -11,20 +11,21 @@
          Edge then drops its own app title bar (icon, app name, search,
          … menu) and this page's unified top bar moves up into that
          title-bar area instead (see the --topbar-* rules in the CSS),
-         leaving only the system's minimise / maximise / close at the
-         far right. Where the overlay isn't available it falls back to
-         standalone, and the same top bar sits in the page as normal.
-         The top bar is unified and reads as one clean bar: ONLY the
-         "Instant Reminders" title text on the left is a window drag
-         region (app-region: drag) — never the whole bar — and the
-         Settings / Help / moon-sun buttons sit directly on the bar
-         on the right, with no grey pill, background, border or shadow
-         around them. The controls container and every button in it
-         are app-region: no-drag with pointer-events enabled, so Edge
-         never swallows their clicks as window drags. They are joined
-         by the app's own minimise / close whenever the overlay is
-         NOT active, since then there are no system window controls
-         beside them to duplicate. The
+         beside the system's search, …, minimise / maximise / close
+         at the far right. Where the overlay isn't available it falls
+         back to standalone, and the same slim toolbar sits at the
+         top of the page as normal. The toolbar holds only the three
+         tools — Settings, Help and the moon/sun toggle — styled to
+         match the native toolbar beside them: plain neutral icons,
+         no pill, background, border or shadow, the same size and
+         spacing as the system buttons. The bar background is the
+         window drag region (app-region: drag); the controls
+         container and every button in it are app-region: no-drag
+         with pointer-events enabled, so Edge never swallows their
+         clicks as window drags. The "Instant Reminders" title is
+         not in the bar at all — it is the big page heading below
+         the toolbar, above the Title field, where it has room to
+         be large. The
          title-bar area's colour comes from
          the theme-color meta below (and the manifest's theme_color),
          set to exactly the page background (--surface: white in light
@@ -63,22 +64,23 @@
       The manifest's display_override puts window-controls-overlay
       first (standalone as the fallback), with id "./index.html",
       scope "./", start_url "./index.html" and theme_color "#ffffff",
-      so the installed app has ONE top bar: this page's own, sitting
-      in the system title-bar area, with only the system's minimise /
-      maximise / close beside it. Then reinstall the app in Edge so it
+      so the installed app has ONE top bar: this page's slim
+      toolbar, sitting in the system title-bar area beside the
+      system's search, …, minimise / maximise / close. Then
+      reinstall the app in Edge so it
       picks the manifest up:
       open the site, choose ⋯ → Apps → Install Instant Reminders, and
       launch it from the installed app (Start menu / taskbar), not from
       a browser tab.
-      The top bar is unified and reads as one clean bar: ONLY the
-      "Instant Reminders" title text on the left is draggable, and
-      Settings, Help and a moon/sun dark-light toggle sit directly
-      on the bar on the right — no grey pill around them — plus
-      minimise and close whenever the window-controls overlay is
-      not active (a plain browser tab, or a browser without it), all
-      plain, with no red highlight on the close X. The controls and
-      every button in them are app-region: no-drag, so their clicks
-      are never swallowed as window drags. Reminders are kept in the page while it is open; keep the tab
+      The toolbar reads as one clean native bar: its background is
+      draggable, and Settings, Help and a moon/sun dark-light toggle
+      sit directly on it at the right as plain neutral toolbar
+      icons — no pill around them, matching the system buttons
+      beside them in colour, size and spacing, in light and dark
+      mode alike. The controls and every button in them are
+      app-region: no-drag, so their clicks are never swallowed as
+      window drags. Below the bar, "Instant Reminders" is a big
+      page heading above the Title field. Reminders are kept in the page while it is open; keep the tab
       (or installed app window) open and alarms, notifications and
       countdowns all run from here.
     -->
@@ -100,8 +102,8 @@
         document.documentElement.setAttribute("data-theme", theme);
         /* Window Controls Overlay: when the installed app's top bar
            lives in the system title-bar area, mark that before first
-           paint so the bar starts there (and the top bar's own minimise /
-           close start hidden) instead of flashing in the page first.
+           paint so the toolbar starts there instead of flashing in
+           the page first.
            The main script keeps this class in step afterwards. */
         if (navigator.windowControlsOverlay && navigator.windowControlsOverlay.visible) {
           document.documentElement.classList.add("wco-active");
@@ -145,6 +147,13 @@
         --wyong-tint: #f2ebfd;
         --wyong-chip: #7c3aed;
         --radius: 12px;
+        /* Top-bar tools match the native toolbar beside them:
+           neutral near-black icons on the page background, with
+           the same faint neutral hover Edge's buttons use — no
+           pill, grey panel, colour or gradient. */
+        --toolbar-fg: #262626;
+        --toolbar-hover: rgba(0, 0, 0, 0.06);
+        --toolbar-active: rgba(0, 0, 0, 0.10);
         /* In-app zoom factor (1 = 100%). Viewport-height sizes below
            divide by it, because dvh is measured before the page zoom
            is applied — without that, a zoomed-in pop-up would be
@@ -172,6 +181,11 @@
           --wyong: #a78bfa;
           --wyong-tint: #221836;
           --wyong-chip: #6d28d9;
+          /* Dark toolbar: near-white neutral icons, faint light
+             hover, matching Edge's dark title bar. */
+          --toolbar-fg: #f2f2f2;
+          --toolbar-hover: rgba(255, 255, 255, 0.08);
+          --toolbar-active: rgba(255, 255, 255, 0.13);
       }
 
       * { box-sizing: border-box; }
@@ -194,13 +208,18 @@
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
       /* The app fills its whole window edge to edge — no card on a
-         page. There is ONE top bar: this page's unified bar below.
-         In the installed app it sits in the system title-bar area
-         (window-controls-overlay, so Edge draws no bar of its own
-         above it); in a plain browser tab it sits at the top of the
-         sheet body as a normal in-page bar. Either way its colour is
-         --surface, matching the theme-color meta, so it blends in
-         with the page below it. */
+         page. At the very top is ONE slim toolbar row holding just
+         the three tools (Settings, Help, moon/sun) at the right.
+         In the installed app that row sits in the system title-bar
+         area (window-controls-overlay, so Edge draws no bar of its
+         own above it) and the tools land beside Edge's search, …,
+         minimise / maximise / close; in a plain browser tab the
+         same slim row sits at the top of the page. Either way its
+         colour is --surface, matching the theme-color meta, so it
+         blends in with the page below it. The "Instant Reminders"
+         title is NOT in the bar any more — it is the big page
+         heading below it (.page-heading), where it has room to be
+         large instead of being squeezed into the title bar. */
       .page { margin: 0; padding: 0; }
       .sheet {
         background: var(--surface);
@@ -210,71 +229,66 @@
       .sheet-body {
         width: 100%; max-width: 560px; margin: 0 auto; flex: 1;
         /* --sheet-top-pad is only set while the overlay is active:
-           the bar is then fixed in the title-bar area, out of the
-           flow, so the body pads down past it (see the overlay rules
-           after the narrow-window rules below). */
-        padding: var(--sheet-top-pad, 14px) 18px 24px;
+           the toolbar is then fixed in the title-bar area, out of
+           the flow, so the body pads down past it (see the overlay
+           rules below) and the heading starts below the bar. */
+        padding: var(--sheet-top-pad, 18px) 18px 24px;
+      }
+      @media (max-width: 480px) {
+        .sheet-body { padding: var(--sheet-top-pad, 18px) 14px 24px; }
       }
 
-      /* Unified top bar, one clean row: title on the left, and
-         Settings, Help, the moon/sun dark-light toggle, minimise
-         and close sitting directly on the bar on the right — no
-         grey pill, background, border or shadow around them, in
-         the overlay and in a plain tab alike. ONLY the title text
-         is a window drag region, so dragging it moves the installed
-         app window like a normal title bar; the header itself is
-         NOT a drag region, and the controls container and every
-         button in it are explicitly no-drag (below), so Edge never
-         swallows their clicks as drags.
+      /* Big page heading, between the toolbar and the Title field.
+         Noticeably bigger than the title was in the bar (36px in a
+         plain tab, 28px in the overlay): 48px, shrinking with the
+         window width so it stays on one line in the 560px column
+         and on phones. vw is measured before the in-app zoom, so
+         divide by it — the heading then tracks the zoomed layout
+         width instead of overflowing at large zoom sizes. It is a
+         plain heading, not a drag handle. */
+      .page-heading {
+        margin: 0; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em;
+        font-size: min(48px, calc(9vw / var(--app-zoom)));
+        color: var(--text);
+      }
+      .page-heading .purple { color: var(--accent); }
+
+      /* Slim toolbar row: only the three tools, pushed to the right
+         edge where Edge's own buttons sit. The bar background is
+         the window drag region (app-region: drag), so dragging the
+         empty bar moves the installed app window like a normal
+         title bar; the controls container and every button in it
+         are explicitly no-drag (below), so Edge never swallows
+         their clicks as drags.
          The --topbar-* variables are unset in a plain tab, so every
-         var() below falls back to the normal in-page bar. While the
-         window-controls overlay is active they are set (by the media
-         query and the .wco-active class further down) and the same
-         bar becomes fixed inside the system title-bar area instead —
-         no second bar is drawn, and none is left behind in the page. */
+         var() below falls back to the normal in-page toolbar.
+         While the window-controls overlay is active they are set
+         (by the media query and the .wco-active class further
+         down) and the same row becomes fixed inside the system
+         title-bar area instead — no second bar is drawn, and none
+         is left behind in the page. */
       header.top {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 10px; flex-wrap: nowrap;
+        display: flex; align-items: stretch; justify-content: flex-end;
+        flex-wrap: nowrap; flex-shrink: 0;
         position: var(--topbar-position, static);
         left: var(--topbar-left, auto);
         top: var(--topbar-top, auto);
-        width: var(--topbar-width, auto);
-        height: var(--topbar-height, auto);
+        width: var(--topbar-width, 100%);
+        height: var(--topbar-height, 40px);
         padding: var(--topbar-padding, 0);
-        background: var(--topbar-bg, transparent);
+        background: var(--topbar-bg, var(--surface));
         z-index: var(--topbar-z, auto);
-        /* Deliberately NO app-region here: making the whole bar a
-           drag region is what swallowed clicks on the buttons in
-           the installed Edge app. Only the title text (next rule)
-           drags the window. */
-      }
-      header.top h1 {
-        margin: 0; line-height: 1; font-weight: 800; letter-spacing: -0.03em;
-        white-space: nowrap; flex: 0 1 auto; min-width: 0;
-        overflow: hidden; text-overflow: ellipsis;
-        /* vw is measured before the in-app zoom, so divide by it: the
-           title then shrinks with the zoomed-in layout width instead
-           of pushing the controls off the side at large zoom sizes. In
-           the title-bar area --topbar-title-size takes over: still
-           noticeably bigger than the old 20px overlay title, sized
-           to fit the bar's height. */
-        font-size: var(--topbar-title-size, min(36px, calc(6.2vw / var(--app-zoom))));
+        -webkit-app-region: drag; app-region: drag;
         -webkit-user-select: none; user-select: none;
       }
-      /* The one and only drag region in the bar: the title text
-         itself, including its purple span. Nothing else in the
-         header may be app-region: drag. */
-      header.top h1, header.top h1 * {
-        -webkit-app-region: drag; app-region: drag;
-      }
-      header.top h1 .purple { color: var(--accent); }
-      /* The controls sit directly on the bar: no background, no
-         border, no shadow, no pill padding. The container and every
+      /* The tools sit directly on the bar: no pill, no background,
+         no border, no shadow, no gap — the same plain footprint as
+         the system buttons beside them. The container and every
          button in it are explicitly excluded from the drag region
          and kept clickable and on top, so no drag region or header
          layer can sit over them. */
       .top-controls {
-        display: flex; align-items: center; gap: 2px; flex-shrink: 0;
+        display: flex; align-items: stretch; gap: 0; flex-shrink: 0;
         padding: 0; border: 0; border-radius: 0;
         background: transparent; box-shadow: none;
         position: relative; z-index: 1; pointer-events: auto;
@@ -282,16 +296,16 @@
       }
       .top-btn {
         display: inline-flex; align-items: center; justify-content: center;
-        /* Plain tab: 34 x 48px. The 48px height is exactly the
-           footprint the old grey pill occupied (38px buttons + its
-           padding and border), so dropping the pill does not move,
-           shrink or scale anything below the bar; the buttons are a
-           touch narrower than the pill was, giving the bigger title
-           room beside them. In the title-bar area the overlay rules
-           below resize the buttons to match the system buttons
-           beside them. */
-        width: 34px; height: 48px; min-height: 48px; padding: 0;
-        border: 0; border-radius: 10px; background: transparent; color: var(--text);
+        /* 46px wide and the full height of the bar — the size and
+           spacing of Windows' caption buttons and Edge's toolbar
+           buttons beside them, in a plain tab and the overlay
+           alike (the overlay rules below only divide by the in-app
+           zoom and take the exact title-bar height). Square, like
+           the system buttons: no rounding, no background, neutral
+           toolbar colour in light and dark mode. */
+        width: 46px; height: 100%; min-height: 40px; padding: 0;
+        border: 0; border-radius: 0; background: transparent;
+        color: var(--toolbar-fg);
         position: relative; z-index: 1; pointer-events: auto;
         -webkit-app-region: no-drag; app-region: no-drag;
       }
@@ -301,120 +315,69 @@
         -webkit-app-region: no-drag; app-region: no-drag;
         pointer-events: none;
       }
-      /* While the overlay is active the system draws its own
-         minimise / maximise / close at the far right of the
-         title-bar area, right beside these buttons — so the bar's
-         own minimise and close hide rather than duplicate them
-         (--topbar-window-btn-display: none, set with the other
-         --topbar-* variables below). Settings, Help and the moon/sun
-         toggle stay. In a plain tab both buttons show as before. */
-      #minimise-btn, #close-btn {
-        display: var(--topbar-window-btn-display, inline-flex);
-      }
-      .top-btn:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
-      /* Only minimise gets a pressed highlight; the moon/sun toggle
-         stays plain in both modes, like the rest of the bar. */
-      #minimise-btn[aria-pressed="true"] {
-        background: color-mix(in srgb, var(--accent) 16%, transparent);
-        color: var(--accent);
-      }
-      /* Close is plain like every other button in the bar — no red
-         X, ring or hover highlight. */
-      /* Minimised: the app collapses to just its top bar. Tapping
-         minimise again brings everything back. */
-      body.minimised .sheet { min-height: 0; }
-      body.minimised .sheet-body > *:not(header.top) { display: none !important; }
-      /* Five buttons in the bar now, so narrow windows shrink them
-         (and, on phones, the title) a touch to keep the title and
-         controls on one row without squeezing either off. Heights
-         keep the old pill's footprint at each size, so the content
-         below the bar stays exactly where it was. */
-      @media (max-width: 560px) {
-        .top-btn { width: 34px; height: 44px; min-height: 44px; }
-      }
-      @media (max-width: 480px) {
-        .sheet-body { padding: var(--sheet-top-pad, 14px) 14px 24px; }
-        header.top h1 { font-size: calc(5.4vw / var(--app-zoom)); }
-        .top-btn { width: 32px; height: 42px; min-height: 42px; }
-        .top-btn .icon { width: 19px; height: 19px; }
-      }
-      @media (max-width: 400px) {
-        header.top { gap: 6px; }
-        .top-btn { width: 30px; height: 40px; min-height: 40px; }
-      }
-      @media (max-width: 340px) {
-        header.top { flex-wrap: wrap; row-gap: 10px; }
-        .top-controls { margin-left: auto; }
+      /* Small, fine-lined icons like Edge's own toolbar glyphs,
+         not the bolder 20px icons used in the page body. */
+      .top-btn .icon { width: 16px; height: 16px; stroke-width: 1.6; }
+      .top-btn:hover { background: var(--toolbar-hover); }
+      .top-btn:active { background: var(--toolbar-active); }
+      .top-btn:focus-visible {
+        outline: 1px solid var(--toolbar-fg); outline-offset: -4px;
       }
 
       /* --- Window Controls Overlay (installed app) ---
          When Edge / Chrome grants the overlay, the viewport extends
          into the system title-bar area and the browser draws no bar
-         of its own — only its minimise / maximise / close at the far
-         right. These variables move the unified top bar up into that
-         area: fixed at env(titlebar-area-x / -y), as wide and tall
-         as env(titlebar-area-width / -height) (the width already
-         stops short of the system window controls, so these buttons
-         land just left of them), with the title sized to fit the
-         bar's height, the buttons sized like the system buttons
-         beside them, and the bar's own minimise / close hidden.
-         The sheet body pads down past the bar so the form starts
-         below it, not underneath — top padding only: the 560px
-         column and its side padding are untouched, so the content
-         below is neither narrowed nor scaled by the overlay.
-         Titlebar sizes are divided by the in-app zoom because env() is measured before the page zoom
-         is applied — the same reason dvh is divided above.
-         The variables are set twice, by the display-mode media query
-         and by the .wco-active class the script toggles from
-         navigator.windowControlsOverlay, so the bar lands in the
-         title-bar area whichever signal a browser gives first; the
-         two lists must be kept in step. With neither signal (plain
-         browser tab, or no overlay support) nothing here applies and
-         the bar stays in the page with all five buttons. */
+         of its own — only its search, …, minimise / maximise /
+         close at the far right. These variables move the slim
+         toolbar up into that area: fixed at env(titlebar-area-x /
+         -y), as wide and tall as env(titlebar-area-width /
+         -height) (the width already stops short of the system
+         window controls, so the three tools land just left of
+         them, reading as one continuous native toolbar). The bar
+         background stays the drag region; the tools stay no-drag.
+         The sheet body pads down past the bar so the big heading
+         starts below it, not underneath — top padding only: the
+         560px column and its side padding are untouched, so the
+         content below is neither narrowed nor scaled by the
+         overlay. Titlebar sizes are divided by the in-app zoom
+         because env() is measured before the page zoom is applied
+         — the same reason dvh is divided above — and the buttons
+         divide too, because the system buttons beside them do not
+         grow with the page zoom.
+         The variables are set twice, by the display-mode media
+         query and by the .wco-active class the script toggles from
+         navigator.windowControlsOverlay, so the toolbar lands in
+         the title-bar area whichever signal a browser gives first;
+         the two lists must be kept in step. With neither signal
+         (plain browser tab, or no overlay support) nothing here
+         applies and the same slim toolbar stays in the page. */
       @media (display-mode: window-controls-overlay) {
         :root {
           --topbar-position: fixed;
           --topbar-left: calc(env(titlebar-area-x, 0px) / var(--app-zoom));
           --topbar-top: calc(env(titlebar-area-y, 0px) / var(--app-zoom));
           --topbar-width: calc(env(titlebar-area-width, 100%) / var(--app-zoom));
-          --topbar-height: calc(env(titlebar-area-height, 48px) / var(--app-zoom));
-          /* No right padding: the buttons sit flush against Edge's
-             own buttons, like one continuous bar. */
-          --topbar-padding: 0 0 0 12px;
+          --topbar-height: calc(env(titlebar-area-height, 40px) / var(--app-zoom));
+          /* No padding: the tools sit flush against Edge's own
+             buttons, like one continuous bar. */
+          --topbar-padding: 0;
           --topbar-bg: var(--surface);
           --topbar-z: 60;
-          /* Bigger title (was 20px): 28px, divided by the in-app
-             zoom so it stays that physical size in the fixed-height
-             title-bar area, and vw-capped so the full title still
-             fits beside the buttons in a narrow window. */
-          --topbar-title-size: min(calc(28px / var(--app-zoom)), calc(4.8vw / var(--app-zoom)));
-          --topbar-window-btn-display: none;
-          --sheet-top-pad: calc((env(titlebar-area-y, 0px) + env(titlebar-area-height, 48px)) / var(--app-zoom) + 14px);
+          --sheet-top-pad: calc((env(titlebar-area-y, 0px) + env(titlebar-area-height, 40px)) / var(--app-zoom) + 18px);
         }
-        /* One row only in the title-bar area, however narrow the
-           window — the title truncates instead of wrapping the
-           controls onto a second line the bar has no height for. */
         header.top { flex-wrap: nowrap; }
-        header.top h1 { font-size: var(--topbar-title-size); }
-        /* No pill, and explicitly no-drag + clickable in the
-           overlay too, on the container and on every button. */
+        /* Explicitly no-drag + clickable in the overlay too, on
+           the container and on every button. */
         .top-controls {
-          margin-left: 0; gap: 0;
+          gap: 0;
           background: transparent; border: 0; box-shadow: none;
           position: relative; z-index: 1; pointer-events: auto;
           -webkit-app-region: no-drag; app-region: no-drag;
         }
-        /* Same size and spacing as the system buttons beside them:
-           44px wide, the full height of the title-bar area, no gap
-           between them, square hover like Edge's own buttons. Sizes
-           divide by the in-app zoom because the system buttons do
-           not grow with the page zoom. This also overrides the
-           narrow-window button sizes above, which would otherwise
-           shrink them in a narrow installed window. */
         .top-btn {
-          width: calc(44px / var(--app-zoom));
-          height: calc(env(titlebar-area-height, 48px) / var(--app-zoom));
-          min-height: calc(env(titlebar-area-height, 48px) / var(--app-zoom));
+          width: calc(46px / var(--app-zoom));
+          height: 100%;
+          min-height: calc(env(titlebar-area-height, 40px) / var(--app-zoom));
           border-radius: 0;
           position: relative; z-index: 1; pointer-events: auto;
           -webkit-app-region: no-drag; app-region: no-drag;
@@ -424,8 +387,8 @@
           pointer-events: none;
         }
         .top-btn .icon {
-          width: calc(20px / var(--app-zoom));
-          height: calc(20px / var(--app-zoom));
+          width: calc(16px / var(--app-zoom));
+          height: calc(16px / var(--app-zoom));
         }
       }
       :root.wco-active {
@@ -433,41 +396,27 @@
         --topbar-left: calc(env(titlebar-area-x, 0px) / var(--app-zoom));
         --topbar-top: calc(env(titlebar-area-y, 0px) / var(--app-zoom));
         --topbar-width: calc(env(titlebar-area-width, 100%) / var(--app-zoom));
-        --topbar-height: calc(env(titlebar-area-height, 48px) / var(--app-zoom));
-        /* No right padding: the buttons sit flush against Edge's
-           own buttons, like one continuous bar. */
-        --topbar-padding: 0 0 0 12px;
+        --topbar-height: calc(env(titlebar-area-height, 40px) / var(--app-zoom));
+        /* No padding: the tools sit flush against Edge's own
+           buttons, like one continuous bar. */
+        --topbar-padding: 0;
         --topbar-bg: var(--surface);
         --topbar-z: 60;
-        /* Bigger title (was 20px): 28px, divided by the in-app
-           zoom so it stays that physical size in the fixed-height
-           title-bar area, and vw-capped so the full title still
-           fits beside the buttons in a narrow window. */
-        --topbar-title-size: min(calc(28px / var(--app-zoom)), calc(4.8vw / var(--app-zoom)));
-        --topbar-window-btn-display: none;
-        --sheet-top-pad: calc((env(titlebar-area-y, 0px) + env(titlebar-area-height, 48px)) / var(--app-zoom) + 14px);
+        --sheet-top-pad: calc((env(titlebar-area-y, 0px) + env(titlebar-area-height, 40px)) / var(--app-zoom) + 18px);
       }
       :root.wco-active header.top { flex-wrap: nowrap; }
-      :root.wco-active header.top h1 { font-size: var(--topbar-title-size); }
-      /* No pill, and explicitly no-drag + clickable in the overlay
-         too, on the container and on every button. */
+      /* Explicitly no-drag + clickable in the overlay too, on the
+         container and on every button. */
       :root.wco-active .top-controls {
-        margin-left: 0; gap: 0;
+        gap: 0;
         background: transparent; border: 0; box-shadow: none;
         position: relative; z-index: 1; pointer-events: auto;
         -webkit-app-region: no-drag; app-region: no-drag;
       }
-      /* Same size and spacing as the system buttons beside them:
-         44px wide, the full height of the title-bar area, no gap
-         between them, square hover like Edge's own buttons. Sizes
-         divide by the in-app zoom because the system buttons do not
-         grow with the page zoom. This also overrides the
-         narrow-window button sizes above, which would otherwise
-         shrink them in a narrow installed window. */
       :root.wco-active .top-btn {
-        width: calc(44px / var(--app-zoom));
-        height: calc(env(titlebar-area-height, 48px) / var(--app-zoom));
-        min-height: calc(env(titlebar-area-height, 48px) / var(--app-zoom));
+        width: calc(46px / var(--app-zoom));
+        height: 100%;
+        min-height: calc(env(titlebar-area-height, 40px) / var(--app-zoom));
         border-radius: 0;
         position: relative; z-index: 1; pointer-events: auto;
         -webkit-app-region: no-drag; app-region: no-drag;
@@ -477,8 +426,8 @@
         pointer-events: none;
       }
       :root.wco-active .top-btn .icon {
-        width: calc(20px / var(--app-zoom));
-        height: calc(20px / var(--app-zoom));
+        width: calc(16px / var(--app-zoom));
+        height: calc(16px / var(--app-zoom));
       }
       .icon { width: 20px; height: 20px; flex-shrink: 0; }
       .icon-silent { width: 25px; height: 25px; flex-shrink: 0; }
@@ -791,9 +740,7 @@
   <body>
     <main class="page">
       <div class="sheet">
-        <div class="sheet-body">
         <header class="top">
-          <h1 title="Drag to move the window">Instant <span class="purple">Reminders</span></h1>
           <div class="top-controls" role="group" aria-label="App controls">
             <button type="button" id="settings-btn" class="top-btn" aria-label="Settings" title="Settings">
               <span id="settings-icon" style="display:inline-flex"></span>
@@ -805,16 +752,10 @@
               aria-label="Switch to dark mode" title="Dark mode">
               <span id="theme-icon" style="display:inline-flex" aria-hidden="true"></span>
             </button>
-            <button type="button" id="minimise-btn" class="top-btn" aria-pressed="false"
-              aria-label="Minimise — collapse to the top bar" title="Minimise">
-              <span id="minimise-icon" style="display:inline-flex" aria-hidden="true"></span>
-            </button>
-            <button type="button" id="close-btn" class="top-btn" aria-label="Close" title="Close">
-              <span data-icon="x" style="display:inline-flex" aria-hidden="true"></span>
-            </button>
           </div>
         </header>
-        <div id="quit-hint-slot"></div>
+        <div class="sheet-body">
+        <h1 class="page-heading">Instant <span class="purple">Reminders</span></h1>
 
         <section aria-label="Set a new reminder" style="padding-top:16px">
           <label class="sr-only" for="reminder-title">Title</label>
@@ -964,7 +905,6 @@
       document.getElementById("theme-btn").addEventListener("click", toggleTheme);
       document.getElementById("settings-icon").innerHTML = icon("settings", "icon");
       document.getElementById("help-icon").innerHTML = icon("helpCircle", "icon");
-      document.getElementById("minimise-icon").innerHTML = icon("minus", "icon");
 
       /* ---------- helpers ---------- */
       function esc(s) {
@@ -1524,53 +1464,20 @@
       });
       renderTimeMode();
 
-      /* ---------- top bar: minimise / close ---------- */
-      var minimised = false;
-      var minimiseBtn = document.getElementById("minimise-btn");
-      var minimiseIcon = document.getElementById("minimise-icon");
-      function setMinimised(next) {
-        minimised = !!next;
-        document.body.classList.toggle("minimised", minimised);
-        minimiseBtn.setAttribute("aria-pressed", String(minimised));
-        minimiseBtn.setAttribute("aria-label", minimised
-          ? "Expand \u2014 show the reminders again"
-          : "Minimise \u2014 collapse to the top bar");
-        minimiseBtn.title = minimised ? "Expand" : "Minimise";
-        minimiseIcon.innerHTML = icon(minimised ? "plus" : "minus", "icon");
-      }
-      minimiseBtn.addEventListener("click", function () { setMinimised(!minimised); });
-      /* Close: ask the window to close. Browsers only allow that for
-         windows the page opened, so if we're still here a moment
-         later, show how to quit instead. */
-      document.getElementById("close-btn").addEventListener("click", function () {
-        try { window.close(); } catch (e) { /* fall through to the hint */ }
-        window.setTimeout(function () {
-          setMinimised(false);
-          var slot = document.getElementById("quit-hint-slot");
-          slot.innerHTML =
-            '<p class="note-bar" role="status"><span class="grow">The app can\u2019t close itself from in here \u2014 use the window\u2019s close button, or press Alt+F4 on Windows / Cmd+Q on a Mac.</span>' +
-            '<button type="button" class="dismiss" id="quit-hint-dismiss" aria-label="Dismiss">' + icon("x", "icon-sm") + "</button></p>";
-          document.getElementById("quit-hint-dismiss").addEventListener("click", function () {
-            slot.innerHTML = "";
-          });
-        }, 350);
-      });
       /* Window Controls Overlay: while it is visible, the CSS moves
-         the top bar into the system title-bar area and hides the
-         bar's minimise / close (the system draws its own beside
-         them). The display-mode media query does that on its
-         own; this class is the same signal from the script side, set
-         before first paint in the head and kept in step here if the
-         overlay appears or goes away (geometrychange fires when its
-         size or visibility changes). Collapsing to the top bar is
-         undone if the overlay takes over, since the button that
-         expands it again is hidden in that mode. In a plain tab
-         visible stays false and the full five-button bar shows. */
+         the slim toolbar into the system title-bar area, beside the
+         system's own search, …, minimise / maximise / close. The
+         display-mode media query does that on its own; this class
+         is the same signal from the script side, set before first
+         paint in the head and kept in step here if the overlay
+         appears or goes away (geometrychange fires when its size
+         or visibility changes). In a plain tab visible stays false
+         and the same slim toolbar sits at the top of the page,
+         with the big heading below it either way. */
       var windowControlsOverlay = navigator.windowControlsOverlay || null;
       function syncWindowControlsOverlay() {
         var active = !!(windowControlsOverlay && windowControlsOverlay.visible);
         document.documentElement.classList.toggle("wco-active", active);
-        if (active && minimised) setMinimised(false);
       }
       if (windowControlsOverlay) {
         syncWindowControlsOverlay();

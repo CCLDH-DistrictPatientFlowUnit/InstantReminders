@@ -18,7 +18,11 @@
          mode, #221f2a in dark mode) so the top bar blends in almost
          seamlessly with the website underneath it. The script keeps
          that meta in step when dark mode is toggled from the pill or Settings. -->
-    <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2ZmZmZmZiIsImRlc2NyaXB0aW9uIjoiUXVpY2sgY291bnRkb3duIHJlbWluZGVycyB3aXRoIFVwY29taW5nLCBBQ1RJT04gYW5kIENvbXBsZXRlZCBsaXN0cywgR29zZm9yZCAvIFd5b25nIGNvbG91ciBjb2RpbmcgYW5kIFdpbmRvd3Mgbm90aWZpY2F0aW9ucy4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImRpc3BsYXlfb3ZlcnJpZGUiOlsid2luZG93LWNvbnRyb2xzLW92ZXJsYXkiLCJzdGFuZGFsb25lIiwibWluaW1hbC11aSJdLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoibWFza2FibGUiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLW1hc2thYmxlLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJpZCI6Ii4uL2luZGV4Lmh0bWwiLCJuYW1lIjoiSW5zdGFudCBSZW1pbmRlcnMiLCJvcmllbnRhdGlvbiI6ImFueSIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6Ikluc3RhbnQgUmVtaW5kZXJzIiwic3RhcnRfdXJsIjoiLi4vaW5kZXguaHRtbCIsInRoZW1lX2NvbG9yIjoiI2ZmZmZmZiJ9" />
+    <!-- Plain link to the real manifest file that sits beside this page
+         in the GitHub repo root. Never inline it as a data: URI: an
+         embedded manifest's relative id / scope / start_url resolve
+         against the wrong base and send the installed app to a 404. -->
+    <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" id="theme-color-meta" content="#ffffff" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -31,11 +35,14 @@
       Instant Reminders — standalone version for GitHub Pages.
       Styles and behaviour live in this one file: upload it to a GitHub
       repo as index.html, turn on GitHub Pages, and it runs as-is.
-      To install it as an app with no browser bar across the top, also
-      upload the assets/ folder alongside it (app.webmanifest plus the
-      icon PNGs, keeping the assets/ folder name) — Edge / Chrome only
-      offer a standalone, browser-bar-free app window when they can read
-      that manifest. Then reinstall the app in Edge so it picks it up:
+      To install it as an app with no browser bar across the top, the
+      repo root must also hold manifest.webmanifest plus the icon PNGs
+      (icon-192.png, icon-512.png, icon-maskable-512.png), all beside
+      index.html — the manifest link above is a plain
+      href="manifest.webmanifest" and must stay that way, never an
+      embedded data: URI. Edge / Chrome only offer a standalone,
+      browser-bar-free app window when they can read that manifest.
+      Then reinstall the app in Edge so it picks it up:
       open the site, choose ⋯ → Apps → Install Instant Reminders, and
       launch it from the installed app (Start menu / taskbar), not from
       a browser tab.

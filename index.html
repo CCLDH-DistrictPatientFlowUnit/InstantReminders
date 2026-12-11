@@ -356,10 +356,16 @@
       .card .due { margin: 4px 0 0; font-size: 12px; color: var(--dim); }
       .site-chip {
         display: inline-flex; align-items: center; border-radius: 999px;
-        padding: 2px 8px; font-size: 12px; font-weight: 700; color: #fff;
+        padding: 2px 8px; font-size: 12px; font-weight: 700; color: #ffffff;
       }
-      .site-chip.gosford { background: var(--gosford-chip); }
-      .site-chip.wyong { background: var(--wyong-chip); }
+      .site-chip.gosford { background: var(--gosford-chip); color: #ffffff; }
+      .site-chip.wyong { background: var(--wyong-chip); color: #ffffff; }
+      /* Site labels on the reminder cards themselves (Upcoming, ACTION
+         and Completed) and in the detail pop-up keep white text on
+         their green/purple chips in both light and dark mode, same
+         as in Help — no dimmed card text colour may override them. */
+      .card .site-chip.gosford, .card .site-chip.wyong,
+      .dialog .site-chip.gosford, .dialog .site-chip.wyong { color: #ffffff; }
       .chip-row { margin-top: 6px; }
       .card .controls {
         margin-top: 8px; display: flex; align-items: center; gap: 8px;

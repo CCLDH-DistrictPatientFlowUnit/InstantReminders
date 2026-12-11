@@ -2,6 +2,7 @@
   "background_color": "#ffffff",
   "description": "Quick countdown reminders with Upcoming, ACTION and Completed lists, Gosford / Wyong colour coding and Windows notifications.",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
   "icons": [
     {
       "purpose": "any",

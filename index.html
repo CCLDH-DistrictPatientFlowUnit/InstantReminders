@@ -529,6 +529,10 @@
       .help-sites strong { display: block; }
       .help-site-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
       .help-site-row span { display: inline-flex; align-items: center; gap: 7px; color: var(--dim); }
+      /* The Gosford/Wyong labels keep white text on their green/purple
+         chips in both modes — without this, the dim colour above wins
+         over .site-chip's white and the labels are too dark to read. */
+      .help-site-row .site-chip { color: #ffffff; }
       .help-sites p { margin: 8px 0 0; color: var(--dim); }
 
     </style>

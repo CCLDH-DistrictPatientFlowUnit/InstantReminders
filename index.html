@@ -7,13 +7,17 @@
     <!-- Installable app: the manifest is what tells Edge / Chrome to open
          Instant Reminders in its own standalone window, with no browser
          toolbar (back, refresh, search, address bar) across the top.
-         There is no title bar drawn inside the page — the single
-         system / browser top bar is the only one. Its colour comes from
+         The page's own top bar is unified: the "Instant Reminders"
+         title on the left is a window drag region (app-region: drag),
+         and Settings / Help / moon-sun toggle / minimise / close sit
+         together in one
+         grey pill on the right (app-region: no-drag, so they stay
+         clickable). The system top bar's colour comes from
          the theme-color meta below (and the manifest's theme_color),
          set to exactly the page background (--surface: white in light
          mode, #221f2a in dark mode) so the top bar blends in almost
          seamlessly with the website underneath it. The script keeps
-         that meta in step when dark mode is toggled in Settings. -->
+         that meta in step when dark mode is toggled from the pill or Settings. -->
     <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2ZmZmZmZiIsImRlc2NyaXB0aW9uIjoiUXVpY2sgY291bnRkb3duIHJlbWluZGVycyB3aXRoIFVwY29taW5nLCBBQ1RJT04gYW5kIENvbXBsZXRlZCBsaXN0cywgR29zZm9yZCAvIFd5b25nIGNvbG91ciBjb2RpbmcgYW5kIFdpbmRvd3Mgbm90aWZpY2F0aW9ucy4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImRpc3BsYXlfb3ZlcnJpZGUiOlsid2luZG93LWNvbnRyb2xzLW92ZXJsYXkiLCJzdGFuZGFsb25lIiwibWluaW1hbC11aSJdLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoibWFza2FibGUiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLW1hc2thYmxlLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJpZCI6Ii4uL2luZGV4Lmh0bWwiLCJuYW1lIjoiSW5zdGFudCBSZW1pbmRlcnMiLCJvcmllbnRhdGlvbiI6ImFueSIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6Ikluc3RhbnQgUmVtaW5kZXJzIiwic3RhcnRfdXJsIjoiLi4vaW5kZXguaHRtbCIsInRoZW1lX2NvbG9yIjoiI2ZmZmZmZiJ9" />
     <meta name="theme-color" id="theme-color-meta" content="#ffffff" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -35,9 +39,10 @@
       open the site, choose ⋯ → Apps → Install Instant Reminders, and
       launch it from the installed app (Start menu / taskbar), not from
       a browser tab.
-      There is no in-page title bar: the system / browser top bar is the
-      only one, and its colour matches the page background so it blends
-      in. Reminders are kept in the page while it is open; keep the tab
+      The in-page top bar is unified: a draggable "Instant Reminders"
+      title on the left and one grey pill on the right holding Settings,
+      Help, a moon/sun dark-light toggle, minimise and close —
+      all plain, with no red highlight on the close X. Reminders are kept in the page while it is open; keep the tab
       (or installed app window) open and alarms, notifications and
       countdowns all run from here.
     -->
@@ -161,34 +166,74 @@
         padding: 14px 18px 24px;
       }
 
-      header.top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; row-gap: 10px; }
-      header.top h1 { margin: 0; font-size: 36px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
-      header.top h1 .purple { color: var(--accent); }
-      .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-      .pill-btn {
-        position: relative; display: inline-flex; align-items: center; justify-content: center;
-        height: 44px; border-radius: 999px; padding: 0 12px;
-        border: 1px solid var(--border); background: var(--surface); color: var(--text);
-        box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      /* Unified top bar: draggable title on the left, and Settings,
+         Help, the moon/sun dark-light toggle, minimise and close
+         together in ONE smooth grey pill
+         on the right. The title (and the bar around it) is a
+         window drag region, so dragging it moves the installed app
+         window like a normal title bar; the pill is no-drag so its
+         buttons stay clickable. */
+      header.top {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 10px; flex-wrap: nowrap;
+        -webkit-app-region: drag; app-region: drag;
       }
-      .pill-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
-      /* Silent on: red crossed-out bell on a pale red pill — readable
-         at a glance, and deliberately not the purple used elsewhere. */
-      #silent-btn[aria-pressed="true"] {
-        background: color-mix(in srgb, var(--alarm) 12%, var(--surface));
-        color: var(--alarm); border-color: var(--alarm);
-        /* Bigger crossed-out icon, tighter padding: same pill width. */
-        padding: 0 8px;
+      header.top h1 {
+        margin: 0; line-height: 1; font-weight: 800; letter-spacing: -0.02em;
+        white-space: nowrap; flex: 0 1 auto; min-width: 0;
+        /* vw is measured before the in-app zoom, so divide by it: the
+           title then shrinks with the zoomed-in layout width instead
+           of pushing the pill off the side at large zoom sizes. */
+        font-size: min(32px, calc(5.6vw / var(--app-zoom)));
+        -webkit-app-region: drag; app-region: drag;
+        -webkit-user-select: none; user-select: none;
+      }
+      header.top h1 .purple { color: var(--accent); }
+      .top-pill {
+        display: flex; align-items: center; gap: 2px; flex-shrink: 0;
+        padding: 4px; border-radius: 999px;
+        background: var(--bg); border: 1px solid var(--border);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+        -webkit-app-region: no-drag; app-region: no-drag;
+      }
+      .top-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 38px; height: 38px; min-height: 38px; padding: 0;
+        border: 0; border-radius: 999px; background: transparent; color: var(--text);
+        -webkit-app-region: no-drag; app-region: no-drag;
+      }
+      .top-btn:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+      /* Only minimise gets a pressed highlight; the moon/sun toggle
+         stays plain in both modes, like the rest of the pill. */
+      #minimise-btn[aria-pressed="true"] {
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        color: var(--accent);
+      }
+      /* Close is plain like every other button in the pill — no red
+         X, ring or hover highlight. */
+      /* Minimised: the app collapses to just its top bar. Tapping
+         minimise again brings everything back. */
+      body.minimised .sheet { min-height: 0; }
+      body.minimised .sheet-body > *:not(header.top) { display: none !important; }
+      /* Five buttons in the pill now, so narrow windows shrink the
+         buttons (and, on phones, the title) a touch to keep the
+         title and pill on one row without squeezing either off. */
+      @media (max-width: 560px) {
+        .top-btn { width: 34px; height: 34px; min-height: 34px; }
       }
       @media (max-width: 480px) {
         .sheet-body { padding: 14px 14px 24px; }
+        header.top h1 { font-size: calc(4.7vw / var(--app-zoom)); }
+        .top-btn { width: 32px; height: 32px; min-height: 32px; }
+        .top-btn .icon { width: 19px; height: 19px; }
+      }
+      @media (max-width: 400px) {
+        header.top { gap: 6px; }
+        .top-btn { width: 30px; height: 30px; min-height: 30px; }
+      }
+      @media (max-width: 340px) {
         header.top { flex-wrap: wrap; row-gap: 10px; }
-        /* vw is measured before the in-app zoom, so divide by it:
-           the title then shrinks with the zoomed-in layout width
-           instead of spilling off the side at large zoom sizes. */
-        header.top h1 { font-size: min(32px, calc(9vw / var(--app-zoom))); }
-        .top-actions { margin-left: auto; gap: 6px; }
-        .pill-btn { padding: 0 11px; }
+        .top-pill { margin-left: auto; }
       }
       .icon { width: 20px; height: 20px; flex-shrink: 0; }
       .icon-silent { width: 25px; height: 25px; flex-shrink: 0; }
@@ -442,7 +487,6 @@
         border: 1px solid var(--border); background: transparent; color: var(--alarm);
         border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; min-height: 36px;
       }
-      .pill-btn .pill-label { font-size: 14px; font-weight: 700; line-height: 1; }
       /* --- Settings pop-up --- */
       .setting-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 14px 0; border-top: 1px solid var(--border); }
       .setting-row:first-of-type { border-top: 0; padding-top: 6px; }
@@ -494,20 +538,28 @@
       <div class="sheet">
         <div class="sheet-body">
         <header class="top">
-          <h1>Instant <span class="purple">Reminders</span></h1>
-          <div class="top-actions">
-            <button type="button" id="help-btn" class="pill-btn" aria-label="Help — how Instant Reminders works" title="Help">
-              <span id="help-icon" style="display:inline-flex"></span>
-            </button>
-            <button type="button" id="settings-btn" class="pill-btn" aria-label="Settings" title="Settings">
+          <h1 title="Drag to move the window">Instant <span class="purple">Reminders</span></h1>
+          <div class="top-pill" role="group" aria-label="App controls">
+            <button type="button" id="settings-btn" class="top-btn" aria-label="Settings" title="Settings">
               <span id="settings-icon" style="display:inline-flex"></span>
             </button>
-            <button type="button" id="silent-btn" class="pill-btn" aria-pressed="false"
-              aria-label="Silent off — tap to silence notifications" title="Silent off — tap to silence notifications">
-              <span id="header-bell" style="display:inline-flex" aria-hidden="true"></span>
+            <button type="button" id="help-btn" class="top-btn" aria-label="Help — how Instant Reminders works" title="Help">
+              <span id="help-icon" style="display:inline-flex"></span>
+            </button>
+            <button type="button" id="theme-btn" class="top-btn" aria-pressed="false"
+              aria-label="Switch to dark mode" title="Dark mode">
+              <span id="theme-icon" style="display:inline-flex" aria-hidden="true"></span>
+            </button>
+            <button type="button" id="minimise-btn" class="top-btn" aria-pressed="false"
+              aria-label="Minimise — collapse to the top bar" title="Minimise">
+              <span id="minimise-icon" style="display:inline-flex" aria-hidden="true"></span>
+            </button>
+            <button type="button" id="close-btn" class="top-btn" aria-label="Close" title="Close">
+              <span data-icon="x" style="display:inline-flex" aria-hidden="true"></span>
             </button>
           </div>
         </header>
+        <div id="quit-hint-slot"></div>
 
         <section aria-label="Set a new reminder" style="padding-top:16px">
           <label class="sr-only" for="reminder-title">Title</label>
@@ -605,6 +657,7 @@
         chevronDown: '<path d="m6 9 6 6 6-6"/>',
         chevronUp: '<path d="m18 15-6-6-6 6"/>',
         plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+        minus: '<path d="M5 12h14"/>',
         settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
         helpCircle: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
         x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
@@ -616,7 +669,8 @@
         el.innerHTML = icon(el.getAttribute("data-icon"), "icon");
       });
 
-      /* ---------- light / dark mode (controlled from Settings) ---------- */
+      /* ---------- light / dark mode (moon/sun toggle in the top pill,
+         mirrored by the Dark mode switch in Settings) ---------- */
       function currentTheme() {
         return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       }
@@ -627,16 +681,33 @@
         var meta = document.getElementById("theme-color-meta");
         if (meta) meta.setAttribute("content", currentTheme() === "dark" ? "#221f2a" : "#ffffff");
       }
+      /* The pill's moon/sun button is a quick toggle for the same
+         dark mode as the Settings switch: a moon in light mode (tap
+         for night), a sun in dark mode (tap for day) — the same
+         icons the Settings button shows. Whichever one is tapped,
+         both stay in step and the choice is remembered. */
+      function syncThemeButton() {
+        var dark = currentTheme() === "dark";
+        var btn = document.getElementById("theme-btn");
+        btn.setAttribute("aria-pressed", String(dark));
+        btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        btn.title = dark ? "Light mode" : "Dark mode";
+        document.getElementById("theme-icon").innerHTML = icon(dark ? "sun" : "moon", "icon");
+      }
       function toggleTheme() {
         var next = currentTheme() === "dark" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
         try { window.localStorage.setItem("instant-reminders-theme", next); } catch (e) { /* choice still applies for this visit */ }
         syncThemeColor();
+        syncThemeButton();
         if (typeof renderSettings === "function" && settingsOpen) renderSettings();
       }
       syncThemeColor();
+      syncThemeButton();
+      document.getElementById("theme-btn").addEventListener("click", toggleTheme);
       document.getElementById("settings-icon").innerHTML = icon("settings", "icon");
       document.getElementById("help-icon").innerHTML = icon("helpCircle", "icon");
+      document.getElementById("minimise-icon").innerHTML = icon("minus", "icon");
 
       /* ---------- helpers ---------- */
       function esc(s) {
@@ -707,7 +778,7 @@
       var notifiedIds = new Set();
       var actionError = "";
       var completedCollapsed = false;
-      /* Silent mode (top-bar bell): when on, a due reminder still lands
+      /* Silent mode (Settings): when on, a due reminder still lands
          in ACTION and flashes in the app, but with no Windows pop-up
          and no alarm sound. The choice is remembered between visits,
          the same way the light/dark choice is. */
@@ -902,8 +973,6 @@
         completedCount: document.getElementById("completed-count"),
         completedToggle: document.getElementById("completed-toggle"),
         clearSlot: document.getElementById("clear-slot"),
-        headerBell: document.getElementById("header-bell"),
-        silentBtn: document.getElementById("silent-btn"),
         actionBell: document.getElementById("action-bell"),
         actionErrorSlot: document.getElementById("action-error-slot"),
         modalSlot: document.getElementById("modal-slot")
@@ -987,18 +1056,6 @@
         els.upcomingCount.textContent = upcoming.length === 0 ? "Nothing waiting." : upcoming.length + " waiting";
         els.actionCount.textContent = ringing ? action.length + " need you now" : "All clear.";
         els.completedCount.textContent = completed.length === 0 ? "Nothing completed yet." : completed.length + " today";
-        /* Silent button: plain bell when notifications are on, red
-           crossed-out bell when silenced. No dot, no purple. */
-        els.headerBell.innerHTML = silent
-          ? icon("bellOff", "icon-silent")
-          : icon(ringing ? "bellRing" : "bell", "icon" + (ringing ? " alarm-pulsing" : ""));
-        els.silentBtn.setAttribute("aria-pressed", String(silent));
-        els.silentBtn.setAttribute("aria-label", silent
-          ? "Silent on — notifications silenced. Tap to turn notifications back on"
-          : "Silent off — tap to silence notifications");
-        els.silentBtn.title = silent
-          ? "Silent on — no pop-up or sound. Tap to turn notifications back on"
-          : "Silent off — tap to silence notifications";
         els.actionBell.innerHTML = icon(ringing ? "bellRing" : "bell", "icon" + (ringing ? " alarm-pulsing" : ""));
 
         els.upcomingList.innerHTML = upcoming.map(function (r) { return upcomingCard(r, now); }).join("");
@@ -1210,11 +1267,40 @@
       });
       renderTimeMode();
 
-      /* ---------- Silent button (top bar) ---------- */
-      els.silentBtn.addEventListener("click", function () { setSilent(!silent); });
+      /* ---------- top bar: minimise / close ---------- */
+      var minimised = false;
+      var minimiseBtn = document.getElementById("minimise-btn");
+      var minimiseIcon = document.getElementById("minimise-icon");
+      function setMinimised(next) {
+        minimised = !!next;
+        document.body.classList.toggle("minimised", minimised);
+        minimiseBtn.setAttribute("aria-pressed", String(minimised));
+        minimiseBtn.setAttribute("aria-label", minimised
+          ? "Expand \u2014 show the reminders again"
+          : "Minimise \u2014 collapse to the top bar");
+        minimiseBtn.title = minimised ? "Expand" : "Minimise";
+        minimiseIcon.innerHTML = icon(minimised ? "plus" : "minus", "icon");
+      }
+      minimiseBtn.addEventListener("click", function () { setMinimised(!minimised); });
+      /* Close: ask the window to close. Browsers only allow that for
+         windows the page opened, so if we're still here a moment
+         later, show how to quit instead. */
+      document.getElementById("close-btn").addEventListener("click", function () {
+        try { window.close(); } catch (e) { /* fall through to the hint */ }
+        window.setTimeout(function () {
+          setMinimised(false);
+          var slot = document.getElementById("quit-hint-slot");
+          slot.innerHTML =
+            '<p class="note-bar" role="status"><span class="grow">The app can\u2019t close itself from in here \u2014 use the window\u2019s close button, or press Alt+F4 on Windows / Cmd+Q on a Mac.</span>' +
+            '<button type="button" class="dismiss" id="quit-hint-dismiss" aria-label="Dismiss">' + icon("x", "icon-sm") + "</button></p>";
+          document.getElementById("quit-hint-dismiss").addEventListener("click", function () {
+            slot.innerHTML = "";
+          });
+        }, 350);
+      });
 
-      /* Enable / Test for Windows notifications lives in Settings now
-         (the top-bar bell is purely Silent on/off). notifNote carries
+      /* Enable / Test for Windows notifications lives in Settings,
+         alongside the Silent toggle. notifNote carries
          the result of the last Enable/Test tap inside Settings. */
       var notifNote = "";
       function enableNotifications() {
@@ -1316,8 +1402,7 @@
                   '<p class="recommence-copy">Start this reminder again. Pick a new time and it moves back to Upcoming, counting down from now.</p>' +
                   '<div class="chips-row" role="group" aria-label="Recommence in">' +
                     '<div class="chips" id="recommence-chips"></div>' +
-                    '<input id="recommence-custom" class="custom-input tabular" type="number" inputmode="numeric" min="1" max="1440" placeholder="Custom" aria-label="Custom minutes to recommence in" />' +
-                    '<span class="unit">min</span>' +
+                    '<input id="recommence-custom" class="custom-input tabular" type="number" inputmode="numeric" min="1" max="1440" placeholder="mins" aria-label="Custom minutes to recommence in" />' +
                   "</div>" +
                   '<button type="button" class="recommence-btn" id="detail-recommence">' + icon("history", "icon-sm") +
                     '<span id="recommence-btn-label">Start again in 10m</span></button>' +
@@ -1476,7 +1561,7 @@
             '<button type="button" class="mini-btn" id="settings-close" aria-label="Close settings">' + icon("x") + '</button></div>' +
             '<div class="setting-row"><div class="setting-copy"><strong>Dark mode</strong><span>Switch between light and dark. Your choice is remembered.</span></div>' +
             '<button type="button" class="toggle-btn" id="settings-theme" aria-pressed="' + String(dark) + '">' + icon(dark ? "sun" : "moon", "icon-sm") + (dark ? " Dark on" : " Light") + '</button></div>' +
-            '<div class="setting-row"><div class="setting-copy"><strong>Silent</strong><span>No Windows pop-up and no sound when a reminder goes off — it still lands in Action. Same as the bell at the top. Your choice is remembered.</span></div>' +
+            '<div class="setting-row"><div class="setting-copy"><strong>Silent</strong><span>No Windows pop-up and no sound when a reminder goes off — it still lands in Action. Your choice is remembered.</span></div>' +
             '<button type="button" class="toggle-btn' + (silent ? " silent-on" : "") + '" id="settings-silent" aria-pressed="' + String(silent) + '">' + icon(silent ? "bellOff" : "bell", "icon-sm") + (silent ? " Silent on" : " Silent off") + '</button></div>' +
             '<div class="setting-row"><div class="setting-copy"><strong>Zoom</strong><span>Make this app bigger or smaller. Only Instant Reminders changes \u2014 your other apps stay as they are. Your choice is remembered.</span></div>' +
             '<div class="zoom-controls">' +
@@ -1550,9 +1635,9 @@
               '<li><span class="help-num">3</span><div><strong>Action \u2014 time\u2019s up</strong><span>It rings here. Snooze it for more time, or tap Complete when you\u2019re done.</span></div></li>' +
               '<li><span class="help-num">4</span><div><strong>Completed</strong><span>Finished reminders end up here.</span></div></li>' +
             '</ol>' +
-            '<div class="help-sites"><strong>Silent button</strong>' +
+            '<div class="help-sites"><strong>Silent</strong>' +
               '<p><span style="color:var(--alarm);display:inline-flex;vertical-align:-4px;margin-right:6px">' + icon("bellOff") + '</span>' +
-              'Tap the bell at the top to silence notifications. A crossed-out bell means silent: no Windows pop-up and no sound, but the reminder still lands in Action. Tap it again to turn pop-ups and sound back on.</p>' +
+              'Turn on Silent in Settings to silence notifications. A crossed-out bell means silent: no Windows pop-up and no sound, but the reminder still lands in Action. Turn it off again to bring pop-ups and sound back.</p>' +
             '</div>' +
             '<div class="help-sites"><strong>Zoom</strong>' +
               '<p>Too small or too big? Open Settings and pick a zoom size, or type your own. It only changes Instant Reminders \u2014 not your other apps.</p>' +

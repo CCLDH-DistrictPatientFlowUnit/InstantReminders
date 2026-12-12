@@ -144,12 +144,34 @@
         --timer-green: #15803d;
         --timer-orange: #d97706;
         --timer-red: #dc2626;
+        /* Reminder category colours (defaults): Gosford green,
+           Wyong purple, Ambulance (ANSW) red, Patient transport
+           (PTS) orange, Uber Health (UH) blue. Picking a
+           different colour in Settings
+           overrides these four variables inline on <html> (see
+           applyColours in the script), in light and dark alike. */
         --gosford: #15803d;
         --gosford-tint: #e9f7ee;
         --gosford-chip: #15803d;
+        --gosford-on: #ffffff;
         --wyong: #7c3aed;
         --wyong-tint: #f2ebfd;
         --wyong-chip: #7c3aed;
+        --wyong-on: #ffffff;
+        --answ: #dc2626;
+        --answ-tint: #fdecec;
+        --answ-chip: #dc2626;
+        --answ-on: #ffffff;
+        /* PTS orange: bright stripe, deeper chip so its white
+           label stays readable. */
+        --pts: #ea580c;
+        --pts-tint: #fdeee3;
+        --pts-chip: #c2410c;
+        --pts-on: #ffffff;
+        --uh: #2563eb;
+        --uh-tint: #e8effd;
+        --uh-chip: #2563eb;
+        --uh-on: #ffffff;
         /* AM/PM toggle beside the time pill: the selected side is
            fully filled purple with white text in both modes; the
            unselected side is a clear light grey with dark text, so
@@ -190,9 +212,23 @@
           --gosford: #4ade80;
           --gosford-tint: #152419;
           --gosford-chip: #166534;
+          --gosford-on: #ffffff;
           --wyong: #a78bfa;
           --wyong-tint: #221836;
           --wyong-chip: #6d28d9;
+          --wyong-on: #ffffff;
+          --answ: #f87171;
+          --answ-tint: #2a1518;
+          --answ-chip: #b91c1c;
+          --answ-on: #ffffff;
+          --pts: #fb923c;
+          --pts-tint: #2b1a0e;
+          --pts-chip: #c2410c;
+          --pts-on: #ffffff;
+          --uh: #60a5fa;
+          --uh-tint: #14213d;
+          --uh-chip: #1d4ed8;
+          --uh-on: #ffffff;
           /* AM/PM toggle in dark mode: selected stays the same
              filled purple with white text; the unselected side is
              a clear mid grey with dark text, plainly the
@@ -640,6 +676,9 @@
       }
       .card.site-gosford { border-left: 6px solid var(--gosford); background: var(--gosford-tint); }
       .card.site-wyong { border-left: 6px solid var(--wyong); background: var(--wyong-tint); }
+      .card.site-answ { border-left: 6px solid var(--answ); background: var(--answ-tint); }
+      .card.site-pts { border-left: 6px solid var(--pts); background: var(--pts-tint); }
+      .card.site-uh { border-left: 6px solid var(--uh); background: var(--uh-tint); }
       .card h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
       .card .note { margin: 2px 0 0; font-size: 14px; line-height: 1.35; color: var(--dim); white-space: pre-wrap; overflow-wrap: anywhere; }
       .card .due { margin: 4px 0 0; font-size: 12px; color: var(--dim); }
@@ -647,14 +686,22 @@
         display: inline-flex; align-items: center; border-radius: 999px;
         padding: 2px 8px; font-size: 12px; font-weight: 700; color: #ffffff;
       }
-      .site-chip.gosford { background: var(--gosford-chip); color: #ffffff; }
-      .site-chip.wyong { background: var(--wyong-chip); color: #ffffff; }
-      /* Site labels on the reminder cards themselves (Upcoming, ACTION
-         and Completed) and in the detail pop-up keep white text on
-         their green/purple chips in both light and dark mode, same
-         as in Help — no dimmed card text colour may override them. */
-      .card .site-chip.gosford, .card .site-chip.wyong,
-      .dialog .site-chip.gosford, .dialog .site-chip.wyong { color: #ffffff; }
+      .site-chip.gosford { background: var(--gosford-chip); color: var(--gosford-on); }
+      .site-chip.wyong { background: var(--wyong-chip); color: var(--wyong-on); }
+      .site-chip.answ { background: var(--answ-chip); color: var(--answ-on); }
+      .site-chip.pts { background: var(--pts-chip); color: var(--pts-on); }
+      .site-chip.uh { background: var(--uh-chip); color: var(--uh-on); }
+      /* Category labels on the reminder cards themselves (Upcoming,
+         ACTION and Completed) and in the detail pop-up keep their
+         readable chip text colour in both light and dark mode, same
+         as in Help — no dimmed card text colour may override them.
+         The --*-on colour flips to dark text when a pale custom
+         colour is picked in Settings, so the label stays readable. */
+      .card .site-chip.gosford, .dialog .site-chip.gosford { color: var(--gosford-on); }
+      .card .site-chip.wyong, .dialog .site-chip.wyong { color: var(--wyong-on); }
+      .card .site-chip.answ, .dialog .site-chip.answ { color: var(--answ-on); }
+      .card .site-chip.pts, .dialog .site-chip.pts { color: var(--pts-on); }
+      .card .site-chip.uh, .dialog .site-chip.uh { color: var(--uh-on); }
       .chip-row { margin-top: 6px; }
       .card .controls {
         margin-top: 8px; display: flex; align-items: center; gap: 8px;
@@ -673,6 +720,9 @@
       .card.action { border: 2px solid var(--alarm); padding: 12px; }
       .card.action.site-gosford { border-left: 6px solid var(--gosford); }
       .card.action.site-wyong { border-left: 6px solid var(--wyong); }
+      .card.action.site-answ { border-left: 6px solid var(--answ); }
+      .card.action.site-pts { border-left: 6px solid var(--pts); }
+      .card.action.site-uh { border-left: 6px solid var(--uh); }
       .action-top { display: flex; align-items: flex-start; gap: 12px; }
       .action-top label.tick { display: flex; align-items: center; padding: 4px; cursor: pointer; flex-shrink: 0; }
       .action-top input[type="checkbox"] { width: 24px; height: 24px; cursor: pointer; accent-color: var(--alarm); }
@@ -744,6 +794,9 @@
       .dialog.detail-dialog { max-width: 560px; }
       .dialog.site-gosford { border-top: 4px solid var(--gosford); }
       .dialog.site-wyong { border-top: 4px solid var(--wyong); }
+      .dialog.site-answ { border-top: 4px solid var(--answ); }
+      .dialog.site-pts { border-top: 4px solid var(--pts); }
+      .dialog.site-uh { border-top: 4px solid var(--uh); }
       .dialog-head { display: flex; align-items: flex-start; gap: 8px; }
       .dialog-head .grow { flex: 1; min-width: 0; }
       .dialog-head h2 { margin: 0; font-size: 18px; font-weight: 700; }
@@ -833,6 +886,29 @@
       .zoom-reset { margin-left: auto; }
       .btn-ghost:disabled { opacity: 0.45; cursor: default; }
       .zoom-error { margin: 10px 0 0; font-size: 14px; font-weight: 500; color: var(--alarm); }
+      /* Reminder colours (Settings): one row per category — its
+         label chip exactly as it appears on a reminder, the words
+         that trigger it, and a colour swatch to tap and change.
+         Two across, stacking to one on narrow windows. */
+      .colour-controls { flex: 1 1 100%; min-width: 0; }
+      .colour-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      @media (max-width: 440px) { .colour-grid { grid-template-columns: 1fr; } }
+      .colour-item {
+        display: flex; align-items: center; gap: 10px; min-width: 0;
+        border: 1px solid var(--border); background: var(--bg);
+        border-radius: 14px; padding: 10px 12px;
+      }
+      .colour-item .colour-copy { flex: 1; min-width: 0; }
+      .colour-item .colour-copy .site-chip { max-width: 100%; }
+      .colour-item .colour-words { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; color: var(--dim); }
+      .colour-item input[type="color"] {
+        flex-shrink: 0; width: 46px; height: 38px; padding: 0; cursor: pointer;
+        border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+      }
+      .colour-item input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
+      .colour-item input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 7px; }
+      .colour-item input[type="color"]::-moz-color-swatch { border: 0; border-radius: 7px; }
+      .colour-reset-row { margin-top: 10px; display: flex; justify-content: flex-end; }
       /* --- Help pop-up --- */
       .help-dialog { max-width: 440px; }
       .help-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 800; flex-shrink: 0; }
@@ -845,10 +921,14 @@
       .help-sites strong { display: block; }
       .help-site-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
       .help-site-row span { display: inline-flex; align-items: center; gap: 7px; color: var(--dim); }
-      /* The Gosford/Wyong labels keep white text on their green/purple
-         chips in both modes — without this, the dim colour above wins
-         over .site-chip's white and the labels are too dark to read. */
-      .help-site-row .site-chip { color: #ffffff; }
+      /* The category labels keep their readable chip text colour in
+         both modes — without this, the dim colour above wins over
+         .site-chip's text colour and the labels are too dark to read. */
+      .help-site-row .site-chip.gosford { color: var(--gosford-on); }
+      .help-site-row .site-chip.wyong { color: var(--wyong-on); }
+      .help-site-row .site-chip.answ { color: var(--answ-on); }
+      .help-site-row .site-chip.pts { color: var(--pts-on); }
+      .help-site-row .site-chip.uh { color: var(--uh-on); }
       .help-sites p { margin: 8px 0 0; color: var(--dim); }
 
     </style>
@@ -1098,22 +1178,117 @@
           "T" + pad2(date.getHours()) + ":" + pad2(date.getMinutes());
       }
 
-      /* Site colour coding: Gosford (GDH / Gosford) is green, Wyong
-         (WYG / Wyong) is purple; whichever is mentioned first wins. */
-      function detectSite(title, note) {
+      /* Reminder colour coding: Gosford (GDH / Gosford) is green,
+         Wyong (WYG / Wyong) is purple, Ambulance (ANSW /
+         Ambulance) is red, Patient transport (PTS / Patient
+         transport) is orange and Uber Health (UH / Uber Health)
+         is blue. Whichever is mentioned first — in the title,
+         then the information — wins, so "PTS for Wyong" is
+         orange while "Wyong PTS" is purple. Each colour can be
+         changed in Settings; the defaults below are the light-mode
+         colours the Settings swatches start from. */
+      var CATEGORIES = [
+        { key: "gosford", chip: "GDH \u00b7 Gosford", name: "Gosford",
+          words: "GDH or Gosford", meta: "Gosford (GDH)",
+          pattern: /\b(gdh|gosford)\b/i, defaultColour: "#15803d" },
+        { key: "wyong", chip: "WYG \u00b7 Wyong", name: "Wyong",
+          words: "WYG or Wyong", meta: "Wyong (WYG)",
+          pattern: /\b(wyg|wyong)\b/i, defaultColour: "#7c3aed" },
+        { key: "answ", chip: "ANSW \u00b7 Ambulance", name: "Ambulance",
+          words: "ANSW or Ambulance", meta: "Ambulance (ANSW)",
+          pattern: /\b(answ|ambulances?)\b/i, defaultColour: "#dc2626" },
+        { key: "pts", chip: "PTS \u00b7 Patient transport", name: "Patient transport",
+          words: "PTS or Patient transport", meta: "Patient transport (PTS)",
+          pattern: /\b(pts|patient\s+transports?)\b/i, defaultColour: "#ea580c" },
+        { key: "uh", chip: "UH \u00b7 Uber Health", name: "Uber Health",
+          words: "UH or Uber Health", meta: "Uber Health (UH)",
+          pattern: /\b(uh|uber\s*health)\b/i, defaultColour: "#2563eb" }
+      ];
+      function categoryByKey(key) {
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          if (CATEGORIES[i].key === key) return CATEGORIES[i];
+        }
+        return null;
+      }
+      function detectCategory(title, note) {
         var haystack = title + " " + (note || "");
-        var gosford = haystack.search(/\b(gdh|gosford)\b/i);
-        var wyong = haystack.search(/\b(wyg|wyong)\b/i);
-        if (gosford === -1 && wyong === -1) return null;
-        if (wyong === -1) return "gosford";
-        if (gosford === -1) return "wyong";
-        return wyong < gosford ? "wyong" : "gosford";
+        var best = null;
+        var bestAt = -1;
+        CATEGORIES.forEach(function (cat) {
+          var at = haystack.search(cat.pattern);
+          if (at !== -1 && (bestAt === -1 || at < bestAt)) { best = cat.key; bestAt = at; }
+        });
+        return best;
       }
-      function siteChipHtml(site) {
-        if (!site) return "";
-        return '<span class="site-chip ' + site + '">' +
-          (site === "gosford" ? "GDH · Gosford" : "WYG · Wyong") + "</span>";
+      function categoryChipHtml(key) {
+        var cat = key && categoryByKey(key);
+        if (!cat) return "";
+        return '<span class="site-chip ' + cat.key + '">' + esc(cat.chip) + "</span>";
       }
+      /* Custom category colours (Settings): one picked colour per
+         category, remembered between visits like dark mode and
+         Zoom. A picked colour drives the card's side stripe and
+         its label chip exactly as picked, in light and dark mode
+         alike; the card's pale background tint is mixed from it,
+         and the chip's text flips between white and dark so the
+         label stays readable on pale colours. With no custom
+         colour the stylesheet's light/dark defaults apply. */
+      var COLOURS_KEY = "instant-reminders-colours";
+      var customColours = {};
+      function loadCustomColours() {
+        customColours = {};
+        var raw = null;
+        try { raw = window.localStorage.getItem(COLOURS_KEY); } catch (e) { raw = null; }
+        if (!raw) return;
+        var data = null;
+        try { data = JSON.parse(raw); } catch (e) { return; }
+        if (!data || typeof data !== "object") return;
+        CATEGORIES.forEach(function (cat) {
+          var value = data[cat.key];
+          if (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)) {
+            customColours[cat.key] = value.toLowerCase();
+          }
+        });
+      }
+      function chipTextOn(hex) {
+        var channels = [1, 3, 5].map(function (i) {
+          var c = parseInt(hex.slice(i, i + 2), 16) / 255;
+          return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        });
+        var luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+        return luminance > 0.25 ? "#17150f" : "#ffffff";
+      }
+      function applyColours() {
+        var root = document.documentElement;
+        CATEGORIES.forEach(function (cat) {
+          var custom = customColours[cat.key];
+          if (custom) {
+            root.style.setProperty("--" + cat.key, custom);
+            root.style.setProperty("--" + cat.key + "-chip", custom);
+            root.style.setProperty("--" + cat.key + "-tint",
+              "color-mix(in srgb, " + custom + " 12%, var(--surface))");
+            root.style.setProperty("--" + cat.key + "-on", chipTextOn(custom));
+          } else {
+            root.style.removeProperty("--" + cat.key);
+            root.style.removeProperty("--" + cat.key + "-chip");
+            root.style.removeProperty("--" + cat.key + "-tint");
+            root.style.removeProperty("--" + cat.key + "-on");
+          }
+        });
+      }
+      function setCustomColour(key, hex) {
+        if (!categoryByKey(key) || !/^#[0-9a-f]{6}$/i.test(hex || "")) return;
+        customColours[key] = hex.toLowerCase();
+        try { window.localStorage.setItem(COLOURS_KEY, JSON.stringify(customColours)); } catch (e) { /* choice still applies for this visit */ }
+        applyColours();
+      }
+      function resetColours() {
+        customColours = {};
+        try { window.localStorage.removeItem(COLOURS_KEY); } catch (e) { /* defaults still apply for this visit */ }
+        applyColours();
+      }
+      loadCustomColours();
+      applyColours();
 
       /* ---------- state ---------- */
       var reminders = [];   /* {id, title, note, dueAt, status, snoozeCount, createdAt, completedAt} */
@@ -1217,6 +1392,12 @@
       /* If the app is open in two windows/tabs, keep them in step
          instead of one overwriting the other's reminders. */
       window.addEventListener("storage", function (event) {
+        if (event.key === COLOURS_KEY) {
+          loadCustomColours();
+          applyColours();
+          if (typeof renderSettings === "function" && settingsOpen) renderSettings();
+          return;
+        }
         if (event.key !== REMINDERS_KEY) return;
         remindersLoadFailed = false;
         if (!event.newValue) { reminders = []; notifiedIds = new Set(); }
@@ -1455,13 +1636,13 @@
 
       function upcomingCard(r, now) {
         var remaining = r.dueAt - now;
-        var site = detectSite(r.title, r.note);
-        return '<article class="card' + (site ? " site-" + site : "") + '" id="reminder-' + r.id + '" data-open="' + r.id + '">' +
+        var category = detectCategory(r.title, r.note);
+        return '<article class="card' + (category ? " site-" + category : "") + '" id="reminder-' + r.id + '" data-open="' + r.id + '">' +
           "<h3>" + esc(r.title) + "</h3>" +
           (r.note ? '<p class="note">' + esc(r.note) + "</p>" : "") +
           '<p class="due">Due ' + esc(formatClock(r.dueAt)) +
             (r.snoozeCount > 0 ? " · snoozed " + r.snoozeCount + "×" : "") + "</p>" +
-          (site ? '<div class="chip-row">' + siteChipHtml(site) + "</div>" : "") +
+          (category ? '<div class="chip-row">' + categoryChipHtml(category) + "</div>" : "") +
           '<div class="controls" data-nodbl>' +
             '<p class="countdown mono tabular" style="color:' + countdownColor(remaining) + '" aria-label="' + esc(formatCountdown(remaining)) + ' remaining">' + esc(formatCountdown(remaining)) + "</p>" +
             '<div class="right">' +
@@ -1475,11 +1656,11 @@
 
       function actionCard(r, now) {
         var overdueBy = now - r.dueAt;
-        var site = detectSite(r.title, r.note);
+        var category = detectCategory(r.title, r.note);
         var snoozeBtns = SNOOZES.map(function (m) {
           return '<button type="button" class="snooze-btn tabular" data-act="snooze" data-id="' + r.id + '" data-min="' + m + '" aria-label="Snooze ' + esc(r.title) + " for " + m + ' minutes">+' + m + "m</button>";
         }).join("");
-        return '<article class="card action alarm-flashing' + (site ? " site-" + site : "") + '" id="reminder-' + r.id + '" data-open="' + r.id + '" role="alert">' +
+        return '<article class="card action alarm-flashing' + (category ? " site-" + category : "") + '" id="reminder-' + r.id + '" data-open="' + r.id + '" role="alert">' +
           '<div class="action-top">' +
             '<label class="tick" title="Mark complete" data-nodbl>' +
               '<input type="checkbox" data-act="complete-check" data-id="' + r.id + '" aria-label="Mark ' + esc(r.title) + ' complete" />' +
@@ -1490,7 +1671,7 @@
               (r.note ? '<p class="note">' + esc(r.note) + "</p>" : "") +
               '<p class="overdue">Due ' + esc(formatClock(r.dueAt)) + " · " + esc(formatOverdue(overdueBy)) +
                 (r.snoozeCount > 0 ? " · snoozed " + r.snoozeCount + "×" : "") + "</p>" +
-              (site ? '<div class="chip-row">' + siteChipHtml(site) + "</div>" : "") +
+              (category ? '<div class="chip-row">' + categoryChipHtml(category) + "</div>" : "") +
             "</div>" +
           "</div>" +
           '<div class="action-controls" data-nodbl>' +
@@ -1503,8 +1684,8 @@
       }
 
       function completedCard(r) {
-        var site = detectSite(r.title, r.note);
-        return '<div class="card done-card' + (site ? " site-" + site : "") + '" data-open="' + r.id + '">' +
+        var category = detectCategory(r.title, r.note);
+        return '<div class="card done-card' + (category ? " site-" + category : "") + '" data-open="' + r.id + '">' +
           '<p class="title-line">' + icon("check") + "<span>" + esc(r.title) + "</span></p>" +
           (r.note ? '<p class="note">' + esc(r.note) + "</p>" : "") +
           '<div class="done-meta">' +
@@ -1515,7 +1696,7 @@
               '<button type="button" class="mini-btn" data-act="delete" data-id="' + r.id + '" aria-label="Delete completed reminder ' + esc(r.title) + '">' + icon("trash", "icon-sm") + "</button>" +
             "</span>" +
           "</div>" +
-          (site ? '<div class="done-chip">' + siteChipHtml(site) + "</div>" : "") +
+          (category ? '<div class="done-chip">' + categoryChipHtml(category) + "</div>" : "") +
         "</div>";
       }
 
@@ -2044,15 +2225,15 @@
           }
           return;
         }
-        var site = detectSite(r.title, r.note);
+        var category = detectCategory(r.title, r.note);
         var statusLine = detailStatusLine(r, now);
         var statusColor = !pending ? "var(--dim)" : r.dueAt > now ? countdownColor(r.dueAt - now) : "var(--alarm)";
         els.modalSlot.innerHTML =
           '<div class="overlay" id="detail-overlay">' +
-            '<div class="dialog detail-dialog' + (site ? " site-" + site : "") + '" role="dialog" aria-modal="true" aria-label="Reminder details: ' + esc(r.title) + '">' +
+            '<div class="dialog detail-dialog' + (category ? " site-" + category : "") + '" role="dialog" aria-modal="true" aria-label="Reminder details: ' + esc(r.title) + '">' +
               '<div class="dialog-head"><div class="grow">' +
                 "<h2>Reminder details</h2>" +
-                '<div class="dialog-status"><p class="status-text" data-status-line style="color:' + statusColor + '">' + esc(statusLine) + "</p>" + siteChipHtml(site) + "</div>" +
+                '<div class="dialog-status"><p class="status-text" data-status-line style="color:' + statusColor + '">' + esc(statusLine) + "</p>" + categoryChipHtml(category) + "</div>" +
               "</div>" +
               '<button type="button" class="mini-btn" id="detail-close" aria-label="Close details">' + icon("x") + "</button></div>" +
               '<label class="field-label" for="detail-title">Title</label>' +
@@ -2089,7 +2270,7 @@
                 '<div class="row"><dt>Due</dt><dd>' + esc(formatStamp(r.dueAt)) + "</dd></div>" +
                 '<div class="row"><dt>Set</dt><dd>' + esc(formatStamp(r.createdAt)) + "</dd></div>" +
                 '<div class="row"><dt>Snoozed</dt><dd>' + r.snoozeCount + "×</dd></div>" +
-                '<div class="row"><dt>Site</dt><dd>' + (site === "gosford" ? "Gosford (GDH)" : site === "wyong" ? "Wyong (WYG)" : "—") + "</dd></div>" +
+                '<div class="row"><dt>Category</dt><dd>' + (category ? esc(categoryByKey(category).meta) : "\u2014") + "</dd></div>" +
                 (!pending && r.completedAt ? '<div class="row"><dt>Completed</dt><dd>' + esc(formatStamp(r.completedAt)) + "</dd></div>" : "") +
               "</dl>" +
               '<p class="form-error" id="detail-error" role="alert" hidden></p>' +
@@ -2161,12 +2342,13 @@
               updateHint();
             });
           });
-          /* Live site colouring while typing in the pop-up. */
+          /* Live category colouring while typing in the pop-up. */
           var dialog = overlay.querySelector(".dialog");
           var liveRecolour = function () {
-            var s = detectSite(els.modalSlot.querySelector("#detail-title").value, els.modalSlot.querySelector("#detail-note").value);
-            dialog.classList.toggle("site-gosford", s === "gosford");
-            dialog.classList.toggle("site-wyong", s === "wyong");
+            var s = detectCategory(els.modalSlot.querySelector("#detail-title").value, els.modalSlot.querySelector("#detail-note").value);
+            CATEGORIES.forEach(function (cat) {
+              dialog.classList.toggle("site-" + cat.key, s === cat.key);
+            });
           };
           els.modalSlot.querySelector("#detail-title").addEventListener("input", liveRecolour);
           els.modalSlot.querySelector("#detail-note").addEventListener("input", liveRecolour);
@@ -2252,6 +2434,14 @@
           return '<button type="button" class="zoom-btn tabular" id="zoom-preset-' + p + '" data-zoom="' + p + '" aria-pressed="' + String(appZoom === p) + '" aria-label="Zoom ' + p + ' percent' + (p === 100 ? " (normal size)" : "") + '">' + p + "%</button>";
         }).join("");
         var zoomIsPreset = ZOOM_PRESETS.indexOf(appZoom) !== -1;
+        var colourItems = CATEGORIES.map(function (cat) {
+          var value = customColours[cat.key] || cat.defaultColour;
+          return '<div class="colour-item"><div class="colour-copy">' + categoryChipHtml(cat.key) +
+            '<span class="colour-words">' + esc(cat.words) + '</span></div>' +
+            '<input type="color" id="colour-' + cat.key + '" data-colour="' + cat.key + '" value="' + value +
+            '" aria-label="' + esc(cat.name) + ' colour" title="Change the ' + esc(cat.name) + ' colour" /></div>';
+        }).join("");
+        var coloursCustomised = Object.keys(customColours).length > 0;
         settingsSlot.innerHTML =
           '<div class="overlay" id="settings-overlay"><div class="dialog" role="dialog" aria-modal="true" aria-label="Settings">' +
             '<div class="dialog-head"><div class="grow"><h2>Settings</h2></div>' +
@@ -2276,6 +2466,11 @@
             '<div class="seg-control" role="group" aria-label="Time format">' +
               '<button type="button" id="settings-time-12" data-time-format="12" aria-pressed="' + String(timeFormat === "12") + '">12-hour</button>' +
               '<button type="button" id="settings-time-24" data-time-format="24" aria-pressed="' + String(timeFormat === "24") + '">24-hour</button>' +
+            '</div></div>' +
+            '<div class="setting-row"><div class="setting-copy"><strong>Reminder colours</strong><span>Reminders are colour-coded by whichever of these words comes first in the title or information. Tap a colour to change it \u2014 your choices are remembered.</span></div>' +
+            '<div class="colour-controls"><div class="colour-grid">' + colourItems + '</div>' +
+              '<div class="colour-reset-row"><button type="button" class="btn-ghost" id="colours-reset"' +
+              (coloursCustomised ? "" : " disabled") + '>Reset colours</button></div>' +
             '</div></div>' +
             '<div class="setting-row"><div class="setting-copy"><strong>Windows notifications</strong><span>' + esc(notifCopy) + '</span></div>' +
             (notifButtons ? '<div class="setting-actions">' + notifButtons + '</div>' : "") + '</div>' +
@@ -2315,6 +2510,27 @@
           if (event.key === "Enter") { event.preventDefault(); applyCustomZoom(); }
         });
         settingsSlot.querySelector("#zoom-reset").addEventListener("click", function () { setZoom(100, "zoom-reset"); });
+        /* Colour swatches apply as they are picked — no re-render,
+           so the colour picker stays open while choosing; the
+           label chips beside them update from the same variables
+           the reminder cards use. */
+        settingsSlot.querySelectorAll("[data-colour]").forEach(function (input) {
+          input.addEventListener("input", function () {
+            setCustomColour(input.getAttribute("data-colour"), input.value);
+            var resetBtn = settingsSlot.querySelector("#colours-reset");
+            if (resetBtn) resetBtn.disabled = false;
+          });
+        });
+        settingsSlot.querySelector("#colours-reset").addEventListener("click", function () {
+          resetColours();
+          CATEGORIES.forEach(function (cat) {
+            var input = settingsSlot.querySelector("#colour-" + cat.key);
+            if (input) input.value = cat.defaultColour;
+          });
+          this.disabled = true;
+          var doneBtn = settingsSlot.querySelector("#settings-done");
+          if (doneBtn) doneBtn.focus();
+        });
         var enableBtn = settingsSlot.querySelector("#notif-enable");
         if (enableBtn) enableBtn.addEventListener("click", enableNotifications);
         var testBtn = settingsSlot.querySelector("#notif-test");
@@ -2353,12 +2569,15 @@
             '<div class="help-sites"><strong>Remind at a set time</strong>' +
               '<p>Picking a minute time like 30m shows the target clock time in the Remind at field. Drag the hour or minute up or down to scroll it, tap either one and type, or tap AM/PM \u2014 then Set Reminder. A time that has already passed today counts down to tomorrow. Switch between 12-hour and 24-hour in Settings.</p>' +
             '</div>' +
-            '<div class="help-sites"><strong>Site colours</strong>' +
+            '<div class="help-sites"><strong>Reminder colours</strong>' +
               '<div class="help-site-row">' +
-                '<span><span class="site-chip gosford">GDH \u00b7 Gosford</span> green</span>' +
-                '<span><span class="site-chip wyong">WYG \u00b7 Wyong</span> purple</span>' +
+                '<span>' + categoryChipHtml("gosford") + '</span>' +
+                '<span>' + categoryChipHtml("wyong") + '</span>' +
+                '<span>' + categoryChipHtml("answ") + '</span>' +
+                '<span>' + categoryChipHtml("pts") + '</span>' +
+                '<span>' + categoryChipHtml("uh") + '</span>' +
               '</div>' +
-              '<p>Write GDH or WYG in the title and the reminder gets that colour.</p>' +
+              '<p>Write GDH, Gosford, WYG, Wyong, ANSW, Ambulance, PTS, Patient transport, UH or Uber Health in the title or information and the reminder gets that colour \u2014 whichever comes first wins. Change any of the colours in Settings.</p>' +
             '</div>' +
             '<div class="dialog-actions"><button type="button" class="btn-accent save-btn" id="help-done">Got it</button></div>' +
           '</div></div>';

@@ -144,33 +144,42 @@
         --timer-green: #15803d;
         --timer-orange: #d97706;
         --timer-red: #dc2626;
-        /* Reminder category colours (defaults): Gosford green,
-           Wyong purple, Ambulance (ANSW) red, Patient Transport
-           Service (PTS) orange, Uber Health (UH) blue. Picking a
+        /* Reminder category colours (defaults), matching the
+           category icon tiles: GDH Gosford teal-green, WYG Wyong
+           blue, Ambulance (ANSW) red, Patient Transport Service
+           (PTS) orange, Uber Health (UH) purple. Picking a
            different colour in Settings
            overrides these four variables inline on <html> (see
-           applyColours in the script), in light and dark alike. */
-        --gosford: #15803d;
-        --gosford-tint: #e9f7ee;
-        --gosford-chip: #15803d;
+           applyColours in the script), in light and dark alike —
+           the flat icon tile is filled with the same colour, so
+           it follows the pick too. The --*-tint box shades are
+           very faded: half the strength of the earlier tints
+           (each blended halfway back to the page surface), so
+           the colour down the tile's left side and the icon
+           carry the category and the box is only a whisper of
+           it. A custom colour's tint is mixed at 6% in
+           applyColours, half its earlier 12%. */
+        --gosford: #0d9488;
+        --gosford-tint: #f2faf8;
+        --gosford-chip: #0f766e;
         --gosford-on: #ffffff;
-        --wyong: #7c3aed;
-        --wyong-tint: #f2ebfd;
-        --wyong-chip: #7c3aed;
+        --wyong: #2563eb;
+        --wyong-tint: #f4f7fe;
+        --wyong-chip: #2563eb;
         --wyong-on: #ffffff;
         --answ: #dc2626;
-        --answ-tint: #fdecec;
+        --answ-tint: #fef6f6;
         --answ-chip: #dc2626;
         --answ-on: #ffffff;
-        /* PTS orange: bright stripe, deeper chip so its white
+        /* PTS orange: bright icon, deeper chip so its white
            label stays readable. */
         --pts: #ea580c;
-        --pts-tint: #fdeee3;
+        --pts-tint: #fef6f1;
         --pts-chip: #c2410c;
         --pts-on: #ffffff;
-        --uh: #2563eb;
-        --uh-tint: #e8effd;
-        --uh-chip: #2563eb;
+        --uh: #7c3aed;
+        --uh-tint: #f8f5fe;
+        --uh-chip: #7c3aed;
         --uh-on: #ffffff;
         /* AM/PM toggle beside the time pill: the selected side is
            fully filled purple with white text in both modes; the
@@ -209,25 +218,25 @@
           --timer-green: #4ade80;
           --timer-orange: #f59e0b;
           --timer-red: #ef4444;
-          --gosford: #4ade80;
-          --gosford-tint: #152419;
-          --gosford-chip: #166534;
+          --gosford: #2dd4bf;
+          --gosford-tint: #182226;
+          --gosford-chip: #0f766e;
           --gosford-on: #ffffff;
-          --wyong: #a78bfa;
-          --wyong-tint: #221836;
-          --wyong-chip: #6d28d9;
+          --wyong: #60a5fa;
+          --wyong-tint: #1b2034;
+          --wyong-chip: #1d4ed8;
           --wyong-on: #ffffff;
           --answ: #f87171;
-          --answ-tint: #2a1518;
+          --answ-tint: #261a21;
           --answ-chip: #b91c1c;
           --answ-on: #ffffff;
           --pts: #fb923c;
-          --pts-tint: #2b1a0e;
+          --pts-tint: #261c1c;
           --pts-chip: #c2410c;
           --pts-on: #ffffff;
-          --uh: #60a5fa;
-          --uh-tint: #14213d;
-          --uh-chip: #1d4ed8;
+          --uh: #c084fc;
+          --uh-tint: #221c30;
+          --uh-chip: #6d28d9;
           --uh-on: #ffffff;
           /* AM/PM toggle in dark mode: selected stays the same
              filled purple with white text; the unselected side is
@@ -304,11 +313,13 @@
          plain heading, not a drag handle. */
       .page-heading {
         /* Pulled up close under the toolbar: the body's 18px top
-           padding is gone and this -6px margin takes the heading
-           about 24px higher in all — half its 48px size — while
-           the line-height leading still leaves a small gap between
-           the toolbar and the letters, so they never touch. */
-        margin: -6px 0 0; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em;
+           padding is gone and a -6px margin (-0.125em) originally
+           took the heading about 24px higher in all — half its
+           48px size. It has since been brought back down by 20%
+           of its size (0.2em, about 10px at 48px), leaving this
+           small positive margin; using em keeps that 20% true
+           when the heading shrinks on narrow windows. */
+        margin: 0.075em 0 0; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em;
         font-size: min(48px, calc(9vw / var(--app-zoom)));
         color: var(--text);
       }
@@ -666,22 +677,83 @@
         border-radius: 999px; width: 36px; height: 36px; padding: 0; flex-shrink: 0;
       }
       .section-head .clear-btn + .collapse-btn { margin-left: 0; }
-      .cards { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+      .cards { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
       .cards[hidden] { display: none; }
 
       /* --- Reminder tiles --- */
+      /* Tiles are compressed a little (10px vertical padding,
+         tighter line-heights and row margins below) so each
+         box takes less vertical space. */
       .card {
         position: relative; border: 1px solid var(--border); background: var(--bg);
-        border-radius: 16px; padding: 12px 14px;
+        border-radius: 16px; padding: 10px 13px;
       }
-      .card.site-gosford { border-left: 6px solid var(--gosford); background: var(--gosford-tint); }
-      .card.site-wyong { border-left: 6px solid var(--wyong); background: var(--wyong-tint); }
-      .card.site-answ { border-left: 6px solid var(--answ); background: var(--answ-tint); }
-      .card.site-pts { border-left: 6px solid var(--pts); background: var(--pts-tint); }
-      .card.site-uh { border-left: 6px solid var(--uh); background: var(--uh-tint); }
-      .card h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-      .card .note { margin: 2px 0 0; font-size: 14px; line-height: 1.35; color: var(--dim); white-space: pre-wrap; overflow-wrap: anywhere; }
-      .card .due { margin: 4px 0 0; font-size: 12px; color: var(--dim); }
+      /* A categorised tile: the category colour runs down its
+         left side as a 6px stripe (the same deeper --*-chip
+         shade that fills the flat icon tile beside it, so the
+         stripe and icon match, custom Settings colours
+         included), the box itself is only a very faded shade
+         of the colour — the --*-tint values are half their
+         earlier strength, and the border mix is halved to 18%
+         to match — and there is no label pill at the bottom
+         of the box any more. Left padding drops by the extra
+         5px of stripe, so the icon and information sit exactly
+         where they did with a plain 1px border. ACTION tiles
+         keep this stripe too (see .card.action below, which
+         restates it over the red alarm border). */
+      .card.site-gosford { background: var(--gosford-tint); border-color: color-mix(in srgb, var(--gosford) 18%, var(--border)); border-left: 6px solid var(--gosford-chip); padding-left: 8px; }
+      .card.site-wyong { background: var(--wyong-tint); border-color: color-mix(in srgb, var(--wyong) 18%, var(--border)); border-left: 6px solid var(--wyong-chip); padding-left: 8px; }
+      .card.site-answ { background: var(--answ-tint); border-color: color-mix(in srgb, var(--answ) 18%, var(--border)); border-left: 6px solid var(--answ-chip); padding-left: 8px; }
+      .card.site-pts { background: var(--pts-tint); border-color: color-mix(in srgb, var(--pts) 18%, var(--border)); border-left: 6px solid var(--pts-chip); padding-left: 8px; }
+      .card.site-uh { background: var(--uh-tint); border-color: color-mix(in srgb, var(--uh) 18%, var(--border)); border-left: 6px solid var(--uh-chip); padding-left: 8px; }
+      .card-top { display: flex; align-items: flex-start; gap: 12px; }
+      .card-body { min-width: 0; flex: 1; }
+      /* Dividing line between the category icon and the
+         information to its right, as in the preview: a vertical
+         rule midway in the gap, running at least the height of
+         the icon and stretching with taller information.
+         Uncategorised tiles have no icon, so they get no line. */
+      .card-top:has(> .cat-icon) .card-body,
+      .action-top:has(> .cat-icon) .body {
+        border-left: 1px solid color-mix(in srgb, var(--dim) 30%, var(--border));
+        padding-left: 12px; min-height: 58px;
+      }
+      .card.done-card .card-top:has(> .cat-icon) .card-body { min-height: 44px; }
+      .card h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+      .card .note { margin: 1px 0 0; font-size: 14px; line-height: 1.3; color: var(--dim); white-space: pre-wrap; overflow-wrap: anywhere; }
+      .card .due { margin: 3px 0 0; font-size: 12px; color: var(--dim); }
+      /* Category icon tile: a small flat rounded-square badge —
+         glyph (ambulance / hospital / bus / car) over the
+         category code, on one solid fill of the category colour
+         (the deeper --*-chip shade, so the white glyph and code
+         stay readable in light and dark mode alike). No gradient,
+         gloss, border or shadow. A custom colour picked in
+         Settings fills the tile exactly as picked, and the glyph
+         and code flip to dark text on pale picks via --*-on. */
+      .cat-icon {
+        --icon-base: var(--accent);
+        --icon-on: #ffffff;
+        flex: 0 0 auto; width: 58px; height: 58px; border-radius: 14px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        color: var(--icon-on);
+        background: var(--icon-base);
+      }
+      .cat-icon.gosford { --icon-base: var(--gosford-chip); --icon-on: var(--gosford-on); }
+      .cat-icon.wyong { --icon-base: var(--wyong-chip); --icon-on: var(--wyong-on); }
+      .cat-icon.answ { --icon-base: var(--answ-chip); --icon-on: var(--answ-on); }
+      .cat-icon.pts { --icon-base: var(--pts-chip); --icon-on: var(--pts-on); }
+      .cat-icon.uh { --icon-base: var(--uh-chip); --icon-on: var(--uh-on); }
+      .cat-icon svg { width: 40px; height: 25px; display: block; }
+      .cat-icon .glyph { fill: var(--icon-on); }
+      .cat-icon .cut { fill: var(--icon-base); }
+      .cat-icon .ray { stroke: var(--icon-on); stroke-width: 3; stroke-linecap: round; }
+      .cat-icon .cat-code {
+        font-size: 12px; font-weight: 800; line-height: 1.1; letter-spacing: 0.02em;
+      }
+      /* Smaller badge on Completed tiles. */
+      .cat-icon.cat-icon-sm { width: 44px; height: 44px; border-radius: 11px; }
+      .cat-icon.cat-icon-sm svg { width: 30px; height: 19px; }
+      .cat-icon.cat-icon-sm .cat-code { font-size: 10px; }
       .site-chip {
         display: inline-flex; align-items: center; border-radius: 999px;
         padding: 2px 8px; font-size: 12px; font-weight: 700; color: #ffffff;
@@ -691,24 +763,39 @@
       .site-chip.answ { background: var(--answ-chip); color: var(--answ-on); }
       .site-chip.pts { background: var(--pts-chip); color: var(--pts-on); }
       .site-chip.uh { background: var(--uh-chip); color: var(--uh-on); }
-      /* Category labels on the reminder cards themselves (Upcoming,
-         ACTION and Completed) and in the detail pop-up keep their
-         readable chip text colour in both light and dark mode, same
-         as in Help — no dimmed card text colour may override them.
-         The --*-on colour flips to dark text when a pale custom
-         colour is picked in Settings, so the label stays readable. */
-      .card .site-chip.gosford, .dialog .site-chip.gosford { color: var(--gosford-on); }
-      .card .site-chip.wyong, .dialog .site-chip.wyong { color: var(--wyong-on); }
-      .card .site-chip.answ, .dialog .site-chip.answ { color: var(--answ-on); }
-      .card .site-chip.pts, .dialog .site-chip.pts { color: var(--pts-on); }
-      .card .site-chip.uh, .dialog .site-chip.uh { color: var(--uh-on); }
-      .chip-row { margin-top: 6px; }
+      /* The category label pill now only appears where the full
+         name is spelled out — the detail pop-up, Settings and
+         Help; the reminder tiles themselves carry the icon tile
+         instead. Its text keeps the readable chip colour in both
+         modes; the --*-on colour flips to dark text when a pale
+         custom colour is picked in Settings. */
+      .dialog .site-chip.gosford { color: var(--gosford-on); }
+      .dialog .site-chip.wyong { color: var(--wyong-on); }
+      .dialog .site-chip.answ { color: var(--answ-on); }
+      .dialog .site-chip.pts { color: var(--pts-on); }
+      .dialog .site-chip.uh { color: var(--uh-on); }
+      /* The countdown / edit / Done / delete row runs the full
+         inner width of the tile: the countdown aligns with the
+         icon and information above, and the edit / Done / delete
+         buttons sit right over at the tile's right edge (nudged
+         4px into the tile padding). The dividing line above the
+         row stops a little short at both ends — inset 4px from
+         the row's left and right edges, so there's a small gap
+         between the line and the tile edges (much less than the
+         old narrower row left, but not running edge to edge).
+         Everything in the row keeps its size (24px countdown,
+         36px buttons below). */
       .card .controls {
-        margin-top: 8px; display: flex; align-items: center; gap: 8px;
-        border-top: 1px solid var(--border); padding-top: 8px;
+        position: relative;
+        margin: 7px 0 0; display: flex; align-items: center; gap: 8px;
+        padding-top: 7px;
+      }
+      .card .controls::before {
+        content: ""; position: absolute; top: 0; left: 4px; right: 4px;
+        border-top: 1px solid var(--border);
       }
       .countdown { margin: 0; font-size: 24px; font-weight: 700; line-height: 1; }
-      .controls .right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+      .controls .right { margin-left: auto; margin-right: -4px; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
       .ctl-btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 4px;
         border: 1px solid var(--border); background: transparent; color: var(--text);
@@ -716,13 +803,19 @@
       }
       .ctl-btn.icon-only { color: var(--dim); padding: 6px 12px; }
 
-      /* ACTION cards */
-      .card.action { border: 2px solid var(--alarm); padding: 12px; }
-      .card.action.site-gosford { border-left: 6px solid var(--gosford); }
-      .card.action.site-wyong { border-left: 6px solid var(--wyong); }
-      .card.action.site-answ { border-left: 6px solid var(--answ); }
-      .card.action.site-pts { border-left: 6px solid var(--pts); }
-      .card.action.site-uh { border-left: 6px solid var(--uh); }
+      /* ACTION cards: red border all round; a categorised tile's
+         icon badge sits beside the tick in place of the alarm
+         glyph, an uncategorised one keeps the alarm glyph. A
+         categorised ACTION tile keeps its category stripe down
+         the left side in place of that side's red border (the
+         other three sides stay red), with left padding trimmed
+         so the tick stays put. */
+      .card.action { border: 2px solid var(--alarm); padding: 10px 12px; }
+      .card.action.site-gosford { border-left: 6px solid var(--gosford-chip); padding-left: 8px; }
+      .card.action.site-wyong { border-left: 6px solid var(--wyong-chip); padding-left: 8px; }
+      .card.action.site-answ { border-left: 6px solid var(--answ-chip); padding-left: 8px; }
+      .card.action.site-pts { border-left: 6px solid var(--pts-chip); padding-left: 8px; }
+      .card.action.site-uh { border-left: 6px solid var(--uh-chip); padding-left: 8px; }
       .action-top { display: flex; align-items: flex-start; gap: 12px; }
       .action-top label.tick { display: flex; align-items: center; padding: 4px; cursor: pointer; flex-shrink: 0; }
       .action-top input[type="checkbox"] { width: 24px; height: 24px; cursor: pointer; accent-color: var(--alarm); }
@@ -730,8 +823,8 @@
       .action-top .body { min-width: 0; flex: 1; }
       .action-top h3 { font-weight: 800; }
       .action-top .note { color: var(--text); }
-      .overdue { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: var(--alarm); }
-      .action-controls { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .overdue { margin: 3px 0 0; font-size: 14px; font-weight: 700; color: var(--alarm); }
+      .action-controls { margin-top: 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
       .snooze-label { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; }
       .snooze-btn {
         border: 2px solid var(--text); background: var(--surface); color: var(--text);
@@ -744,12 +837,21 @@
         border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 700; min-height: 36px;
       }
 
-      /* Active reminders (Upcoming and ACTION) in dark mode: pure
-         white text instead of the faded dim colour, so the title,
-         note, due line and controls are easy to read on the dark
-         card. Completed cards keep their faded look, light mode is
-         unchanged, and the countdown colours, category chips and
-         red overdue line keep their own colours. */
+      /* Active reminder tiles (the jobs: Upcoming and ACTION)
+         carry plain, unfaded text in both modes — pure black in
+         light/day mode, pure white in dark mode — instead of the
+         faded grey dim colour, so the title, note, due line and
+         controls are easy to read on the tile. Completed cards
+         keep their faded look, and the countdown colours,
+         category icon tiles and red overdue line keep their
+         own colours. */
+      :root[data-theme="light"] .card:not(.done-card) { color: #000000; }
+      :root[data-theme="light"] .card:not(.done-card) h3,
+      :root[data-theme="light"] .card:not(.done-card) .note,
+      :root[data-theme="light"] .card:not(.done-card) .due,
+      :root[data-theme="light"] .card:not(.done-card) .ctl-btn,
+      :root[data-theme="light"] .card:not(.done-card) .snooze-label,
+      :root[data-theme="light"] .card:not(.done-card) .snooze-btn { color: #000000; }
       :root[data-theme="dark"] .card:not(.done-card) { color: #ffffff; }
       :root[data-theme="dark"] .card:not(.done-card) h3,
       :root[data-theme="dark"] .card:not(.done-card) .note,
@@ -758,22 +860,82 @@
       :root[data-theme="dark"] .card:not(.done-card) .snooze-label,
       :root[data-theme="dark"] .card:not(.done-card) .snooze-btn { color: #ffffff; }
 
-      /* Completed cards */
-      .card.done-card .title-line { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-weight: 500; color: var(--dim); }
-      .card.done-card .title-line .icon { margin-top: 2px; color: var(--accent); }
-      .card.done-card .title-line span { text-decoration: line-through; overflow-wrap: anywhere; }
+      /* Completed cards, after Jordan's mockup: the category
+         icon and its dividing line on the left (above), then a
+         filled tick circle in the category colour beside the
+         bold struck-through title, a pale "Completed" pill in
+         the same colour at the top right, the note under the
+         title, and a calendar line ("Completed Sat, 12 Dec,
+         5:29 pm") with round outline edit/delete buttons at
+         the bottom right. The colour stripe down the left side
+         and the very faded tint are the usual categorised-tile
+         ones; an uncategorised tile gets a plain green tick
+         and pill. The mockup's tiles are tall, so this is the
+         compressed version: tighter padding, a 20px tick, a
+         small pill and 32px round buttons, so a completed job
+         takes noticeably less vertical space. A custom colour
+         picked in Settings drives the tick and pill too, via
+         the same --*-chip shade as the stripe and icon (and
+         --*-on flips the tick to dark on pale picks); the pill
+         text is that colour pulled toward the page text, so
+         it stays readable in light and dark mode alike. */
+      .card.done-card {
+        --done-colour: #15803d;
+        --done-on: #ffffff;
+        padding: 9px 11px;
+      }
+      .card.done-card.site-gosford { --done-colour: var(--gosford-chip); --done-on: var(--gosford-on); padding-left: 6px; }
+      .card.done-card.site-wyong { --done-colour: var(--wyong-chip); --done-on: var(--wyong-on); padding-left: 6px; }
+      .card.done-card.site-answ { --done-colour: var(--answ-chip); --done-on: var(--answ-on); padding-left: 6px; }
+      .card.done-card.site-pts { --done-colour: var(--pts-chip); --done-on: var(--pts-on); padding-left: 6px; }
+      .card.done-card.site-uh { --done-colour: var(--uh-chip); --done-on: var(--uh-on); padding-left: 6px; }
+      .done-head { display: flex; align-items: flex-start; gap: 8px; }
+      .card.done-card .title-line {
+        display: flex; align-items: flex-start; gap: 8px; margin: 0;
+        min-width: 0; flex: 1;
+        font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--dim);
+      }
+      .done-tick {
+        flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px;
+        border-radius: 999px; background: var(--done-colour); color: var(--done-on);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .done-tick .icon { width: 12px; height: 12px; stroke-width: 3; }
+      .card.done-card .title-line .done-title {
+        text-decoration: line-through; overflow-wrap: anywhere; min-width: 0;
+      }
+      .done-pill {
+        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+        border-radius: 999px; padding: 3px 9px;
+        font-size: 12px; font-weight: 700; line-height: 1.3; white-space: nowrap;
+        background: color-mix(in srgb, var(--done-colour) 16%, transparent);
+        color: color-mix(in srgb, var(--done-colour) 76%, var(--text));
+      }
+      .done-pill .icon { width: 13px; height: 13px; stroke-width: 3; }
       .card.done-card .note { padding-left: 28px; }
       .done-meta {
-        margin-top: 4px; padding-left: 28px; display: flex; flex-wrap: wrap;
+        margin-top: 2px; padding-left: 28px; display: flex; flex-wrap: nowrap;
         align-items: center; gap: 4px 8px; font-size: 12px; color: var(--dim);
       }
-      .done-meta .right { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+      .done-when { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+      .done-when .icon { width: 15px; height: 15px; flex-shrink: 0; }
+      .done-when-text { min-width: 0; overflow-wrap: anywhere; }
+      .done-meta .right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
       .mini-btn {
         border: 0; background: none; color: var(--dim); border-radius: 999px;
         padding: 8px; display: inline-flex; min-height: 36px; min-width: 36px;
         align-items: center; justify-content: center;
       }
-      .done-chip { padding-left: 28px; margin-top: 6px; }
+      /* Round outline edit/delete buttons on completed tiles,
+         as in the mockup (the pop-up close buttons keep the
+         plain .mini-btn look above). */
+      .card.done-card .mini-btn {
+        border: 1px solid color-mix(in srgb, var(--dim) 45%, var(--border));
+        background: transparent; color: var(--dim);
+        width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0;
+      }
+      .card.done-card .mini-btn .icon-sm { width: 15px; height: 15px; }
+      .card.done-card .mini-btn:hover { color: var(--text); border-color: var(--dim); }
 
       /* Ringing animation */
       @keyframes alarm-flash {
@@ -901,7 +1063,7 @@
       .btn-ghost:disabled { opacity: 0.45; cursor: default; }
       .zoom-error { margin: 10px 0 0; font-size: 14px; font-weight: 500; color: var(--alarm); }
       /* Reminder colours (Settings): one row per category — its
-         label chip exactly as it appears on a reminder, the words
+         label chip, the words
          that trigger it, and a colour swatch to tap and change.
          Two across, stacking to one on narrow windows. */
       .colour-controls { flex: 1 1 100%; min-width: 0; }
@@ -1074,6 +1236,7 @@
         alarmClock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/>',
         history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
         checkCircle: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/>',
         chevronDown: '<path d="m6 9 6 6 6-6"/>',
         chevronUp: '<path d="m18 15-6-6-6 6"/>',
         plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
@@ -1192,32 +1355,80 @@
           "T" + pad2(date.getHours()) + ":" + pad2(date.getMinutes());
       }
 
-      /* Reminder colour coding: Gosford (GDH / Gosford) is green,
-         Wyong (WYG / Wyong) is purple, Ambulance (ANSW /
-         Ambulance) is red, Patient Transport Service (PTS /
-         Patient Transport Service) is orange and Uber Health (UH / Uber Health)
-         is blue. Whichever is mentioned first — in the title,
-         then the information — wins, so "PTS for Wyong" is
-         orange while "Wyong PTS" is purple. Each colour can be
-         changed in Settings; the defaults below are the light-mode
-         colours the Settings swatches start from. */
+      /* Reminder categories, shown on each tile as an icon badge
+         (glyph over code, day/night styles in the CSS): Gosford
+         (GDH / Gosford) teal-green hospital, Wyong (WYG / WDH / Wyong)
+         blue hospital, Ambulance (ANSW / Ambulance) red
+         ambulance, Patient Transport Service (PTS / Patient
+         Transport Service) orange bus and Uber Health (UH /
+         Uber Health) purple car. Whichever is mentioned first —
+         in the title, then the information — wins, so "PTS for
+         Wyong" is orange while "Wyong PTS" is blue. Each colour
+         can be changed in Settings; the defaults below are the
+         light-mode colours the Settings swatches start from. */
       var CATEGORIES = [
-        { key: "gosford", chip: "GDH \u00b7 Gosford", name: "Gosford",
+        { key: "gosford", chip: "GDH \u00b7 Gosford", name: "Gosford", code: "GDH", glyph: "hospital",
           words: "GDH or Gosford", meta: "Gosford (GDH)",
-          pattern: /\b(gdh|gosford)\b/i, defaultColour: "#15803d" },
-        { key: "wyong", chip: "WYG \u00b7 Wyong", name: "Wyong",
-          words: "WYG or Wyong", meta: "Wyong (WYG)",
-          pattern: /\b(wyg|wyong)\b/i, defaultColour: "#7c3aed" },
-        { key: "answ", chip: "ANSW \u00b7 Ambulance", name: "Ambulance",
+          pattern: /\b(gdh|gosford)\b/i, defaultColour: "#0d9488" },
+        { key: "wyong", chip: "WYG \u00b7 Wyong", name: "Wyong", code: "WYG", glyph: "hospital",
+          words: "WYG, WDH or Wyong", meta: "Wyong (WYG)",
+          pattern: /\b(wyg|wdh|wyong)\b/i, defaultColour: "#2563eb" },
+        { key: "answ", chip: "ANSW \u00b7 Ambulance", name: "Ambulance", code: "ANSW", glyph: "ambulance",
           words: "ANSW or Ambulance", meta: "Ambulance (ANSW)",
           pattern: /\b(answ|ambulances?)\b/i, defaultColour: "#dc2626" },
-        { key: "pts", chip: "PTS \u00b7 Patient Transport Service", name: "Patient Transport Service",
+        { key: "pts", chip: "PTS \u00b7 Patient Transport Service", name: "Patient Transport Service", code: "PTS", glyph: "bus",
           words: "PTS or Patient Transport Service", meta: "Patient Transport Service (PTS)",
           pattern: /\b(pts|patient\s+transport\s+service)\b/i, defaultColour: "#ea580c" },
-        { key: "uh", chip: "UH \u00b7 Uber Health", name: "Uber Health",
+        { key: "uh", chip: "UH \u00b7 Uber Health", name: "Uber Health", code: "UH", glyph: "car",
           words: "UH or Uber Health", meta: "Uber Health (UH)",
-          pattern: /\b(uh|uber\s*health)\b/i, defaultColour: "#2563eb" }
+          pattern: /\b(uh|uber\s*health)\b/i, defaultColour: "#7c3aed" }
       ];
+      /* White glyphs for the icon tiles, drawn on a 64x40 grid:
+         .glyph is the white silhouette, .cut the details knocked
+         out of it in the tile colour (cross, windows, lights). */
+      var CATEGORY_GLYPHS = {
+        hospital:
+          '<svg viewBox="0 0 64 40" aria-hidden="true" focusable="false">' +
+          '<path class="glyph" d="M23 2h18v8h13v28H39v-9a7 7 0 0 0-14 0v9H10V10h13z"/>' +
+          '<path class="cut" d="M30 4h4v3h3v4h-3v3h-4v-3h-3v-4h3z"/>' +
+          '<rect class="cut" x="12.5" y="15" width="4" height="5" rx="1"/>' +
+          '<rect class="cut" x="18" y="15" width="4" height="5" rx="1"/>' +
+          '<rect class="cut" x="12.5" y="24" width="4" height="5" rx="1"/>' +
+          '<rect class="cut" x="18" y="24" width="4" height="5" rx="1"/>' +
+          '<rect class="cut" x="42" y="15" width="4" height="5" rx="1"/>' +
+          '<rect class="cut" x="47.5" y="15" width="4" height="5" rx="1"/>' +
+          '<rect class="cut" x="42" y="24" width="4" height="5" rx="1"/>' +
+          '<rect class="cut" x="47.5" y="24" width="4" height="5" rx="1"/></svg>',
+        ambulance:
+          '<svg viewBox="0 0 64 40" aria-hidden="true" focusable="false">' +
+          '<path class="ray" d="M40 1v5M33 3l2.5 4M47 3l-2.5 4" fill="none"/>' +
+          '<path class="glyph" d="M4 30V13a3 3 0 0 1 3-3h30l8 10 10 3a5 5 0 0 1 4 5v2H4z"/>' +
+          '<rect class="cut" x="4" y="26.5" width="55" height="2"/>' +
+          '<path class="cut" d="M16 14h4v3h3v4h-3v3h-4v-3h-3v-4h3z"/>' +
+          '<path class="cut" d="M41 14l5.5 6.5H41z"/>' +
+          '<circle class="glyph" cx="16" cy="31" r="5.5"/>' +
+          '<circle class="glyph" cx="48" cy="31" r="5.5"/>' +
+          '<circle class="cut" cx="16" cy="31" r="2.2"/>' +
+          '<circle class="cut" cx="48" cy="31" r="2.2"/></svg>',
+        bus:
+          '<svg viewBox="0 0 64 40" aria-hidden="true" focusable="false">' +
+          '<rect class="glyph" x="7" y="11" width="5" height="9" rx="2"/>' +
+          '<rect class="glyph" x="52" y="11" width="5" height="9" rx="2"/>' +
+          '<rect class="glyph" x="12" y="3" width="40" height="34" rx="8"/>' +
+          '<rect class="cut" x="17" y="8" width="30" height="13" rx="4"/>' +
+          '<circle class="cut" cx="19" cy="28" r="3"/>' +
+          '<circle class="cut" cx="45" cy="28" r="3"/>' +
+          '<rect class="cut" x="26" y="27" width="12" height="3" rx="1.5"/></svg>',
+        car:
+          '<svg viewBox="0 0 64 40" aria-hidden="true" focusable="false">' +
+          '<rect class="glyph" x="4" y="19" width="7" height="4.5" rx="2"/>' +
+          '<rect class="glyph" x="53" y="19" width="7" height="4.5" rx="2"/>' +
+          '<path class="glyph" d="M10 34v-8a6 6 0 0 1 4-5.5L18 10a6 6 0 0 1 5.5-3.5h17A6 6 0 0 1 46 10l4 10.5A6 6 0 0 1 54 26v8h-7v-3H17v3z"/>' +
+          '<path class="cut" d="M20.5 11.5h23l3 8h-29z"/>' +
+          '<ellipse class="cut" cx="16" cy="25.5" rx="4" ry="2.6"/>' +
+          '<ellipse class="cut" cx="48" cy="25.5" rx="4" ry="2.6"/>' +
+          '<text class="cut" x="32" y="33.5" text-anchor="middle" font-size="11" font-weight="800">U</text></svg>'
+      };
       function categoryByKey(key) {
         for (var i = 0; i < CATEGORIES.length; i++) {
           if (CATEGORIES[i].key === key) return CATEGORIES[i];
@@ -1239,12 +1450,26 @@
         if (!cat) return "";
         return '<span class="site-chip ' + cat.key + '">' + esc(cat.chip) + "</span>";
       }
+      /* The icon badge on a reminder tile: glyph over the code
+         (GDH / WYG / ANSW / PTS / UH), labelled with the full
+         category name for screen readers. Completed tiles get
+         the smaller badge. */
+      function categoryIconHtml(key, small) {
+        var cat = key && categoryByKey(key);
+        if (!cat) return "";
+        return '<span class="cat-icon ' + cat.key + (small ? " cat-icon-sm" : "") +
+          '" role="img" aria-label="' + esc(cat.meta) + '">' +
+          CATEGORY_GLYPHS[cat.glyph] +
+          '<span class="cat-code" aria-hidden="true">' + esc(cat.code) + "</span></span>";
+      }
       /* Custom category colours (Settings): one picked colour per
          category, remembered between visits like dark mode and
-         Zoom. A picked colour drives the card's side stripe and
-         its label chip exactly as picked, in light and dark mode
-         alike; the card's pale background tint is mixed from it,
-         and the chip's text flips between white and dark so the
+         Zoom. A picked colour drives the tile's left-side stripe,
+         its icon badge and its label chip exactly as picked, in
+         light and dark mode alike; the card's very faded
+         background tint is mixed from it at 6% (half its earlier
+         12%, matching the halved default tints), and the chip's
+         text flips between white and dark so the
          label stays readable on pale colours. With no custom
          colour the stylesheet's light/dark defaults apply. */
       var COLOURS_KEY = "instant-reminders-colours";
@@ -1280,7 +1505,7 @@
             root.style.setProperty("--" + cat.key, custom);
             root.style.setProperty("--" + cat.key + "-chip", custom);
             root.style.setProperty("--" + cat.key + "-tint",
-              "color-mix(in srgb, " + custom + " 12%, var(--surface))");
+              "color-mix(in srgb, " + custom + " 6%, var(--surface))");
             root.style.setProperty("--" + cat.key + "-on", chipTextOn(custom));
           } else {
             root.style.removeProperty("--" + cat.key);
@@ -1652,11 +1877,14 @@
         var remaining = r.dueAt - now;
         var category = detectCategory(r.title, r.note);
         return '<article class="card' + (category ? " site-" + category : "") + '" id="reminder-' + r.id + '" data-open="' + r.id + '">' +
-          "<h3>" + esc(r.title) + "</h3>" +
-          (r.note ? '<p class="note">' + esc(r.note) + "</p>" : "") +
-          '<p class="due">Due ' + esc(formatClock(r.dueAt)) +
-            (r.snoozeCount > 0 ? " · snoozed " + r.snoozeCount + "×" : "") + "</p>" +
-          (category ? '<div class="chip-row">' + categoryChipHtml(category) + "</div>" : "") +
+          '<div class="card-top">' + categoryIconHtml(category) +
+            '<div class="card-body">' +
+              "<h3>" + esc(r.title) + "</h3>" +
+              (r.note ? '<p class="note">' + esc(r.note) + "</p>" : "") +
+              '<p class="due">Due ' + esc(formatClock(r.dueAt)) +
+                (r.snoozeCount > 0 ? " · snoozed " + r.snoozeCount + "×" : "") + "</p>" +
+            "</div>" +
+          "</div>" +
           '<div class="controls" data-nodbl>' +
             '<p class="countdown mono tabular" style="color:' + countdownColor(remaining) + '" aria-label="' + esc(formatCountdown(remaining)) + ' remaining">' + esc(formatCountdown(remaining)) + "</p>" +
             '<div class="right">' +
@@ -1679,13 +1907,13 @@
             '<label class="tick" title="Mark complete" data-nodbl>' +
               '<input type="checkbox" data-act="complete-check" data-id="' + r.id + '" aria-label="Mark ' + esc(r.title) + ' complete" />' +
             "</label>" +
-            '<span class="alarm-icon alarm-pulsing">' + icon("alarmClock", "icon-lg") + "</span>" +
+            (category ? categoryIconHtml(category)
+              : '<span class="alarm-icon alarm-pulsing">' + icon("alarmClock", "icon-lg") + "</span>") +
             '<div class="body">' +
               "<h3>" + esc(r.title) + "</h3>" +
               (r.note ? '<p class="note">' + esc(r.note) + "</p>" : "") +
               '<p class="overdue">Due ' + esc(formatClock(r.dueAt)) + " · " + esc(formatOverdue(overdueBy)) +
                 (r.snoozeCount > 0 ? " · snoozed " + r.snoozeCount + "×" : "") + "</p>" +
-              (category ? '<div class="chip-row">' + categoryChipHtml(category) + "</div>" : "") +
             "</div>" +
           "</div>" +
           '<div class="action-controls" data-nodbl>' +
@@ -1700,17 +1928,25 @@
       function completedCard(r) {
         var category = detectCategory(r.title, r.note);
         return '<div class="card done-card' + (category ? " site-" + category : "") + '" data-open="' + r.id + '">' +
-          '<p class="title-line">' + icon("check") + "<span>" + esc(r.title) + "</span></p>" +
-          (r.note ? '<p class="note">' + esc(r.note) + "</p>" : "") +
-          '<div class="done-meta">' +
-            "<span>Completed " + (r.completedAt ? esc(formatStamp(r.completedAt)) : "") +
-              (r.snoozeCount > 0 ? " · snoozed " + r.snoozeCount + "×" : "") + "</span>" +
-            '<span class="right" data-nodbl>' +
-              '<button type="button" class="mini-btn" data-act="open" data-id="' + r.id + '" aria-label="View or edit ' + esc(r.title) + '">' + icon("pencil", "icon-sm") + "</button>" +
-              '<button type="button" class="mini-btn" data-act="delete" data-id="' + r.id + '" aria-label="Delete completed reminder ' + esc(r.title) + '">' + icon("trash", "icon-sm") + "</button>" +
-            "</span>" +
+          '<div class="card-top">' + categoryIconHtml(category, true) +
+            '<div class="card-body">' +
+              '<div class="done-head">' +
+                '<p class="title-line"><span class="done-tick" aria-hidden="true">' + icon("check") +
+                  '</span><span class="done-title">' + esc(r.title) + "</span></p>" +
+                '<span class="done-pill">' + icon("check") + "Completed</span>" +
+              "</div>" +
+              (r.note ? '<p class="note">' + esc(r.note) + "</p>" : "") +
+              '<div class="done-meta">' +
+                '<span class="done-when">' + icon("calendar") +
+                  '<span class="done-when-text">Completed ' + (r.completedAt ? esc(formatStamp(r.completedAt)) : "") +
+                  (r.snoozeCount > 0 ? " · snoozed " + r.snoozeCount + "×" : "") + "</span></span>" +
+                '<span class="right" data-nodbl>' +
+                  '<button type="button" class="mini-btn" data-act="open" data-id="' + r.id + '" aria-label="View or edit ' + esc(r.title) + '">' + icon("pencil", "icon-sm") + "</button>" +
+                  '<button type="button" class="mini-btn" data-act="delete" data-id="' + r.id + '" aria-label="Delete completed reminder ' + esc(r.title) + '">' + icon("trash", "icon-sm") + "</button>" +
+                "</span>" +
+              "</div>" +
+            "</div>" +
           "</div>" +
-          (category ? '<div class="done-chip">' + categoryChipHtml(category) + "</div>" : "") +
         "</div>";
       }
 
@@ -2481,7 +2717,7 @@
               '<button type="button" id="settings-time-12" data-time-format="12" aria-pressed="' + String(timeFormat === "12") + '">12-hour</button>' +
               '<button type="button" id="settings-time-24" data-time-format="24" aria-pressed="' + String(timeFormat === "24") + '">24-hour</button>' +
             '</div></div>' +
-            '<div class="setting-row"><div class="setting-copy"><strong>Reminder colours</strong><span>Reminders are colour-coded by whichever of these words comes first in the title or information. Tap a colour to change it \u2014 your choices are remembered.</span></div>' +
+            '<div class="setting-row"><div class="setting-copy"><strong>Reminder colours</strong><span>Reminders get the icon and colour of whichever of these words comes first in the title or information. Tap a colour to change it \u2014 your choices are remembered.</span></div>' +
             '<div class="colour-controls"><div class="colour-grid">' + colourItems + '</div>' +
               '<div class="colour-reset-row"><button type="button" class="btn-ghost" id="colours-reset"' +
               (coloursCustomised ? "" : " disabled") + '>Reset colours</button></div>' +
@@ -2526,8 +2762,8 @@
         settingsSlot.querySelector("#zoom-reset").addEventListener("click", function () { setZoom(100, "zoom-reset"); });
         /* Colour swatches apply as they are picked — no re-render,
            so the colour picker stays open while choosing; the
-           label chips beside them update from the same variables
-           the reminder cards use. */
+           label chips beside them — and the icon tiles on the
+           reminder cards — update from the same variables. */
         settingsSlot.querySelectorAll("[data-colour]").forEach(function (input) {
           input.addEventListener("input", function () {
             setCustomColour(input.getAttribute("data-colour"), input.value);
@@ -2591,7 +2827,7 @@
                 '<span>' + categoryChipHtml("pts") + '</span>' +
                 '<span>' + categoryChipHtml("uh") + '</span>' +
               '</div>' +
-              '<p>Write GDH, Gosford, WYG, Wyong, ANSW, Ambulance, PTS, Patient Transport Service, UH or Uber Health in the title or information and the reminder gets that colour \u2014 whichever comes first wins. Change any of the colours in Settings.</p>' +
+              '<p>Write GDH, Gosford, WYG, WDH, Wyong, ANSW, Ambulance, PTS, Patient Transport Service, UH or Uber Health in the title or information and the reminder gets that icon and colour \u2014 whichever comes first wins. Change any of the colours in Settings.</p>' +
             '</div>' +
             '<div class="dialog-actions"><button type="button" class="btn-accent save-btn" id="help-done">Got it</button></div>' +
           '</div></div>';

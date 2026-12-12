@@ -80,9 +80,13 @@
       mode alike. The controls and every button in them are
       app-region: no-drag, so their clicks are never swallowed as
       window drags. Below the bar, "Instant Reminders" is a big
-      page heading above the Title field. Reminders are kept in the page while it is open; keep the tab
-      (or installed app window) open and alarms, notifications and
-      countdowns all run from here.
+      page heading above the Title field. Reminders are saved in this
+      browser/app on this computer, so closing, reopening or updating
+      the app keeps them — only uninstalling the app or clearing the
+      site's cached data in Edge erases them. Keep the tab (or
+      installed app window) open for alarms and notifications to fire
+      at the due time; a reminder that comes due while the app is
+      closed lands in Action when it is next opened.
     -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -232,10 +236,10 @@
            the toolbar is then fixed in the title-bar area, out of
            the flow, so the body pads down past it (see the overlay
            rules below) and the heading starts below the bar. */
-        padding: var(--sheet-top-pad, 18px) 18px 24px;
+        padding: var(--sheet-top-pad, 0px) 18px 24px;
       }
       @media (max-width: 480px) {
-        .sheet-body { padding: var(--sheet-top-pad, 18px) 14px 24px; }
+        .sheet-body { padding: var(--sheet-top-pad, 0px) 14px 24px; }
       }
 
       /* Big page heading, between the toolbar and the Title field.
@@ -247,7 +251,12 @@
          width instead of overflowing at large zoom sizes. It is a
          plain heading, not a drag handle. */
       .page-heading {
-        margin: 0; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em;
+        /* Pulled up close under the toolbar: the body's 18px top
+           padding is gone and this -6px margin takes the heading
+           about 24px higher in all — half its 48px size — while
+           the line-height leading still leaves a small gap between
+           the toolbar and the letters, so they never touch. */
+        margin: -6px 0 0; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em;
         font-size: min(48px, calc(9vw / var(--app-zoom)));
         color: var(--text);
       }
@@ -363,7 +372,7 @@
           --topbar-padding: 0;
           --topbar-bg: var(--surface);
           --topbar-z: 60;
-          --sheet-top-pad: calc((env(titlebar-area-y, 0px) + env(titlebar-area-height, 40px)) / var(--app-zoom) + 18px);
+          --sheet-top-pad: calc((env(titlebar-area-y, 0px) + env(titlebar-area-height, 40px)) / var(--app-zoom));
         }
         header.top { flex-wrap: nowrap; }
         /* Explicitly no-drag + clickable in the overlay too, on
@@ -402,7 +411,7 @@
         --topbar-padding: 0;
         --topbar-bg: var(--surface);
         --topbar-z: 60;
-        --sheet-top-pad: calc((env(titlebar-area-y, 0px) + env(titlebar-area-height, 40px)) / var(--app-zoom) + 18px);
+        --sheet-top-pad: calc((env(titlebar-area-y, 0px) + env(titlebar-area-height, 40px)) / var(--app-zoom));
       }
       :root.wco-active header.top { flex-wrap: nowrap; }
       /* Explicitly no-drag + clickable in the overlay too, on the
@@ -455,7 +464,9 @@
       .field:focus { border-color: var(--accent); }
       textarea.field { margin-top: 12px; resize: vertical; line-height: 1.4; }
       .remind-label { margin: 16px 0 0; font-size: 18px; font-weight: 700; }
-      /* Preset chips and the Custom box share one single row. */
+      /* Preset chips share one single row, stretching to the full width.
+         (The Custom minutes box that used to sit after 60m is gone —
+         the Remind at field below covers any other time.) */
       .chips-row { margin-top: 10px; display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
       .chips { display: flex; gap: 5px; flex: 1 1 auto; min-width: 0; }
       .chip {
@@ -474,31 +485,34 @@
       }
       .custom-input:focus { border-color: var(--accent); }
       .custom-input.active { border-color: var(--accent); font-weight: 700; }
-      .chips-row .unit { font-size: 14px; font-weight: 500; flex: 0 0 auto; }
       @media (max-width: 420px) {
         .chips-row { gap: 4px; }
         .chips { gap: 4px; }
         .chip { font-size: min(13px, calc(3.4vw / var(--app-zoom))); padding: 10px 1px; }
         .custom-input { width: 68px; font-size: 13px; }
-        .chips-row .unit { font-size: 13px; }
       }
-      /* "Remind at" line: one clean large time field under the minute
+      /* "Remind at" line: one clean time field under the minute
          chips. The chips and the field are the same target — picking
          30m shows the resulting clock time here, and the hour/minute
          can then be dragged up/down (the scrolling only shows while
          dragging), scrolled with the mouse wheel, or tapped and typed
          over. At rest it is just a digital field, no visible wheels. */
+      /* Slimmed down at Jordan's request: this box's padding and
+         corner radius are about 15% smaller, the time pill inside it
+         about 20% smaller, and the time itself 24px instead of 30px
+         (20% smaller). The pill still stands about 42px tall, so the
+         hour/minute stay easy to drag and tap. */
       .at-row {
-        margin-top: 10px; display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap;
+        margin-top: 10px; display: flex; align-items: center; gap: 7px 12px; flex-wrap: wrap;
         border: 1px solid var(--border); background: var(--bg);
-        border-radius: 24px; padding: 10px 14px;
+        border-radius: 20px; padding: 8px 12px;
       }
       .at-label { font-size: 15px; font-weight: 700; flex: 0 0 auto; }
       .time-field {
         flex: 0 0 auto; display: inline-flex; align-items: center;
         border: 1px solid var(--border); background: var(--surface);
-        border-radius: 16px; padding: 5px 8px;
-        font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--text);
+        border-radius: 13px; padding: 4px 6px;
+        font-size: 24px; font-weight: 700; line-height: 1.15; color: var(--text);
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
       }
       .time-field:focus-within, .at-row.dragging .time-field {
@@ -506,8 +520,8 @@
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
       }
       .time-part {
-        width: calc(2ch + 14px); min-height: 0; border: 0; background: transparent;
-        border-radius: 10px; padding: 3px 2px; text-align: center;
+        width: calc(2ch + 11px); min-height: 0; border: 0; background: transparent;
+        border-radius: 8px; padding: 2px; text-align: center;
         font: inherit; color: inherit; outline: none;
         cursor: ns-resize; touch-action: none;
         transition: background-color 0.15s ease, color 0.15s ease, transform 0.18s ease;
@@ -523,13 +537,13 @@
       }
       .time-colon { color: var(--dim); margin: 0 -3px; user-select: none; }
       .ampm {
-        display: inline-flex; margin-left: 8px; overflow: hidden;
+        display: inline-flex; margin-left: 6px; overflow: hidden;
         border: 1px solid var(--border); border-radius: 999px; background: var(--bg);
       }
       .ampm[hidden] { display: none; }
       .ampm button {
         border: 0; background: transparent; color: var(--dim);
-        min-height: 34px; padding: 5px 10px; font-size: 13px; font-weight: 800;
+        min-height: 30px; padding: 4px 8px; font-size: 12px; font-weight: 800;
       }
       .ampm button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
       .at-hint { font-size: 13px; font-weight: 600; color: var(--text); }
@@ -817,8 +831,6 @@
           <p class="remind-label" id="remind-in-label">Remind me in</p>
           <div class="chips-row" role="group" aria-labelledby="remind-in-label">
             <div class="chips" id="preset-chips"></div>
-            <input id="custom-minutes" class="custom-input tabular" type="number" inputmode="numeric"
-              min="1" max="1440" placeholder="mins" aria-label="Custom minutes" />
           </div>
           <div class="at-row" id="at-row">
             <span class="at-label" id="at-label">Remind at</span>
@@ -886,10 +898,16 @@
       "use strict";
       /* ============================================================
          Instant Reminders — standalone build.
-         State is kept in memory while the page is open (there is no
-         server in the GitHub Pages version). A reminder that comes
-         due rings — flashing card, alarm sound, desktop notification
-         and a flashing tab title — until it is snoozed or completed.
+         There is no server in the GitHub Pages version, so reminders
+         are saved in this browser/app on this computer
+         (localStorage, under a key that stays the same across
+         versions): closing, reopening, hard-refreshing or updating
+         the app keeps Upcoming, Action and Completed as they were.
+         A reminder that comes due rings — flashing card, alarm
+         sound, desktop notification and a flashing tab title —
+         until it is snoozed or completed, including one that came
+         due while the app was closed, which lands in Action on the
+         next open.
          ============================================================ */
 
       var PRESETS = [5, 10, 15, 30, 45, 60];
@@ -1054,6 +1072,107 @@
       var notifiedIds = new Set();
       var actionError = "";
       var completedCollapsed = false;
+      /* Reminders are saved in this browser/app (localStorage), so
+         closing, reopening, hard-refreshing or updating the app —
+         a new index.html on GitHub Pages — keeps them. The storage
+         key is fixed and must never change between versions, or an
+         update would look in the wrong place and find nothing.
+         Due times are saved as absolute timestamps, so on reopen
+         Upcoming countdowns pick up from the real due time, and a
+         reminder that came due while the app was closed lands in
+         ACTION (flashing, and ringing/notifying unless Silent is
+         on). Completed reminders stay completed, with their
+         completed time, and can still be recommenced. */
+      var REMINDERS_KEY = "instant-reminders-reminders";
+      /* If saved data can't be read, leave it untouched rather than
+         wiping it: saving is held off until the user actually
+         changes a reminder in this visit. */
+      var remindersLoadFailed = false;
+      function saveReminders() {
+        try {
+          window.localStorage.setItem(REMINDERS_KEY, JSON.stringify({
+            v: 1,
+            nextId: nextId,
+            reminders: reminders,
+            notifiedIds: Array.from(notifiedIds)
+          }));
+        } catch (e) { /* storage unavailable/full: reminders still work for this visit */ }
+      }
+      function savedTimestamp(value) {
+        if (typeof value === "number" && isFinite(value) && value > 0) return value;
+        if (typeof value === "string" && value) {
+          var parsed = Date.parse(value);
+          if (!Number.isNaN(parsed) && parsed > 0) return parsed;
+        }
+        return null;
+      }
+      /* Restore saved reminders, tolerating older or partial data:
+         a bare array, missing fields and date strings are all read
+         in with sensible defaults instead of being thrown away.
+         Only an entry with no title or no usable due time is
+         skipped, since it can't be shown or counted down. */
+      function loadReminders() {
+        var raw = null;
+        try { raw = window.localStorage.getItem(REMINDERS_KEY); } catch (e) { raw = null; }
+        if (!raw) return;
+        var data = null;
+        try { data = JSON.parse(raw); } catch (e) { remindersLoadFailed = true; return; }
+        var list = Array.isArray(data) ? data : (data && Array.isArray(data.reminders) ? data.reminders : null);
+        if (!list) { remindersLoadFailed = true; return; }
+        var seenIds = new Set();
+        var restored = [];
+        list.forEach(function (entry) {
+          if (!entry || typeof entry !== "object") return;
+          var title = typeof entry.title === "string" ? entry.title.trim() : "";
+          var dueAt = savedTimestamp(entry.dueAt);
+          if (!title || dueAt === null) return;
+          var id = Number(entry.id);
+          if (!Number.isInteger(id) || id < 1 || seenIds.has(id)) {
+            id = 1;
+            while (seenIds.has(id)) id += 1;
+          }
+          seenIds.add(id);
+          var done = entry.status === "done";
+          var snoozeCount = Number(entry.snoozeCount);
+          restored.push({
+            id: id,
+            title: title,
+            note: typeof entry.note === "string" && entry.note ? entry.note : null,
+            dueAt: dueAt,
+            status: done ? "done" : "pending",
+            snoozeCount: Number.isInteger(snoozeCount) && snoozeCount > 0 ? snoozeCount : 0,
+            createdAt: savedTimestamp(entry.createdAt) || dueAt,
+            completedAt: done ? savedTimestamp(entry.completedAt) : null
+          });
+        });
+        reminders = restored;
+        var savedNextId = data && !Array.isArray(data) ? Number(data.nextId) : NaN;
+        nextId = Math.max(
+          Number.isInteger(savedNextId) && savedNextId > 0 ? savedNextId : 1,
+          restored.reduce(function (max, r) { return Math.max(max, r.id + 1); }, 1)
+        );
+        var savedNotified = data && !Array.isArray(data) && Array.isArray(data.notifiedIds) ? data.notifiedIds : [];
+        notifiedIds = new Set(savedNotified.map(Number).filter(function (id) {
+          return seenIds.has(id);
+        }));
+      }
+      loadReminders();
+      /* Belt and braces: save once more as the page goes away, so
+         the very last change is never lost. Skipped when the saved
+         data couldn't be read, so unreadable data isn't wiped by
+         merely opening and closing the app. */
+      window.addEventListener("pagehide", function () {
+        if (!remindersLoadFailed) saveReminders();
+      });
+      /* If the app is open in two windows/tabs, keep them in step
+         instead of one overwriting the other's reminders. */
+      window.addEventListener("storage", function (event) {
+        if (event.key !== REMINDERS_KEY) return;
+        remindersLoadFailed = false;
+        if (!event.newValue) { reminders = []; notifiedIds = new Set(); }
+        else loadReminders();
+        if (typeof render === "function") render();
+      });
       /* Silent mode (Settings): when on, a due reminder still lands
          in ACTION and flashes in the app, but with no Windows pop-up
          and no alarm sound. The choice is remembered between visits,
@@ -1176,13 +1295,14 @@
         }
       }
 
-      /* ---------- actions (instant, in-memory) ---------- */
+      /* ---------- actions (instant, saved on every change) ---------- */
       function createReminder(title, note, dueAt) {
         reminders.push({
           id: nextId++, title: title, note: note || null,
           dueAt: dueAt, status: "pending",
           snoozeCount: 0, createdAt: Date.now(), completedAt: null
         });
+        saveReminders();
         render();
       }
       function snoozeReminder(id, minutes) {
@@ -1190,7 +1310,9 @@
         if (!r) return;
         r.dueAt = Date.now() + minutes * 60000;
         r.snoozeCount += 1;
+        notifiedIds.delete(r.id);
         actionError = "";
+        saveReminders();
         render();
       }
       function completeReminder(id) {
@@ -1198,7 +1320,9 @@
         if (!r) return;
         r.status = "done";
         r.completedAt = Date.now();
+        notifiedIds.delete(r.id);
         actionError = "";
+        saveReminders();
         if (selectedId === id) closeDetail();
         render();
       }
@@ -1218,12 +1342,15 @@
         r.createdAt = Date.now();
         notifiedIds.delete(r.id);
         actionError = "";
+        saveReminders();
         if (selectedId === id) closeDetail();
         render();
       }
       function deleteReminder(id) {
         reminders = reminders.filter(function (x) { return x.id !== id; });
+        notifiedIds.delete(id);
         actionError = "";
+        saveReminders();
         if (selectedId === id) closeDetail();
         render();
       }
@@ -1245,6 +1372,7 @@
         disarmClearCompleted();
         reminders = reminders.filter(function (x) { return x.status !== "done"; });
         actionError = "";
+        saveReminders();
         render();
       }
       function onClearCompletedClick() {
@@ -1387,20 +1515,30 @@
            Silent off later doesn't fire a stale pop-up for it. */
         setRingingSound(ringing && !silent);
         setTitleFlash(ringing);
+        var notifiedChanged = false;
         action.forEach(function (r) {
           if (!notifiedIds.has(r.id)) {
             notifiedIds.add(r.id);
+            notifiedChanged = true;
             if (!silent) showNotification(r.title, r.note || "Time to check back on this.", "instant-reminder-" + r.id, r.id);
           }
         });
         var activeIds = new Set(action.map(function (r) { return r.id; }));
-        notifiedIds.forEach(function (id) { if (!activeIds.has(id)) notifiedIds.delete(id); });
+        notifiedIds.forEach(function (id) {
+          if (!activeIds.has(id)) { notifiedIds.delete(id); notifiedChanged = true; }
+        });
+        /* Remember which ACTION reminders have already popped up,
+           so reopening the app doesn't fire the same pop-up again.
+           A reminder that came due while the app was closed isn't
+           in the saved set, so it still pops up on reopen (unless
+           Silent is on) as it lands in ACTION. */
+        if (notifiedChanged) saveReminders();
 
         if (selectedId !== null) renderDetail();
         /* Keep the Remind at field and its hint in step: while a chip
-           (or custom minutes) is the source, the shown target stays
-           that many minutes ahead; once adjusted by hand it is a
-           fixed clock time and just counts down. */
+           is the source, the shown target stays that many minutes
+           ahead; once adjusted by hand it is a fixed clock time and
+           just counts down. */
         if (typeof refreshChipTarget === "function") refreshChipTarget();
       }
 
@@ -1446,7 +1584,6 @@
       /* ---------- quick-set form ---------- */
       var titleInput = document.getElementById("reminder-title");
       var noteInput = document.getElementById("reminder-note");
-      var customInput = document.getElementById("custom-minutes");
       var formError = document.getElementById("form-error");
       var chipsWrap = document.getElementById("preset-chips");
       var atRow = document.getElementById("at-row");
@@ -1460,8 +1597,8 @@
       /* The chips and the Remind at field are one target, not two
          modes. targetHour/targetMinute is the clock time shown in the
          field and the time Set Reminder uses. timeSource says how it
-         got there: "chip" / "custom" (that many minutes from now, so
-         the field keeps showing now + that many as time passes) or
+         got there: "chip" (that many minutes from now, so the field
+         keeps showing now + that many as time passes) or
          "field" (adjusted by hand — dragging, typing, wheel or AM/PM
          — so it stays at that clock time, tomorrow if it has passed
          today). */
@@ -1497,12 +1634,10 @@
         atHint.textContent = "Goes off in " + formatCountdown(due - Date.now()) + " \u00b7 " + day;
       }
       function renderChips() {
-        var customActive = timeSource === "custom" && customInput.value.trim() !== "";
         chipsWrap.innerHTML = PRESETS.map(function (p) {
           var selected = timeSource === "chip" && chosenMinutes === p;
           return '<button type="button" class="chip tabular" data-preset="' + p + '" aria-pressed="' + selected + '">' + p + "m</button>";
         }).join("");
-        customInput.classList.toggle("active", customActive);
       }
       function renderTimeMode(exceptPart) {
         renderChips();
@@ -1513,18 +1648,17 @@
         targetHour = ((hour % 24) + 24) % 24;
         targetMinute = ((minute % 60) + 60) % 60;
         if (source) timeSource = source;
-        if (timeSource === "field") customInput.value = "";
         renderTimeMode(exceptPart);
       }
-      /* A chip / custom minutes picks the clock time that many minutes
-         from now, rounded to the nearest minute so the field and the
-         countdown agree. */
+      /* A chip picks the clock time that many minutes from now,
+         rounded to the nearest minute so the field and the countdown
+         agree. */
       function setTargetFromMinutes(minutes, source) {
         var rounded = new Date(Math.round((Date.now() + minutes * 60000) / 60000) * 60000);
         setTarget(rounded.getHours(), rounded.getMinutes(), source);
       }
-      /* Called every second from render(): while a chip or custom
-         minutes is the source, the target stays that far ahead (so a
+      /* Called every second from render(): while a chip is the
+         source, the target stays that far ahead (so a
          page left open all day still shows now + 10m on the 10m chip);
          a hand-adjusted time is left alone. Never moves the field
          while it is being typed in. */
@@ -1534,11 +1668,7 @@
           updateAtHint();
           return;
         }
-        var minutes = timeSource === "custom" ? Number(customInput.value) : chosenMinutes;
-        if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) {
-          updateAtHint();
-          return;
-        }
+        var minutes = chosenMinutes;
         var rounded = new Date(Math.round((Date.now() + minutes * 60000) / 60000) * 60000);
         if (rounded.getHours() !== targetHour || rounded.getMinutes() !== targetMinute) {
           targetHour = rounded.getHours();
@@ -1586,21 +1716,7 @@
         var btn = event.target.closest("[data-preset]");
         if (!btn) return;
         chosenMinutes = Number(btn.getAttribute("data-preset"));
-        customInput.value = "";
         setTargetFromMinutes(chosenMinutes, "chip");
-      });
-      customInput.addEventListener("input", function () {
-        if (customInput.value.trim() === "") {
-          setTargetFromMinutes(chosenMinutes, "chip");
-          return;
-        }
-        var minutes = Number(customInput.value);
-        if (Number.isInteger(minutes) && minutes >= 1 && minutes <= 1440) {
-          setTargetFromMinutes(minutes, "custom");
-        } else {
-          timeSource = "custom";
-          renderChips();
-        }
       });
 
       /* Tap-to-edit typing: tapping a part selects it, digits replace
@@ -1748,19 +1864,10 @@
           titleInput.focus();
           return;
         }
-        if (timeSource === "custom") {
-          var chosen = Number(customInput.value);
-          if (!Number.isInteger(chosen) || chosen < 1 || chosen > 1440) {
-            showFormError("Enter custom minutes between 1 and 1440, or pick a time in the Remind at field.");
-            customInput.focus();
-            return;
-          }
-        }
         showFormError("");
         createReminder(titleInput.value.trim(), noteInput.value.trim(), targetDue());
         titleInput.value = "";
         noteInput.value = "";
-        customInput.value = "";
         setTargetFromMinutes(chosenMinutes, "chip");
         titleInput.focus();
       });
@@ -1976,6 +2083,7 @@
           }
           r.title = t;
           r.note = n || null;
+          saveReminders();
           closeDetail();
           render();
         });
@@ -2015,7 +2123,7 @@
           updateHint();
         } else {
           /* Completed: wire up the Recommence time picker — the usual
-             preset chips plus Custom, same as the main form. */
+             preset chips plus a Custom minutes box. */
           var recommenceMinutes = 10;
           var rChips = els.modalSlot.querySelector("#recommence-chips");
           var rCustom = els.modalSlot.querySelector("#recommence-custom");
@@ -2181,6 +2289,10 @@
               '<li><span class="help-num">3</span><div><strong>Action \u2014 time\u2019s up</strong><span>It rings here. Snooze it for more time, or tap Complete when you\u2019re done.</span></div></li>' +
               '<li><span class="help-num">4</span><div><strong>Completed</strong><span>Finished reminders end up here.</span></div></li>' +
             '</ol>' +
+            '<div class="help-sites"><strong>Your reminders are saved</strong>' +
+              '<p>Reminders are saved in this browser/app on this computer, so closing the app, reopening it, or updating it keeps your Upcoming, Action and Completed reminders as they were. Updating normally just needs reopening the app.</p>' +
+              '<p>The one thing to avoid: uninstalling the app, or clearing this site\u2019s cached data in Edge, will erase the saved reminders.</p>' +
+            '</div>' +
             '<div class="help-sites"><strong>Silent</strong>' +
               '<p><span style="color:var(--alarm);display:inline-flex;vertical-align:-4px;margin-right:6px">' + icon("bellOff") + '</span>' +
               'Turn on Silent in Settings to silence notifications. A crossed-out bell means silent: no Windows pop-up and no sound, but the reminder still lands in Action. Turn it off again to bring pop-ups and sound back.</p>' +

@@ -150,6 +150,13 @@
         --wyong: #7c3aed;
         --wyong-tint: #f2ebfd;
         --wyong-chip: #7c3aed;
+        /* AM/PM toggle beside the time pill: the selected side is
+           fully filled purple with white text in both modes; the
+           unselected side is dark grey/black with light text. */
+        --ampm-selected: #7c3aed;
+        --ampm-off: #26232e;
+        --ampm-off-hover: #353140;
+        --ampm-off-text: #f5f1e6;
         --radius: 12px;
         /* Top-bar tools match the native toolbar beside them:
            neutral near-black icons on the page background, with
@@ -185,6 +192,14 @@
           --wyong: #a78bfa;
           --wyong-tint: #221836;
           --wyong-chip: #6d28d9;
+          /* AM/PM toggle in dark mode: selected stays the same
+             filled purple with white text; the unselected side
+             lightens a step so it still reads as its own dark
+             segment against the dark box behind it. */
+          --ampm-selected: #7c3aed;
+          --ampm-off: #3d3849;
+          --ampm-off-hover: #4a4459;
+          --ampm-off-text: #f5f1e6;
           /* Dark toolbar: near-white neutral icons, faint light
              hover, matching Edge's dark title bar. */
           --toolbar-fg: #f2f2f2;
@@ -498,10 +513,21 @@
          dragging), scrolled with the mouse wheel, or tapped and typed
          over. At rest it is just a digital field, no visible wheels. */
       /* Slimmed down at Jordan's request: this box's padding and
-         corner radius are about 15% smaller, the time pill inside it
-         about 20% smaller, and the time itself 24px instead of 30px
-         (20% smaller). The pill still stands about 42px tall, so the
-         hour/minute stay easy to drag and tap. */
+         corner radius are about 15% smaller. The box itself stays
+         exactly that size; inside it, the time pill was then bumped
+         back up about 10% (its padding and corner radius) and the
+         time itself about 18% (24px to 28px), so the pill stands
+         about 47px tall and the hour/minute stay easy to drag and
+         tap. AM/PM no longer sits inside the pill as small text:
+         it is its own two-segment toggle in the box, immediately
+         after the minutes, each segment roughly as tall as the
+         pill. The pill's and toggle's insides are sized in em,
+         off the time font, and that font is capped by the zoomed
+         layout width (the same trick as the heading and chips), so
+         at large in-app zoom in a narrow window both shrink to fit
+         inside the unchanged box instead of spilling out of it,
+         and the hint wraps onto its own line. At normal sizes the
+         cap never bites and the time is a full 28px. */
       .at-row {
         margin-top: 10px; display: flex; align-items: center; gap: 7px 12px; flex-wrap: wrap;
         border: 1px solid var(--border); background: var(--bg);
@@ -509,10 +535,11 @@
       }
       .at-label { font-size: 15px; font-weight: 700; flex: 0 0 auto; }
       .time-field {
-        flex: 0 0 auto; display: inline-flex; align-items: center;
+        flex: 0 0 auto; max-width: 100%; display: inline-flex; align-items: center;
         border: 1px solid var(--border); background: var(--surface);
-        border-radius: 13px; padding: 4px 6px;
-        font-size: 24px; font-weight: 700; line-height: 1.15; color: var(--text);
+        border-radius: 14px; padding: 0.157em 0.236em;
+        font-size: min(28px, calc(10.5vw / var(--app-zoom)));
+        font-weight: 700; line-height: 1.15; color: var(--text);
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
       }
       .time-field:focus-within, .at-row.dragging .time-field {
@@ -520,8 +547,8 @@
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
       }
       .time-part {
-        width: calc(2ch + 11px); min-height: 0; border: 0; background: transparent;
-        border-radius: 8px; padding: 2px; text-align: center;
+        width: calc(2ch + 0.432em); min-width: 0; min-height: 0; border: 0; background: transparent;
+        border-radius: 0.314em; padding: 0.079em; text-align: center;
         font: inherit; color: inherit; outline: none;
         cursor: ns-resize; touch-action: none;
         transition: background-color 0.15s ease, color 0.15s ease, transform 0.18s ease;
@@ -535,18 +562,39 @@
         background: var(--accent); color: var(--on-accent);
         transition: background-color 0.15s ease, color 0.15s ease;
       }
-      .time-colon { color: var(--dim); margin: 0 -3px; user-select: none; }
+      .time-colon { color: var(--dim); margin: 0 -0.118em; user-select: none; }
+      /* AM/PM toggle: its own section of the Remind at box, right
+         after the time pill — two adjacent squarish segments about
+         as tall as the pill (1.7em off the same capped time font,
+         so it shrinks with the pill at large zoom). The selected
+         side is fully filled purple with white text; the other
+         side is dark grey/black with light text, in light and dark
+         mode alike. Hidden entirely in 24-hour mode. */
       .ampm {
-        display: inline-flex; margin-left: 6px; overflow: hidden;
-        border: 1px solid var(--border); border-radius: 999px; background: var(--bg);
+        flex: 0 0 auto; display: inline-flex; align-items: stretch; overflow: hidden; min-width: 0;
+        height: 1.7em; border-radius: 14px;
+        font-size: min(28px, calc(10.5vw / var(--app-zoom)));
       }
       .ampm[hidden] { display: none; }
       .ampm button {
-        border: 0; background: transparent; color: var(--dim);
-        min-height: 30px; padding: 4px 8px; font-size: 12px; font-weight: 800;
+        border: 0; background: var(--ampm-off); color: var(--ampm-off-text);
+        /* Width is in the button's own 0.54em font, so 3.05em here
+           is about 1.65em of the container — a squarish segment
+           roughly as wide as the toggle is tall. */
+        width: 3.05em; min-width: 0; min-height: 0; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 0.54em; font-weight: 800; letter-spacing: 0.02em;
+        transition: background-color 0.15s ease, color 0.15s ease;
       }
-      .ampm button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-      .at-hint { font-size: 13px; font-weight: 600; color: var(--text); }
+      .ampm button + button { border-left: 1px solid rgba(255, 255, 255, 0.18); }
+      .ampm button:hover { background: var(--ampm-off-hover); }
+      .ampm button[aria-pressed="true"] { background: var(--ampm-selected); color: #ffffff; }
+      .ampm button[aria-pressed="true"]:hover { background: var(--ampm-selected); }
+      .ampm button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+      /* The hint takes whatever room is left and wraps onto its
+         own line when the label, pill and toggle fill the box
+         (phones, large zoom) instead of squeezing or overflowing. */
+      .at-hint { flex: 1 1 150px; min-width: 0; font-size: 13px; font-weight: 600; color: var(--text); }
       .form-error { margin: 12px 0 0; font-size: 14px; font-weight: 500; color: var(--alarm); }
       .set-btn {
         margin-top: 20px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -842,10 +890,10 @@
               <input id="at-minute" class="time-part tabular" type="text" inputmode="numeric"
                 autocomplete="off" role="spinbutton" aria-describedby="at-hint"
                 aria-label="Minute — drag up or down, or tap and type" />
-              <span class="ampm" id="at-ampm" role="group" aria-label="AM or PM">
-                <button type="button" id="at-am" aria-pressed="false">AM</button><button type="button" id="at-pm" aria-pressed="false">PM</button>
-              </span>
             </div>
+            <span class="ampm" id="at-ampm" role="group" aria-label="AM or PM">
+              <button type="button" id="at-am" aria-pressed="false">AM</button><button type="button" id="at-pm" aria-pressed="false">PM</button>
+            </span>
             <span class="at-hint" id="at-hint"></span>
           </div>
           <p class="form-error" id="form-error" role="alert" hidden></p>

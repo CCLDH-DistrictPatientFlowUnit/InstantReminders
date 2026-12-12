@@ -152,11 +152,12 @@
         --wyong-chip: #7c3aed;
         /* AM/PM toggle beside the time pill: the selected side is
            fully filled purple with white text in both modes; the
-           unselected side is dark grey/black with light text. */
+           unselected side is a clear light grey with dark text, so
+           which side is selected is obvious at a glance. */
         --ampm-selected: #7c3aed;
-        --ampm-off: #26232e;
-        --ampm-off-hover: #353140;
-        --ampm-off-text: #f5f1e6;
+        --ampm-off: #d8d4e0;
+        --ampm-off-hover: #c8c2d4;
+        --ampm-off-text: #44404f;
         --radius: 12px;
         /* Top-bar tools match the native toolbar beside them:
            neutral near-black icons on the page background, with
@@ -193,13 +194,13 @@
           --wyong-tint: #221836;
           --wyong-chip: #6d28d9;
           /* AM/PM toggle in dark mode: selected stays the same
-             filled purple with white text; the unselected side
-             lightens a step so it still reads as its own dark
-             segment against the dark box behind it. */
+             filled purple with white text; the unselected side is
+             a clear mid grey with dark text, plainly the
+             not-selected side against the purple. */
           --ampm-selected: #7c3aed;
-          --ampm-off: #3d3849;
-          --ampm-off-hover: #4a4459;
-          --ampm-off-text: #f5f1e6;
+          --ampm-off: #9b95a8;
+          --ampm-off-hover: #aca6ba;
+          --ampm-off-text: #221f2a;
           /* Dark toolbar: near-white neutral icons, faint light
              hover, matching Edge's dark title bar. */
           --toolbar-fg: #f2f2f2;
@@ -568,8 +569,9 @@
          as tall as the pill (1.7em off the same capped time font,
          so it shrinks with the pill at large zoom). The selected
          side is fully filled purple with white text; the other
-         side is dark grey/black with light text, in light and dark
-         mode alike. Hidden entirely in 24-hour mode. */
+         side is grey (light grey in light mode, mid grey in dark
+         mode) with dark text, so the selection is obvious.
+         Hidden entirely in 24-hour mode. */
       .ampm {
         flex: 0 0 auto; display: inline-flex; align-items: stretch; overflow: hidden; min-width: 0;
         height: 1.7em; border-radius: 14px;
@@ -586,7 +588,7 @@
         font-size: 0.54em; font-weight: 800; letter-spacing: 0.02em;
         transition: background-color 0.15s ease, color 0.15s ease;
       }
-      .ampm button + button { border-left: 1px solid rgba(255, 255, 255, 0.18); }
+      .ampm button + button { border-left: 1px solid rgba(0, 0, 0, 0.14); }
       .ampm button:hover { background: var(--ampm-off-hover); }
       .ampm button[aria-pressed="true"] { background: var(--ampm-selected); color: #ffffff; }
       .ampm button[aria-pressed="true"]:hover { background: var(--ampm-selected); }

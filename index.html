@@ -719,7 +719,7 @@
         padding-left: 12px; min-height: 58px;
       }
       .card.done-card .card-top:has(> .cat-icon) .card-body { min-height: 44px; }
-      /* A PTS/Uber icon carrying a GDH/WYG strip at its bottom
+      /* A PTS/Uber/ANSW icon carrying a GDH/WYG strip at its bottom
          is a little taller (below), so the dividing line
          stretches to match it. */
       .card-top:has(> .cat-icon.has-site-strip) .card-body,
@@ -761,16 +761,16 @@
       .cat-icon.cat-icon-sm { width: 44px; height: 44px; border-radius: 11px; }
       .cat-icon.cat-icon-sm svg { width: 30px; height: 19px; }
       .cat-icon.cat-icon-sm .cat-code { font-size: 10px; }
-      /* A PTS or Uber job from Gosford or Wyong keeps its
-         transport icon and gains a little strip across the
+      /* A PTS, Uber or ANSW job from Gosford or Wyong keeps
+         its own icon and gains a little strip across the
          bottom of the badge reading GDH or WYG, as in
-         Jordan's picture. The strip is a faded shade of that
-         hospital's colour — the --*-chip shade, so a colour
-         picked for GDH or WYG in Settings drives the strip
-         too — mixed mostly toward white, with the code in a
-         deepened shade of the same colour so it stays
-         readable on the pale strip in light and dark mode
-         alike. The badge grows a little taller to fit the
+         Jordan's picture. The strip is the hospital's full
+         colour, not a faded shade — the --*-chip shade that
+         fills the GDH/WYG icon itself, so a colour picked
+         for GDH or WYG in Settings drives the strip too —
+         with the code in white (--*-on, which only flips to
+         dark text if a pale custom colour is picked, so it
+         stays readable). The badge grows a little taller to fit the
          strip under the glyph and code (the glyph itself
          barely shrinks), and overflow hidden above clips the
          strip to the badge's rounded bottom corners. Wyong
@@ -782,14 +782,15 @@
       .cat-icon.has-site-strip svg { width: 38px; height: 24px; }
       .cat-icon .cat-site-strip {
         --strip-base: var(--accent);
+        --strip-on: #ffffff;
         margin-top: auto; align-self: stretch; height: 18px;
         display: flex; align-items: center; justify-content: center;
-        background: color-mix(in srgb, var(--strip-base) 36%, #ffffff);
-        color: color-mix(in srgb, var(--strip-base) 55%, #000000);
+        background: var(--strip-base);
+        color: var(--strip-on);
         font-size: 11px; font-weight: 800; line-height: 1; letter-spacing: 0.04em;
       }
-      .cat-icon .cat-site-strip.gosford { --strip-base: var(--gosford-chip); }
-      .cat-icon .cat-site-strip.wyong { --strip-base: var(--wyong-chip); }
+      .cat-icon .cat-site-strip.gosford { --strip-base: var(--gosford-chip); --strip-on: var(--gosford-on); }
+      .cat-icon .cat-site-strip.wyong { --strip-base: var(--wyong-chip); --strip-on: var(--wyong-on); }
       .cat-icon.cat-icon-sm.has-site-strip { height: 50px; padding-top: 4px; }
       .cat-icon.cat-icon-sm.has-site-strip svg { width: 29px; height: 18px; }
       .cat-icon.cat-icon-sm .cat-site-strip { height: 15px; font-size: 9px; }
@@ -1402,13 +1403,13 @@
          Transport Service) orange bus and Uber Health (UH /
          Uber / Uber Health) purple car. Whichever is mentioned
          first — in the title, then the information — wins.
-         When the first two triggers mentioned are a PTS or
-         Uber job followed by Gosford or Wyong, the hospital
-         also shows as a little GDH/WYG strip across the
-         bottom of the transport icon, in a faded shade of
-         that hospital's colour (see detectCategoryInfo and
+         When the first two triggers mentioned are a PTS,
+         Uber or ANSW job followed by Gosford or Wyong, the
+         hospital also shows as a little GDH/WYG strip across
+         the bottom of that icon, in the hospital's full
+         colour with white text (see detectCategoryInfo and
          the .cat-site-strip CSS), so "PTS from GDH" gets the
-         orange bus with a faded teal GDH strip, while
+         orange bus with a solid teal GDH strip, while
          "GDH PTS" is a Gosford job as before. Each colour can be
          changed in Settings; the defaults below are the
          light-mode colours the Settings swatches start from. */
@@ -1481,15 +1482,16 @@
         }
         return null;
       }
-      /* Which category a reminder belongs to, plus — for a PTS
-         or Uber job from Gosford or Wyong — which hospital it
+      /* Which category a reminder belongs to, plus — for a PTS,
+         Uber or ANSW job from Gosford or Wyong — which hospital it
          is from, for the strip at the bottom of its icon.
          The first category mentioned (title, then information)
          wins the icon. The strip works off the first two
-         triggers mentioned: if the first is PTS or UH/Uber
-         and the second is GDH/Gosford or WYG/WDH/Wyong, that
-         hospital is the strip — "PTS from GDH", "UH WYG" and
-         "Uber, WDH" all pair up. Any other order keeps the
+         triggers mentioned: if the first is PTS, UH/Uber or
+         ANSW/Ambulance and the second is GDH/Gosford or
+         WYG/WDH/Wyong, that hospital is the strip — "PTS from
+         GDH", "UH WYG", "Uber, WDH" and "ANSW GDH" all pair
+         up. Any other order keeps the
          usual first-mention icon with no strip: "GDH PTS" is
          a Gosford job, and a hospital mentioned only after
          some other second trigger ("PTS ANSW GDH") gets no
@@ -1506,9 +1508,9 @@
         if (!mentioned.length) return { key: null, site: null };
         var first = mentioned[0].key;
         var second = mentioned.length > 1 ? mentioned[1].key : null;
-        var isTransport = first === "pts" || first === "uh";
+        var carriesStrip = first === "pts" || first === "uh" || first === "answ";
         var isHospital = second === "gosford" || second === "wyong";
-        return { key: first, site: isTransport && isHospital ? second : null };
+        return { key: first, site: carriesStrip && isHospital ? second : null };
       }
       function detectCategory(title, note) {
         return detectCategoryInfo(title, note).key;
@@ -1521,11 +1523,11 @@
       /* The icon badge on a reminder tile: glyph over the code
          (GDH / WYG / ANSW / PTS / UH), labelled with the full
          category name for screen readers. Completed tiles get
-         the smaller badge. A PTS/Uber job from Gosford or
-         Wyong passes its hospital as siteKey and gains the
+         the smaller badge. A PTS/Uber/ANSW job from Gosford
+         or Wyong passes its hospital as siteKey and gains the
          little GDH/WYG strip across the bottom of the badge,
-         in a faded shade of that hospital's Settings colour
-         (the .cat-site-strip CSS); the strip always reads GDH
+         in that hospital's full Settings colour with white
+         text (the .cat-site-strip CSS); the strip always reads GDH
          or WYG, even when the job says Gosford, Wyong or WDH. */
       function categoryIconHtml(key, small, siteKey) {
         var cat = key && categoryByKey(key);
@@ -2800,7 +2802,7 @@
               '<button type="button" id="settings-time-12" data-time-format="12" aria-pressed="' + String(timeFormat === "12") + '">12-hour</button>' +
               '<button type="button" id="settings-time-24" data-time-format="24" aria-pressed="' + String(timeFormat === "24") + '">24-hour</button>' +
             '</div></div>' +
-            '<div class="setting-row"><div class="setting-copy"><strong>Reminder colours</strong><span>Reminders get the icon and colour of whichever of these words comes first in the title or information. When PTS or Uber comes first and GDH or WYG second, the icon also gets a faded GDH or WYG strip across its bottom in that hospital\u2019s colour below. Tap a colour to change it \u2014 your choices are remembered.</span></div>' +
+            '<div class="setting-row"><div class="setting-copy"><strong>Reminder colours</strong><span>Reminders get the icon and colour of whichever of these words comes first in the title or information. When PTS, Uber or ANSW comes first and GDH or WYG second, the icon also gets a GDH or WYG strip across its bottom in that hospital\u2019s full colour below, with white text. Tap a colour to change it \u2014 your choices are remembered.</span></div>' +
             '<div class="colour-controls"><div class="colour-grid">' + colourItems + '</div>' +
               '<div class="colour-reset-row"><button type="button" class="btn-ghost" id="colours-reset"' +
               (coloursCustomised ? "" : " disabled") + '>Reset colours</button></div>' +
@@ -2910,7 +2912,7 @@
                 '<span>' + categoryChipHtml("pts") + '</span>' +
                 '<span>' + categoryChipHtml("uh") + '</span>' +
               '</div>' +
-              '<p>Write GDH, Gosford, WYG, WDH, Wyong, ANSW, Ambulance, PTS, Patient Transport Service, UH, Uber or Uber Health in the title or information and the reminder gets that icon and colour \u2014 whichever comes first wins. When PTS or Uber is the first trigger and GDH/Gosford or WYG/WDH/Wyong is the second, the icon also gets a little strip across its bottom reading GDH or WYG, in a faded shade of that hospital\u2019s colour. Change any of the colours in Settings.</p>' +
+              '<p>Write GDH, Gosford, WYG, WDH, Wyong, ANSW, Ambulance, PTS, Patient Transport Service, UH, Uber or Uber Health in the title or information and the reminder gets that icon and colour \u2014 whichever comes first wins. When PTS, Uber or ANSW is the first trigger and GDH/Gosford or WYG/WDH/Wyong is the second, the icon also gets a little strip across its bottom reading GDH or WYG, in that hospital\u2019s full colour with white text. Change any of the colours in Settings.</p>' +
             '</div>' +
             '<div class="dialog-actions"><button type="button" class="btn-accent save-btn" id="help-done">Got it</button></div>' +
           '</div></div>';

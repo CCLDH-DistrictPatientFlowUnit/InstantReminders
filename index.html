@@ -744,6 +744,20 @@
         border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 700; min-height: 36px;
       }
 
+      /* Active reminders (Upcoming and ACTION) in dark mode: pure
+         white text instead of the faded dim colour, so the title,
+         note, due line and controls are easy to read on the dark
+         card. Completed cards keep their faded look, light mode is
+         unchanged, and the countdown colours, category chips and
+         red overdue line keep their own colours. */
+      :root[data-theme="dark"] .card:not(.done-card) { color: #ffffff; }
+      :root[data-theme="dark"] .card:not(.done-card) h3,
+      :root[data-theme="dark"] .card:not(.done-card) .note,
+      :root[data-theme="dark"] .card:not(.done-card) .due,
+      :root[data-theme="dark"] .card:not(.done-card) .ctl-btn,
+      :root[data-theme="dark"] .card:not(.done-card) .snooze-label,
+      :root[data-theme="dark"] .card:not(.done-card) .snooze-btn { color: #ffffff; }
+
       /* Completed cards */
       .card.done-card .title-line { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-weight: 500; color: var(--dim); }
       .card.done-card .title-line .icon { margin-top: 2px; color: var(--accent); }

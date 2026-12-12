@@ -145,8 +145,8 @@
         --timer-orange: #d97706;
         --timer-red: #dc2626;
         /* Reminder category colours (defaults): Gosford green,
-           Wyong purple, Ambulance (ANSW) red, Patient transport
-           (PTS) orange, Uber Health (UH) blue. Picking a
+           Wyong purple, Ambulance (ANSW) red, Patient Transport
+           Service (PTS) orange, Uber Health (UH) blue. Picking a
            different colour in Settings
            overrides these four variables inline on <html> (see
            applyColours in the script), in light and dark alike. */
@@ -1180,8 +1180,8 @@
 
       /* Reminder colour coding: Gosford (GDH / Gosford) is green,
          Wyong (WYG / Wyong) is purple, Ambulance (ANSW /
-         Ambulance) is red, Patient transport (PTS / Patient
-         transport) is orange and Uber Health (UH / Uber Health)
+         Ambulance) is red, Patient Transport Service (PTS /
+         Patient Transport Service) is orange and Uber Health (UH / Uber Health)
          is blue. Whichever is mentioned first — in the title,
          then the information — wins, so "PTS for Wyong" is
          orange while "Wyong PTS" is purple. Each colour can be
@@ -1197,9 +1197,9 @@
         { key: "answ", chip: "ANSW \u00b7 Ambulance", name: "Ambulance",
           words: "ANSW or Ambulance", meta: "Ambulance (ANSW)",
           pattern: /\b(answ|ambulances?)\b/i, defaultColour: "#dc2626" },
-        { key: "pts", chip: "PTS \u00b7 Patient transport", name: "Patient transport",
-          words: "PTS or Patient transport", meta: "Patient transport (PTS)",
-          pattern: /\b(pts|patient\s+transports?)\b/i, defaultColour: "#ea580c" },
+        { key: "pts", chip: "PTS \u00b7 Patient Transport Service", name: "Patient Transport Service",
+          words: "PTS or Patient Transport Service", meta: "Patient Transport Service (PTS)",
+          pattern: /\b(pts|patient\s+transport\s+service)\b/i, defaultColour: "#ea580c" },
         { key: "uh", chip: "UH \u00b7 Uber Health", name: "Uber Health",
           words: "UH or Uber Health", meta: "Uber Health (UH)",
           pattern: /\b(uh|uber\s*health)\b/i, defaultColour: "#2563eb" }
@@ -2577,7 +2577,7 @@
                 '<span>' + categoryChipHtml("pts") + '</span>' +
                 '<span>' + categoryChipHtml("uh") + '</span>' +
               '</div>' +
-              '<p>Write GDH, Gosford, WYG, Wyong, ANSW, Ambulance, PTS, Patient transport, UH or Uber Health in the title or information and the reminder gets that colour \u2014 whichever comes first wins. Change any of the colours in Settings.</p>' +
+              '<p>Write GDH, Gosford, WYG, Wyong, ANSW, Ambulance, PTS, Patient Transport Service, UH or Uber Health in the title or information and the reminder gets that colour \u2014 whichever comes first wins. Change any of the colours in Settings.</p>' +
             '</div>' +
             '<div class="dialog-actions"><button type="button" class="btn-accent save-btn" id="help-done">Got it</button></div>' +
           '</div></div>';

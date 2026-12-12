@@ -719,6 +719,12 @@
         padding-left: 12px; min-height: 58px;
       }
       .card.done-card .card-top:has(> .cat-icon) .card-body { min-height: 44px; }
+      /* A PTS/Uber icon carrying a GDH/WYG strip at its bottom
+         is a little taller (below), so the dividing line
+         stretches to match it. */
+      .card-top:has(> .cat-icon.has-site-strip) .card-body,
+      .action-top:has(> .cat-icon.has-site-strip) .body { min-height: 64px; }
+      .card.done-card .card-top:has(> .cat-icon.has-site-strip) .card-body { min-height: 50px; }
       .card h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
       .card .note { margin: 1px 0 0; font-size: 14px; line-height: 1.3; color: var(--dim); white-space: pre-wrap; overflow-wrap: anywhere; }
       .card .due { margin: 3px 0 0; font-size: 12px; color: var(--dim); }
@@ -735,6 +741,7 @@
         --icon-on: #ffffff;
         flex: 0 0 auto; width: 58px; height: 58px; border-radius: 14px;
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        overflow: hidden;
         color: var(--icon-on);
         background: var(--icon-base);
       }
@@ -754,6 +761,38 @@
       .cat-icon.cat-icon-sm { width: 44px; height: 44px; border-radius: 11px; }
       .cat-icon.cat-icon-sm svg { width: 30px; height: 19px; }
       .cat-icon.cat-icon-sm .cat-code { font-size: 10px; }
+      /* A PTS or Uber job from Gosford or Wyong keeps its
+         transport icon and gains a little strip across the
+         bottom of the badge reading GDH or WYG, as in
+         Jordan's picture. The strip is a faded shade of that
+         hospital's colour — the --*-chip shade, so a colour
+         picked for GDH or WYG in Settings drives the strip
+         too — mixed mostly toward white, with the code in a
+         deepened shade of the same colour so it stays
+         readable on the pale strip in light and dark mode
+         alike. The badge grows a little taller to fit the
+         strip under the glyph and code (the glyph itself
+         barely shrinks), and overflow hidden above clips the
+         strip to the badge's rounded bottom corners. Wyong
+         always reads WYG on the strip, even when the job
+         says WDH. */
+      .cat-icon.has-site-strip {
+        height: 64px; justify-content: flex-start; padding-top: 6px; gap: 0;
+      }
+      .cat-icon.has-site-strip svg { width: 38px; height: 24px; }
+      .cat-icon .cat-site-strip {
+        --strip-base: var(--accent);
+        margin-top: auto; align-self: stretch; height: 18px;
+        display: flex; align-items: center; justify-content: center;
+        background: color-mix(in srgb, var(--strip-base) 36%, #ffffff);
+        color: color-mix(in srgb, var(--strip-base) 55%, #000000);
+        font-size: 11px; font-weight: 800; line-height: 1; letter-spacing: 0.04em;
+      }
+      .cat-icon .cat-site-strip.gosford { --strip-base: var(--gosford-chip); }
+      .cat-icon .cat-site-strip.wyong { --strip-base: var(--wyong-chip); }
+      .cat-icon.cat-icon-sm.has-site-strip { height: 50px; padding-top: 4px; }
+      .cat-icon.cat-icon-sm.has-site-strip svg { width: 29px; height: 18px; }
+      .cat-icon.cat-icon-sm .cat-site-strip { height: 15px; font-size: 9px; }
       .site-chip {
         display: inline-flex; align-items: center; border-radius: 999px;
         padding: 2px 8px; font-size: 12px; font-weight: 700; color: #ffffff;
@@ -1361,10 +1400,17 @@
          blue hospital, Ambulance (ANSW / Ambulance) red
          ambulance, Patient Transport Service (PTS / Patient
          Transport Service) orange bus and Uber Health (UH /
-         Uber Health) purple car. Whichever is mentioned first —
-         in the title, then the information — wins, so "PTS for
-         Wyong" is orange while "Wyong PTS" is blue. Each colour
-         can be changed in Settings; the defaults below are the
+         Uber / Uber Health) purple car. Whichever is mentioned
+         first — in the title, then the information — wins.
+         When the first two triggers mentioned are a PTS or
+         Uber job followed by Gosford or Wyong, the hospital
+         also shows as a little GDH/WYG strip across the
+         bottom of the transport icon, in a faded shade of
+         that hospital's colour (see detectCategoryInfo and
+         the .cat-site-strip CSS), so "PTS from GDH" gets the
+         orange bus with a faded teal GDH strip, while
+         "GDH PTS" is a Gosford job as before. Each colour can be
+         changed in Settings; the defaults below are the
          light-mode colours the Settings swatches start from. */
       var CATEGORIES = [
         { key: "gosford", chip: "GDH \u00b7 Gosford", name: "Gosford", code: "GDH", glyph: "hospital",
@@ -1380,8 +1426,8 @@
           words: "PTS or Patient Transport Service", meta: "Patient Transport Service (PTS)",
           pattern: /\b(pts|patient\s+transport\s+service)\b/i, defaultColour: "#ea580c" },
         { key: "uh", chip: "UH \u00b7 Uber Health", name: "Uber Health", code: "UH", glyph: "car",
-          words: "UH or Uber Health", meta: "Uber Health (UH)",
-          pattern: /\b(uh|uber\s*health)\b/i, defaultColour: "#7c3aed" }
+          words: "UH, Uber or Uber Health", meta: "Uber Health (UH)",
+          pattern: /\b(uh|uber(?:\s*health)?)\b/i, defaultColour: "#7c3aed" }
       ];
       /* White glyphs for the icon tiles, drawn on a 64x40 grid:
          .glyph is the white silhouette, .cut the details knocked
@@ -1435,15 +1481,37 @@
         }
         return null;
       }
-      function detectCategory(title, note) {
+      /* Which category a reminder belongs to, plus — for a PTS
+         or Uber job from Gosford or Wyong — which hospital it
+         is from, for the strip at the bottom of its icon.
+         The first category mentioned (title, then information)
+         wins the icon. The strip works off the first two
+         triggers mentioned: if the first is PTS or UH/Uber
+         and the second is GDH/Gosford or WYG/WDH/Wyong, that
+         hospital is the strip — "PTS from GDH", "UH WYG" and
+         "Uber, WDH" all pair up. Any other order keeps the
+         usual first-mention icon with no strip: "GDH PTS" is
+         a Gosford job, and a hospital mentioned only after
+         some other second trigger ("PTS ANSW GDH") gets no
+         strip. Each category counts once, at its first
+         mention, so repeating a trigger changes nothing. */
+      function detectCategoryInfo(title, note) {
         var haystack = title + " " + (note || "");
-        var best = null;
-        var bestAt = -1;
+        var mentioned = [];
         CATEGORIES.forEach(function (cat) {
           var at = haystack.search(cat.pattern);
-          if (at !== -1 && (bestAt === -1 || at < bestAt)) { best = cat.key; bestAt = at; }
+          if (at !== -1) mentioned.push({ key: cat.key, at: at });
         });
-        return best;
+        mentioned.sort(function (a, b) { return a.at - b.at; });
+        if (!mentioned.length) return { key: null, site: null };
+        var first = mentioned[0].key;
+        var second = mentioned.length > 1 ? mentioned[1].key : null;
+        var isTransport = first === "pts" || first === "uh";
+        var isHospital = second === "gosford" || second === "wyong";
+        return { key: first, site: isTransport && isHospital ? second : null };
+      }
+      function detectCategory(title, note) {
+        return detectCategoryInfo(title, note).key;
       }
       function categoryChipHtml(key) {
         var cat = key && categoryByKey(key);
@@ -1453,14 +1521,25 @@
       /* The icon badge on a reminder tile: glyph over the code
          (GDH / WYG / ANSW / PTS / UH), labelled with the full
          category name for screen readers. Completed tiles get
-         the smaller badge. */
-      function categoryIconHtml(key, small) {
+         the smaller badge. A PTS/Uber job from Gosford or
+         Wyong passes its hospital as siteKey and gains the
+         little GDH/WYG strip across the bottom of the badge,
+         in a faded shade of that hospital's Settings colour
+         (the .cat-site-strip CSS); the strip always reads GDH
+         or WYG, even when the job says Gosford, Wyong or WDH. */
+      function categoryIconHtml(key, small, siteKey) {
         var cat = key && categoryByKey(key);
         if (!cat) return "";
+        var site = siteKey && categoryByKey(siteKey);
+        var label = cat.meta + (site ? " from " + site.meta : "");
         return '<span class="cat-icon ' + cat.key + (small ? " cat-icon-sm" : "") +
-          '" role="img" aria-label="' + esc(cat.meta) + '">' +
+          (site ? " has-site-strip" : "") +
+          '" role="img" aria-label="' + esc(label) + '">' +
           CATEGORY_GLYPHS[cat.glyph] +
-          '<span class="cat-code" aria-hidden="true">' + esc(cat.code) + "</span></span>";
+          '<span class="cat-code" aria-hidden="true">' + esc(cat.code) + "</span>" +
+          (site ? '<span class="cat-site-strip ' + site.key + '" aria-hidden="true">' +
+            esc(site.code) + "</span>" : "") +
+          "</span>";
       }
       /* Custom category colours (Settings): one picked colour per
          category, remembered between visits like dark mode and
@@ -1875,9 +1954,10 @@
 
       function upcomingCard(r, now) {
         var remaining = r.dueAt - now;
-        var category = detectCategory(r.title, r.note);
+        var info = detectCategoryInfo(r.title, r.note);
+        var category = info.key;
         return '<article class="card' + (category ? " site-" + category : "") + '" id="reminder-' + r.id + '" data-open="' + r.id + '">' +
-          '<div class="card-top">' + categoryIconHtml(category) +
+          '<div class="card-top">' + categoryIconHtml(category, false, info.site) +
             '<div class="card-body">' +
               "<h3>" + esc(r.title) + "</h3>" +
               (r.note ? '<p class="note">' + esc(r.note) + "</p>" : "") +
@@ -1898,7 +1978,8 @@
 
       function actionCard(r, now) {
         var overdueBy = now - r.dueAt;
-        var category = detectCategory(r.title, r.note);
+        var info = detectCategoryInfo(r.title, r.note);
+        var category = info.key;
         var snoozeBtns = SNOOZES.map(function (m) {
           return '<button type="button" class="snooze-btn tabular" data-act="snooze" data-id="' + r.id + '" data-min="' + m + '" aria-label="Snooze ' + esc(r.title) + " for " + m + ' minutes">+' + m + "m</button>";
         }).join("");
@@ -1907,7 +1988,7 @@
             '<label class="tick" title="Mark complete" data-nodbl>' +
               '<input type="checkbox" data-act="complete-check" data-id="' + r.id + '" aria-label="Mark ' + esc(r.title) + ' complete" />' +
             "</label>" +
-            (category ? categoryIconHtml(category)
+            (category ? categoryIconHtml(category, false, info.site)
               : '<span class="alarm-icon alarm-pulsing">' + icon("alarmClock", "icon-lg") + "</span>") +
             '<div class="body">' +
               "<h3>" + esc(r.title) + "</h3>" +
@@ -1926,9 +2007,10 @@
       }
 
       function completedCard(r) {
-        var category = detectCategory(r.title, r.note);
+        var info = detectCategoryInfo(r.title, r.note);
+        var category = info.key;
         return '<div class="card done-card' + (category ? " site-" + category : "") + '" data-open="' + r.id + '">' +
-          '<div class="card-top">' + categoryIconHtml(category, true) +
+          '<div class="card-top">' + categoryIconHtml(category, true, info.site) +
             '<div class="card-body">' +
               '<div class="done-head">' +
                 '<p class="title-line"><span class="done-tick" aria-hidden="true">' + icon("check") +
@@ -2475,7 +2557,8 @@
           }
           return;
         }
-        var category = detectCategory(r.title, r.note);
+        var info = detectCategoryInfo(r.title, r.note);
+        var category = info.key;
         var statusLine = detailStatusLine(r, now);
         var statusColor = !pending ? "var(--dim)" : r.dueAt > now ? countdownColor(r.dueAt - now) : "var(--alarm)";
         els.modalSlot.innerHTML =
@@ -2483,7 +2566,7 @@
             '<div class="dialog detail-dialog' + (category ? " site-" + category : "") + '" role="dialog" aria-modal="true" aria-label="Reminder details: ' + esc(r.title) + '">' +
               '<div class="dialog-head"><div class="grow">' +
                 "<h2>Reminder details</h2>" +
-                '<div class="dialog-status"><p class="status-text" data-status-line style="color:' + statusColor + '">' + esc(statusLine) + "</p>" + categoryChipHtml(category) + "</div>" +
+                '<div class="dialog-status"><p class="status-text" data-status-line style="color:' + statusColor + '">' + esc(statusLine) + "</p>" + categoryChipHtml(category) + categoryChipHtml(info.site) + "</div>" +
               "</div>" +
               '<button type="button" class="mini-btn" id="detail-close" aria-label="Close details">' + icon("x") + "</button></div>" +
               '<label class="field-label" for="detail-title">Title</label>' +
@@ -2520,7 +2603,7 @@
                 '<div class="row"><dt>Due</dt><dd>' + esc(formatStamp(r.dueAt)) + "</dd></div>" +
                 '<div class="row"><dt>Set</dt><dd>' + esc(formatStamp(r.createdAt)) + "</dd></div>" +
                 '<div class="row"><dt>Snoozed</dt><dd>' + r.snoozeCount + "×</dd></div>" +
-                '<div class="row"><dt>Category</dt><dd>' + (category ? esc(categoryByKey(category).meta) : "\u2014") + "</dd></div>" +
+                '<div class="row"><dt>Category</dt><dd>' + (category ? esc(categoryByKey(category).meta + (info.site ? " from " + categoryByKey(info.site).meta : "")) : "\u2014") + "</dd></div>" +
                 (!pending && r.completedAt ? '<div class="row"><dt>Completed</dt><dd>' + esc(formatStamp(r.completedAt)) + "</dd></div>" : "") +
               "</dl>" +
               '<p class="form-error" id="detail-error" role="alert" hidden></p>' +
@@ -2717,7 +2800,7 @@
               '<button type="button" id="settings-time-12" data-time-format="12" aria-pressed="' + String(timeFormat === "12") + '">12-hour</button>' +
               '<button type="button" id="settings-time-24" data-time-format="24" aria-pressed="' + String(timeFormat === "24") + '">24-hour</button>' +
             '</div></div>' +
-            '<div class="setting-row"><div class="setting-copy"><strong>Reminder colours</strong><span>Reminders get the icon and colour of whichever of these words comes first in the title or information. Tap a colour to change it \u2014 your choices are remembered.</span></div>' +
+            '<div class="setting-row"><div class="setting-copy"><strong>Reminder colours</strong><span>Reminders get the icon and colour of whichever of these words comes first in the title or information. When PTS or Uber comes first and GDH or WYG second, the icon also gets a faded GDH or WYG strip across its bottom in that hospital\u2019s colour below. Tap a colour to change it \u2014 your choices are remembered.</span></div>' +
             '<div class="colour-controls"><div class="colour-grid">' + colourItems + '</div>' +
               '<div class="colour-reset-row"><button type="button" class="btn-ghost" id="colours-reset"' +
               (coloursCustomised ? "" : " disabled") + '>Reset colours</button></div>' +
@@ -2827,7 +2910,7 @@
                 '<span>' + categoryChipHtml("pts") + '</span>' +
                 '<span>' + categoryChipHtml("uh") + '</span>' +
               '</div>' +
-              '<p>Write GDH, Gosford, WYG, WDH, Wyong, ANSW, Ambulance, PTS, Patient Transport Service, UH or Uber Health in the title or information and the reminder gets that icon and colour \u2014 whichever comes first wins. Change any of the colours in Settings.</p>' +
+              '<p>Write GDH, Gosford, WYG, WDH, Wyong, ANSW, Ambulance, PTS, Patient Transport Service, UH, Uber or Uber Health in the title or information and the reminder gets that icon and colour \u2014 whichever comes first wins. When PTS or Uber is the first trigger and GDH/Gosford or WYG/WDH/Wyong is the second, the icon also gets a little strip across its bottom reading GDH or WYG, in a faded shade of that hospital\u2019s colour. Change any of the colours in Settings.</p>' +
             '</div>' +
             '<div class="dialog-actions"><button type="button" class="btn-accent save-btn" id="help-done">Got it</button></div>' +
           '</div></div>';

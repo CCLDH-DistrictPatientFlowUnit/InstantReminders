@@ -169,7 +169,8 @@
         --wyong-on: #ffffff;
         /* Extra hospitals, each its own colour with white
            text: RNSH slate, JHH green, RPA indigo,
-           WM Westmead brown, WMC Westmead Children's pink. */
+           WM Westmead brown, WMC Westmead Children's pink,
+           GPH Gosford Private gold, WWH Woy Woy magenta. */
         --rnsh: #475569;
         --rnsh-tint: #f5f6f8;
         --rnsh-chip: #475569;
@@ -190,6 +191,14 @@
         --wmc-tint: #fdf3f7;
         --wmc-chip: #be185d;
         --wmc-on: #ffffff;
+        --gph: #a16207;
+        --gph-tint: #fbf7ec;
+        --gph-chip: #a16207;
+        --gph-on: #ffffff;
+        --wwh: #a21caf;
+        --wwh-tint: #fbf2fd;
+        --wwh-chip: #a21caf;
+        --wwh-on: #ffffff;
         --answ: #dc2626;
         --answ-tint: #fef6f6;
         --answ-chip: #dc2626;
@@ -275,6 +284,14 @@
           --wmc-tint: #2b1a23;
           --wmc-chip: #be185d;
           --wmc-on: #ffffff;
+          --gph: #eab308;
+          --gph-tint: #2a2412;
+          --gph-chip: #a16207;
+          --gph-on: #ffffff;
+          --wwh: #e879f9;
+          --wwh-tint: #2b1830;
+          --wwh-chip: #a21caf;
+          --wwh-on: #ffffff;
           --answ: #f87171;
           --answ-tint: #261a21;
           --answ-chip: #b91c1c;
@@ -783,6 +800,8 @@
       .card.site-rpa { background: var(--rpa-tint); border-color: color-mix(in srgb, var(--rpa) 18%, var(--border)); border-left: 6px solid var(--rpa-chip); padding-left: 8px; }
       .card.site-wm { background: var(--wm-tint); border-color: color-mix(in srgb, var(--wm) 18%, var(--border)); border-left: 6px solid var(--wm-chip); padding-left: 8px; }
       .card.site-wmc { background: var(--wmc-tint); border-color: color-mix(in srgb, var(--wmc) 18%, var(--border)); border-left: 6px solid var(--wmc-chip); padding-left: 8px; }
+      .card.site-gph { background: var(--gph-tint); border-color: color-mix(in srgb, var(--gph) 18%, var(--border)); border-left: 6px solid var(--gph-chip); padding-left: 8px; }
+      .card.site-wwh { background: var(--wwh-tint); border-color: color-mix(in srgb, var(--wwh) 18%, var(--border)); border-left: 6px solid var(--wwh-chip); padding-left: 8px; }
       .card.site-answ { background: var(--answ-tint); border-color: color-mix(in srgb, var(--answ) 18%, var(--border)); border-left: 6px solid var(--answ-chip); padding-left: 8px; }
       .card.site-pts { background: var(--pts-tint); border-color: color-mix(in srgb, var(--pts) 18%, var(--border)); border-left: 6px solid var(--pts-chip); padding-left: 8px; }
       .card.site-uh { background: var(--uh-tint); border-color: color-mix(in srgb, var(--uh) 18%, var(--border)); border-left: 6px solid var(--uh-chip); padding-left: 8px; }
@@ -838,6 +857,8 @@
       .cat-icon.rpa { --icon-base: var(--rpa-chip); --icon-on: var(--rpa-on); }
       .cat-icon.wm { --icon-base: var(--wm-chip); --icon-on: var(--wm-on); }
       .cat-icon.wmc { --icon-base: var(--wmc-chip); --icon-on: var(--wmc-on); }
+      .cat-icon.gph { --icon-base: var(--gph-chip); --icon-on: var(--gph-on); }
+      .cat-icon.wwh { --icon-base: var(--wwh-chip); --icon-on: var(--wwh-on); }
       .cat-icon.answ { --icon-base: var(--answ-chip); --icon-on: var(--answ-on); }
       .cat-icon.pts { --icon-base: var(--pts-chip); --icon-on: var(--pts-on); }
       .cat-icon.uh { --icon-base: var(--uh-chip); --icon-on: var(--uh-on); }
@@ -888,6 +909,8 @@
       .cat-icon .cat-site-strip.rpa { --strip-base: var(--rpa-chip); --strip-on: var(--rpa-on); }
       .cat-icon .cat-site-strip.wm { --strip-base: var(--wm-chip); --strip-on: var(--wm-on); }
       .cat-icon .cat-site-strip.wmc { --strip-base: var(--wmc-chip); --strip-on: var(--wmc-on); }
+      .cat-icon .cat-site-strip.gph { --strip-base: var(--gph-chip); --strip-on: var(--gph-on); }
+      .cat-icon .cat-site-strip.wwh { --strip-base: var(--wwh-chip); --strip-on: var(--wwh-on); }
       .cat-icon .cat-site-strip.home { --strip-base: var(--home-chip); --strip-on: var(--home-on); letter-spacing: 0.02em; }
       .cat-icon.cat-icon-sm.has-site-strip { height: 50px; padding-top: 4px; }
       .cat-icon.cat-icon-sm.has-site-strip svg { width: 29px; height: 18px; }
@@ -955,6 +978,8 @@
       .site-chip.rpa { background: var(--rpa-chip); color: var(--rpa-on); }
       .site-chip.wm { background: var(--wm-chip); color: var(--wm-on); }
       .site-chip.wmc { background: var(--wmc-chip); color: var(--wmc-on); }
+      .site-chip.gph { background: var(--gph-chip); color: var(--gph-on); }
+      .site-chip.wwh { background: var(--wwh-chip); color: var(--wwh-on); }
       .site-chip.answ { background: var(--answ-chip); color: var(--answ-on); }
       .site-chip.pts { background: var(--pts-chip); color: var(--pts-on); }
       .site-chip.uh { background: var(--uh-chip); color: var(--uh-on); }
@@ -972,6 +997,8 @@
       .dialog .site-chip.rpa { color: var(--rpa-on); }
       .dialog .site-chip.wm { color: var(--wm-on); }
       .dialog .site-chip.wmc { color: var(--wmc-on); }
+      .dialog .site-chip.gph { color: var(--gph-on); }
+      .dialog .site-chip.wwh { color: var(--wwh-on); }
       .dialog .site-chip.answ { color: var(--answ-on); }
       .dialog .site-chip.pts { color: var(--pts-on); }
       .dialog .site-chip.uh { color: var(--uh-on); }
@@ -1020,6 +1047,8 @@
       .card.action.site-rpa { border-left: 6px solid var(--rpa-chip); padding-left: 8px; }
       .card.action.site-wm { border-left: 6px solid var(--wm-chip); padding-left: 8px; }
       .card.action.site-wmc { border-left: 6px solid var(--wmc-chip); padding-left: 8px; }
+      .card.action.site-gph { border-left: 6px solid var(--gph-chip); padding-left: 8px; }
+      .card.action.site-wwh { border-left: 6px solid var(--wwh-chip); padding-left: 8px; }
       .card.action.site-answ { border-left: 6px solid var(--answ-chip); padding-left: 8px; }
       .card.action.site-pts { border-left: 6px solid var(--pts-chip); padding-left: 8px; }
       .card.action.site-uh { border-left: 6px solid var(--uh-chip); padding-left: 8px; }
@@ -1099,6 +1128,8 @@
       .card.done-card.site-rpa { --done-colour: var(--rpa-chip); --done-on: var(--rpa-on); padding-left: 6px; }
       .card.done-card.site-wm { --done-colour: var(--wm-chip); --done-on: var(--wm-on); padding-left: 6px; }
       .card.done-card.site-wmc { --done-colour: var(--wmc-chip); --done-on: var(--wmc-on); padding-left: 6px; }
+      .card.done-card.site-gph { --done-colour: var(--gph-chip); --done-on: var(--gph-on); padding-left: 6px; }
+      .card.done-card.site-wwh { --done-colour: var(--wwh-chip); --done-on: var(--wwh-on); padding-left: 6px; }
       .card.done-card.site-answ { --done-colour: var(--answ-chip); --done-on: var(--answ-on); padding-left: 6px; }
       .card.done-card.site-pts { --done-colour: var(--pts-chip); --done-on: var(--pts-on); padding-left: 6px; }
       .card.done-card.site-uh { --done-colour: var(--uh-chip); --done-on: var(--uh-on); padding-left: 6px; }
@@ -1188,6 +1219,8 @@
       .dialog.site-rpa { border-top: 4px solid var(--rpa); }
       .dialog.site-wm { border-top: 4px solid var(--wm); }
       .dialog.site-wmc { border-top: 4px solid var(--wmc); }
+      .dialog.site-gph { border-top: 4px solid var(--gph); }
+      .dialog.site-wwh { border-top: 4px solid var(--wwh); }
       .dialog.site-answ { border-top: 4px solid var(--answ); }
       .dialog.site-pts { border-top: 4px solid var(--pts); }
       .dialog.site-uh { border-top: 4px solid var(--uh); }
@@ -1342,6 +1375,8 @@
       .help-site-row .site-chip.rpa { color: var(--rpa-on); }
       .help-site-row .site-chip.wm { color: var(--wm-on); }
       .help-site-row .site-chip.wmc { color: var(--wmc-on); }
+      .help-site-row .site-chip.gph { color: var(--gph-on); }
+      .help-site-row .site-chip.wwh { color: var(--wwh-on); }
       .help-site-row .site-chip.answ { color: var(--answ-on); }
       .help-site-row .site-chip.pts { color: var(--pts-on); }
       .help-site-row .site-chip.uh { color: var(--uh-on); }
@@ -1717,7 +1752,8 @@
          (GDH / Gosford) teal-green hospital, Wyong (WYG / WDH / Wyong)
          blue hospital, Royal North Shore (RNSH) slate, John
          Hunter (JHH) green, Royal Prince Alfred (RPA) indigo,
-         Westmead (WM) brown, Westmead Children's (WMC) pink —
+         Westmead (WM) brown, Westmead Children's (WMC) pink,
+         Gosford Private (GPH) gold, Woy Woy (WWH) magenta —
          all hospital glyphs with white text — Ambulance
          (ANSW / Ambulance) red
          ambulance, Patient Transport Service (PTS / Patient
@@ -1743,9 +1779,12 @@
          defaults below are the light-mode colours the
          Settings swatches start from. */
       var CATEGORIES = [
+        /* Gosford (GDH) must not claim Gosford Private (GPH):
+           its pattern refuses "Gosford" when "Private"
+           follows, so "Gosford Private Hospital" is GPH. */
         { key: "gosford", chip: "GDH \u00b7 Gosford", name: "Gosford", code: "GDH", glyph: "hospital",
           words: "GDH or Gosford", meta: "Gosford (GDH)",
-          pattern: /\b(gdh|gosford)\b/i, defaultColour: "#0d9488" },
+          pattern: /\bgdh\b|\bgosford\b(?!\s+private\b)/i, defaultColour: "#0d9488" },
         { key: "wyong", chip: "WYG \u00b7 Wyong", name: "Wyong", code: "WYG", glyph: "hospital",
           words: "WYG, WDH or Wyong", meta: "Wyong (WYG)",
           pattern: /\b(wyg|wdh|wyong)\b/i, defaultColour: "#2563eb" },
@@ -1768,6 +1807,12 @@
         { key: "wmc", chip: "WMC \u00b7 Westmead Children's", name: "Westmead Children's Hospital", code: "WMC", glyph: "hospital",
           words: "WMC or Westmead Children's", meta: "Westmead Children's Hospital (WMC)",
           pattern: /\bwmc\b|\bwestmead(?:'s)?\s+(?:children'?s|childrens)(?:\s+hospital)?\b/i, defaultColour: "#be185d" },
+        { key: "gph", chip: "GPH \u00b7 Gosford Private", name: "Gosford Private Hospital", code: "GPH", glyph: "hospital",
+          words: "GPH or Gosford Private", meta: "Gosford Private Hospital (GPH)",
+          pattern: /\bgph\b|\bgosford\s+private(?:\s+hospital)?\b/i, defaultColour: "#a16207" },
+        { key: "wwh", chip: "WWH \u00b7 Woy Woy", name: "Woy Woy Hospital", code: "WWH", glyph: "hospital",
+          words: "WWH or Woy Woy", meta: "Woy Woy Hospital (WWH)",
+          pattern: /\bwwh\b|\bwoy\s+woy(?:\s+hospital)?\b/i, defaultColour: "#a21caf" },
         { key: "answ", chip: "ANSW \u00b7 Ambulance", name: "Ambulance", code: "ANSW", glyph: "ambulance",
           words: "ANSW or Ambulance", meta: "Ambulance (ANSW)",
           pattern: /\b(answ|ambulances?)\b/i, defaultColour: "#dc2626" },
@@ -1846,7 +1891,7 @@
          Uber or ANSW job — the place or places it runs between,
          for the strip (or route strips) at the bottom of its
          icon. Places are the hospitals (Gosford, Wyong,
-         RNSH, JHH, RPA, WM, WMC) and HOME.
+         RNSH, JHH, RPA, WM, WMC, GPH, WWH) and HOME.
          The first job category mentioned (title, then
          information) wins the icon; HOME never wins it, it is
          a place only. The strips work off the first triggers
@@ -1884,7 +1929,7 @@
         var isPlace = function (key) {
           return key === "gosford" || key === "wyong" || key === "rnsh" ||
             key === "jhh" || key === "rpa" || key === "wm" || key === "wmc" ||
-            key === "home";
+            key === "gph" || key === "wwh" || key === "home";
         };
         var site = carriesStrip && isPlace(second) ? second : null;
         var destination = site && isPlace(third) && third !== site ? third : null;
@@ -3478,7 +3523,7 @@
               '<button type="button" id="settings-time-12" data-time-format="12" aria-pressed="' + String(timeFormat === "12") + '">12-hour</button>' +
               '<button type="button" id="settings-time-24" data-time-format="24" aria-pressed="' + String(timeFormat === "24") + '">24-hour</button>' +
             '</div></div>' +
-            '<div class="setting-row"><div class="setting-copy"><strong>Reminder colours</strong><span>Reminders get the icon and colour of whichever of these words comes first in the title or information. When PTS, Uber or ANSW comes first and a hospital (GDH, WYG, RNSH, JHH, RPA, WM, WMC) or HOME second, the icon also gets that place as a strip across its bottom in its full colour below, with white text \u2014 HOME is black with white writing. Add a second place (PTS WYG to GDH, PTS GDH to RNSH, PTS GDH to HOME) and both places stack on the icon with a mini arrow pointing down from the first to the second, each keeping its colour. Tap a colour to change it \u2014 your choices are remembered.</span></div>' +
+            '<div class="setting-row"><div class="setting-copy"><strong>Reminder colours</strong><span>Reminders get the icon and colour of whichever of these words comes first in the title or information. When PTS, Uber or ANSW comes first and a hospital (GDH, WYG, RNSH, JHH, RPA, WM, WMC, GPH, WWH) or HOME second, the icon also gets that place as a strip across its bottom in its full colour below, with white text \u2014 HOME is black with white writing. Add a second place (PTS WYG to GDH, PTS GDH to RNSH, PTS GDH to GPH, PTS GDH to HOME) and both places stack on the icon with a mini arrow pointing down from the first to the second, each keeping its colour. Tap a colour to change it \u2014 your choices are remembered.</span></div>' +
             '<div class="colour-controls"><div class="colour-grid">' + colourItems + '</div>' +
               '<div class="colour-reset-row"><button type="button" class="btn-ghost" id="colours-reset"' +
               (coloursCustomised ? "" : " disabled") + '>Reset colours</button></div>' +
@@ -3591,12 +3636,14 @@
                 '<span>' + categoryChipHtml("rpa") + '</span>' +
                 '<span>' + categoryChipHtml("wm") + '</span>' +
                 '<span>' + categoryChipHtml("wmc") + '</span>' +
+                '<span>' + categoryChipHtml("gph") + '</span>' +
+                '<span>' + categoryChipHtml("wwh") + '</span>' +
                 '<span>' + categoryChipHtml("answ") + '</span>' +
                 '<span>' + categoryChipHtml("pts") + '</span>' +
                 '<span>' + categoryChipHtml("uh") + '</span>' +
                 '<span>' + categoryChipHtml("home") + '</span>' +
               '</div>' +
-              '<p>Write GDH, Gosford, WYG, WDH, Wyong, RNSH, Royal North Shore, JHH, John Hunter, RPA, Royal Prince Alfred, WM, Westmead, WMC, Westmead Children\u2019s, ANSW, Ambulance, PTS, Patient Transport Service, UH, Uber or Uber Health in the title or information and the reminder gets that icon and colour \u2014 whichever comes first wins. When PTS, Uber or ANSW is the first trigger and a hospital (GDH, WYG, RNSH, JHH, RPA, WM or WMC) or HOME is the second, the icon also gets a little strip across its bottom reading that code, in that place\u2019s full colour with white text \u2014 HOME in black with white writing.</p>' +
+              '<p>Write GDH, Gosford, WYG, WDH, Wyong, RNSH, Royal North Shore, JHH, John Hunter, RPA, Royal Prince Alfred, WM, Westmead, WMC, Westmead Children\u2019s, GPH, Gosford Private, WWH, Woy Woy, ANSW, Ambulance, PTS, Patient Transport Service, UH, Uber or Uber Health in the title or information and the reminder gets that icon and colour \u2014 whichever comes first wins. When PTS, Uber or ANSW is the first trigger and a hospital (GDH, WYG, RNSH, JHH, RPA, WM, WMC, GPH or WWH) or HOME is the second, the icon also gets a little strip across its bottom reading that code, in that place\u2019s full colour with white text \u2014 HOME in black with white writing.</p>' +
               '<p>Add a second place and the icon shows the route: both places stack under the vehicle with a mini arrow pointing down from the first to the second, each keeping its own colour. Writing them the other way round swaps the strips. Change any of the colours, HOME included, in Settings.</p>' +
               '<div class="help-route-examples">' +
                 '<span class="help-route-example">' + categoryIconHtml("pts", false, "wyong", "gosford") + 'PTS WYG to GDH</span>' +
@@ -3607,6 +3654,8 @@
                 '<span class="help-route-example">' + categoryIconHtml("pts", false, "gosford", "rnsh") + 'PTS GDH to RNSH</span>' +
                 '<span class="help-route-example">' + categoryIconHtml("answ", false, "jhh", "rpa") + 'ANSW JHH to RPA</span>' +
                 '<span class="help-route-example">' + categoryIconHtml("uh", false, "wm", "wmc") + 'Uber WM to WMC</span>' +
+                '<span class="help-route-example">' + categoryIconHtml("pts", false, "gosford", "gph") + 'PTS GDH to GPH</span>' +
+                '<span class="help-route-example">' + categoryIconHtml("answ", false, "wwh", "gosford") + 'ANSW WWH to GDH</span>' +
               '</div>' +
             '</div>' +
             '<div class="dialog-actions"><button type="button" class="btn-accent save-btn" id="help-done">Got it</button></div>' +

@@ -181,6 +181,12 @@
         --uh-tint: #f8f5fe;
         --uh-chip: #7c3aed;
         --uh-on: #ffffff;
+        /* HOME place strip: black with white writing in both
+           modes, changeable in Settings like the others. */
+        --home: #000000;
+        --home-tint: #f2f2f2;
+        --home-chip: #000000;
+        --home-on: #ffffff;
         /* AM/PM toggle beside the time pill: the selected side is
            fully filled purple with white text in both modes; the
            unselected side is a clear light grey with dark text, so
@@ -238,6 +244,10 @@
           --uh-tint: #221c30;
           --uh-chip: #6d28d9;
           --uh-on: #ffffff;
+          --home: #000000;
+          --home-tint: #1c1c1c;
+          --home-chip: #000000;
+          --home-on: #ffffff;
           /* AM/PM toggle in dark mode: selected stays the same
              filled purple with white text; the unselected side is
              a clear mid grey with dark text, plainly the
@@ -728,6 +738,7 @@
       .card.site-answ { background: var(--answ-tint); border-color: color-mix(in srgb, var(--answ) 18%, var(--border)); border-left: 6px solid var(--answ-chip); padding-left: 8px; }
       .card.site-pts { background: var(--pts-tint); border-color: color-mix(in srgb, var(--pts) 18%, var(--border)); border-left: 6px solid var(--pts-chip); padding-left: 8px; }
       .card.site-uh { background: var(--uh-tint); border-color: color-mix(in srgb, var(--uh) 18%, var(--border)); border-left: 6px solid var(--uh-chip); padding-left: 8px; }
+      .card.site-home { background: var(--home-tint); border-color: color-mix(in srgb, var(--home) 18%, var(--border)); border-left: 6px solid var(--home-chip); padding-left: 8px; }
       .card-top { display: flex; align-items: flex-start; gap: 12px; }
       .card-body { min-width: 0; flex: 1; }
       /* Dividing line between the category icon and the
@@ -747,6 +758,11 @@
       .card-top:has(> .cat-icon.has-site-strip) .card-body,
       .action-top:has(> .cat-icon.has-site-strip) .body { min-height: 64px; }
       .card.done-card .card-top:has(> .cat-icon.has-site-strip) .card-body { min-height: 50px; }
+      /* A route icon (two place strips with a mini arrow between
+         them, below) is taller again, so the line matches it. */
+      .card-top:has(> .cat-icon.has-route-strip) .card-body,
+      .action-top:has(> .cat-icon.has-route-strip) .body { min-height: 82px; }
+      .card.done-card .card-top:has(> .cat-icon.has-route-strip) .card-body { min-height: 66px; }
       .card h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
       .card .note { margin: 1px 0 0; font-size: 14px; line-height: 1.3; color: var(--dim); white-space: pre-wrap; overflow-wrap: anywhere; }
       .card .due { margin: 3px 0 0; font-size: 12px; color: var(--dim); }
@@ -772,6 +788,7 @@
       .cat-icon.answ { --icon-base: var(--answ-chip); --icon-on: var(--answ-on); }
       .cat-icon.pts { --icon-base: var(--pts-chip); --icon-on: var(--pts-on); }
       .cat-icon.uh { --icon-base: var(--uh-chip); --icon-on: var(--uh-on); }
+      .cat-icon.home { --icon-base: var(--home-chip); --icon-on: var(--home-on); }
       .cat-icon svg { width: 40px; height: 25px; display: block; }
       .cat-icon .glyph { fill: var(--icon-on); }
       .cat-icon .cut { fill: var(--icon-base); }
@@ -813,9 +830,69 @@
       }
       .cat-icon .cat-site-strip.gosford { --strip-base: var(--gosford-chip); --strip-on: var(--gosford-on); }
       .cat-icon .cat-site-strip.wyong { --strip-base: var(--wyong-chip); --strip-on: var(--wyong-on); }
+      .cat-icon .cat-site-strip.home { --strip-base: var(--home-chip); --strip-on: var(--home-on); letter-spacing: 0.02em; }
       .cat-icon.cat-icon-sm.has-site-strip { height: 50px; padding-top: 4px; }
       .cat-icon.cat-icon-sm.has-site-strip svg { width: 29px; height: 18px; }
       .cat-icon.cat-icon-sm .cat-site-strip { height: 15px; font-size: 9px; }
+      /* A route job — "PTS WYG to GDH", "ANSW GDH to HOME" —
+         keeps the vehicle icon on top and stacks the two
+         places under it, each strip in its own full colour
+         with white text (HOME black with white writing),
+         joined by just a white arrow pointing down in the
+         middle between the two strips — no circle around
+         it, so the arrow sits only in the two coloured
+         boxes, half in the top one and half in the bottom
+         one. Writing the places the other way round
+         ("PTS GDH to WYG") simply swaps the strips. The
+         badge grows taller to fit both strips, and each
+         code is pushed to its strip's outer edge (top code
+         up, bottom code down) so the centred arrow has a
+         clear gap between the letters and covers none. */
+      .cat-icon.has-route-strip {
+        height: 82px; justify-content: flex-start; padding-top: 5px; gap: 0;
+      }
+      .cat-icon.has-route-strip > svg { width: 36px; height: 23px; }
+      .cat-icon .cat-route {
+        margin-top: auto; align-self: stretch; position: relative;
+        display: flex; flex-direction: column;
+      }
+      .cat-icon .cat-route .cat-site-strip {
+        margin-top: 0; height: 20px;
+      }
+      .cat-icon .cat-route .cat-site-strip:first-child {
+        align-items: flex-start; padding-top: 2px;
+      }
+      .cat-icon .cat-route .cat-site-strip:nth-child(2) {
+        align-items: flex-end; padding-bottom: 2px;
+      }
+      .cat-icon .cat-route-arrow {
+        position: absolute; left: 50%; top: 50%;
+        transform: translate(-50%, -50%);
+        width: 14px; height: 14px; color: #ffffff;
+        display: flex; align-items: center; justify-content: center;
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+      }
+      .cat-icon .cat-route-arrow svg { width: 14px; height: 14px; display: block; }
+      .cat-icon .cat-route-arrow path {
+        fill: none; stroke: currentColor; stroke-width: 2.4;
+        stroke-linecap: round; stroke-linejoin: round;
+      }
+      .cat-icon.cat-icon-sm.has-route-strip { height: 66px; padding-top: 4px; }
+      .cat-icon.cat-icon-sm.has-route-strip > svg { width: 28px; height: 18px; }
+      .cat-icon.cat-icon-sm .cat-route .cat-site-strip { height: 17px; }
+      .cat-icon.cat-icon-sm .cat-route .cat-site-strip:first-child { padding-top: 1px; }
+      .cat-icon.cat-icon-sm .cat-route .cat-site-strip:nth-child(2) { padding-bottom: 1px; }
+      .cat-icon.cat-icon-sm .cat-route-arrow { width: 11px; height: 11px; }
+      .cat-icon.cat-icon-sm .cat-route-arrow svg { width: 11px; height: 11px; }
+      /* Route examples in Help, so the look can be seen
+         without setting a job first. */
+      .help-route-examples {
+        margin-top: 10px; display: flex; flex-wrap: wrap; gap: 14px 18px;
+      }
+      .help-route-example {
+        display: flex; flex-direction: column; align-items: center; gap: 5px;
+        font-size: 12px; font-weight: 700; color: var(--dim); text-align: center;
+      }
       .site-chip {
         display: inline-flex; align-items: center; border-radius: 999px;
         padding: 2px 8px; font-size: 12px; font-weight: 700; color: #ffffff;
@@ -825,6 +902,7 @@
       .site-chip.answ { background: var(--answ-chip); color: var(--answ-on); }
       .site-chip.pts { background: var(--pts-chip); color: var(--pts-on); }
       .site-chip.uh { background: var(--uh-chip); color: var(--uh-on); }
+      .site-chip.home { background: var(--home-chip); color: var(--home-on); }
       /* The category label pill now only appears where the full
          name is spelled out — the detail pop-up, Settings and
          Help; the reminder tiles themselves carry the icon tile
@@ -836,6 +914,7 @@
       .dialog .site-chip.answ { color: var(--answ-on); }
       .dialog .site-chip.pts { color: var(--pts-on); }
       .dialog .site-chip.uh { color: var(--uh-on); }
+      .dialog .site-chip.home { color: var(--home-on); }
       /* The countdown / edit / Done / delete row runs the full
          inner width of the tile: the countdown aligns with the
          icon and information above, and the edit / Done / delete
@@ -878,6 +957,7 @@
       .card.action.site-answ { border-left: 6px solid var(--answ-chip); padding-left: 8px; }
       .card.action.site-pts { border-left: 6px solid var(--pts-chip); padding-left: 8px; }
       .card.action.site-uh { border-left: 6px solid var(--uh-chip); padding-left: 8px; }
+      .card.action.site-home { border-left: 6px solid var(--home-chip); padding-left: 8px; }
       .action-top { display: flex; align-items: flex-start; gap: 12px; }
       .action-top label.tick { display: flex; align-items: center; padding: 4px; cursor: pointer; flex-shrink: 0; }
       .action-top input[type="checkbox"] { width: 24px; height: 24px; cursor: pointer; accent-color: var(--alarm); }
@@ -1184,6 +1264,7 @@
       .help-site-row .site-chip.answ { color: var(--answ-on); }
       .help-site-row .site-chip.pts { color: var(--pts-on); }
       .help-site-row .site-chip.uh { color: var(--uh-on); }
+      .help-site-row .site-chip.home { color: var(--home-on); }
       .help-sites p { margin: 8px 0 0; color: var(--dim); }
 
     </style>
@@ -1559,15 +1640,23 @@
          Uber / Uber Health) purple car. Whichever is mentioned
          first — in the title, then the information — wins.
          When the first two triggers mentioned are a PTS,
-         Uber or ANSW job followed by Gosford or Wyong, the
-         hospital also shows as a little GDH/WYG strip across
-         the bottom of that icon, in the hospital's full
-         colour with white text (see detectCategoryInfo and
-         the .cat-site-strip CSS), so "PTS from GDH" gets the
-         orange bus with a solid teal GDH strip, while
-         "GDH PTS" is a Gosford job as before. Each colour can be
-         changed in Settings; the defaults below are the
-         light-mode colours the Settings swatches start from. */
+         Uber or ANSW job followed by a place — Gosford,
+         Wyong or HOME — that place also shows as a little
+         strip across the bottom of that icon, in the place's
+         full colour with white text (HOME black with white
+         writing), so "PTS from GDH" gets the orange bus with
+         a solid teal GDH strip and "PTS HOME" a black HOME
+         strip. When a second place follows ("PTS WYG to
+         GDH", "ANSW GDH to HOME"), both places stack under
+         the vehicle icon with a mini arrow pointing down
+         from the first to the second, each keeping its own
+         colour; writing them the other way round swaps the
+         strips. "GDH PTS" is a Gosford job as before, and
+         HOME on its own is not a category — it only ever
+         rides on a PTS, Uber or ANSW icon. Each colour,
+         HOME included, can be changed in Settings; the
+         defaults below are the light-mode colours the
+         Settings swatches start from. */
       var CATEGORIES = [
         { key: "gosford", chip: "GDH \u00b7 Gosford", name: "Gosford", code: "GDH", glyph: "hospital",
           words: "GDH or Gosford", meta: "Gosford (GDH)",
@@ -1583,7 +1672,16 @@
           pattern: /\b(pts|patient\s+transport\s+service)\b/i, defaultColour: "#ea580c" },
         { key: "uh", chip: "UH \u00b7 Uber Health", name: "Uber Health", code: "UH", glyph: "car",
           words: "UH, Uber or Uber Health", meta: "Uber Health (UH)",
-          pattern: /\b(uh|uber(?:\s*health)?)\b/i, defaultColour: "#7c3aed" }
+          pattern: /\b(uh|uber(?:\s*health)?)\b/i, defaultColour: "#7c3aed" },
+        /* HOME is a place, not a job category of its own: it
+           never wins the icon by coming first, it only shows
+           as a strip (or half of a route) on a PTS, Uber or
+           ANSW icon. It still sits in this list so Settings
+           gives it a colour row like the others — black with
+           white writing by default, remembered when changed. */
+        { key: "home", chip: "HOME", name: "Home", code: "HOME", glyph: "house",
+          words: "HOME, after PTS, ANSW or Uber (e.g. PTS GDH to HOME)", meta: "Home",
+          pattern: /\bhome\b/i, defaultColour: "#000000", placeOnly: true }
       ];
       /* White glyphs for the icon tiles, drawn on a 64x40 grid:
          .glyph is the white silhouette, .cut the details knocked
@@ -1629,7 +1727,10 @@
           '<path class="cut" d="M20.5 11.5h23l3 8h-29z"/>' +
           '<ellipse class="cut" cx="16" cy="25.5" rx="4" ry="2.6"/>' +
           '<ellipse class="cut" cx="48" cy="25.5" rx="4" ry="2.6"/>' +
-          '<text class="cut" x="32" y="33.5" text-anchor="middle" font-size="11" font-weight="800">U</text></svg>'
+          '<text class="cut" x="32" y="33.5" text-anchor="middle" font-size="11" font-weight="800">U</text></svg>',
+        house:
+          '<svg viewBox="0 0 64 40" aria-hidden="true" focusable="false">' +
+          '<path class="glyph" d="M32 3 58 24h-7v13H39V27H25v10H13V24H6z"/></svg>'
       };
       function categoryByKey(key) {
         for (var i = 0; i < CATEGORIES.length; i++) {
@@ -1638,20 +1739,27 @@
         return null;
       }
       /* Which category a reminder belongs to, plus — for a PTS,
-         Uber or ANSW job from Gosford or Wyong — which hospital it
-         is from, for the strip at the bottom of its icon.
-         The first category mentioned (title, then information)
-         wins the icon. The strip works off the first two
-         triggers mentioned: if the first is PTS, UH/Uber or
-         ANSW/Ambulance and the second is GDH/Gosford or
-         WYG/WDH/Wyong, that hospital is the strip — "PTS from
-         GDH", "UH WYG", "Uber, WDH" and "ANSW GDH" all pair
-         up. Any other order keeps the
-         usual first-mention icon with no strip: "GDH PTS" is
-         a Gosford job, and a hospital mentioned only after
-         some other second trigger ("PTS ANSW GDH") gets no
-         strip. Each category counts once, at its first
-         mention, so repeating a trigger changes nothing. */
+         Uber or ANSW job — the place or places it runs between,
+         for the strip (or route strips) at the bottom of its
+         icon. Places are Gosford, Wyong and HOME.
+         The first job category mentioned (title, then
+         information) wins the icon; HOME never wins it, it is
+         a place only. The strips work off the first triggers
+         mentioned, in order: if the first is PTS, UH/Uber or
+         ANSW/Ambulance and the second is a place, that place
+         is the strip — "PTS from GDH", "UH WYG", "Uber, WDH",
+         "ANSW GDH" and "PTS HOME" all pair up. If a different
+         place follows as the third trigger, the job is a
+         route between the two: "PTS WYG to GDH" stacks WYG
+         over GDH with a mini arrow down, "PTS GDH to WYG"
+         stacks them the other way, and "PTS GDH to HOME"
+         ends in the black HOME strip. Any other order keeps
+         the usual first-mention icon with no strip: "GDH PTS"
+         is a Gosford job, "HOME" on its own is no category,
+         and a place mentioned only after some other second
+         trigger ("PTS ANSW GDH") gets no strip. Each category
+         counts once, at its first mention, so repeating a
+         trigger changes nothing. */
       function detectCategoryInfo(title, note) {
         var haystack = title + " " + (note || "");
         var mentioned = [];
@@ -1660,12 +1768,20 @@
           if (at !== -1) mentioned.push({ key: cat.key, at: at });
         });
         mentioned.sort(function (a, b) { return a.at - b.at; });
-        if (!mentioned.length) return { key: null, site: null };
+        /* HOME is place-only: drop it from the race for the
+           icon itself, but keep its position for the strips. */
+        var jobMentioned = mentioned.filter(function (m) { return m.key !== "home"; });
+        if (!jobMentioned.length) return { key: null, site: null, destination: null };
         var first = mentioned[0].key;
         var second = mentioned.length > 1 ? mentioned[1].key : null;
+        var third = mentioned.length > 2 ? mentioned[2].key : null;
         var carriesStrip = first === "pts" || first === "uh" || first === "answ";
-        var isHospital = second === "gosford" || second === "wyong";
-        return { key: first, site: carriesStrip && isHospital ? second : null };
+        var isPlace = function (key) {
+          return key === "gosford" || key === "wyong" || key === "home";
+        };
+        var site = carriesStrip && isPlace(second) ? second : null;
+        var destination = site && isPlace(third) && third !== site ? third : null;
+        return { key: jobMentioned[0].key, site: site, destination: destination };
       }
       function detectCategory(title, note) {
         return detectCategoryInfo(title, note).key;
@@ -1678,24 +1794,39 @@
       /* The icon badge on a reminder tile: glyph over the code
          (GDH / WYG / ANSW / PTS / UH), labelled with the full
          category name for screen readers. Completed tiles get
-         the smaller badge. A PTS/Uber/ANSW job from Gosford
-         or Wyong passes its hospital as siteKey and gains the
-         little GDH/WYG strip across the bottom of the badge,
-         in that hospital's full Settings colour with white
-         text (the .cat-site-strip CSS); the strip always reads GDH
-         or WYG, even when the job says Gosford, Wyong or WDH. */
-      function categoryIconHtml(key, small, siteKey) {
+         the smaller badge. A PTS/Uber/ANSW job from a place
+         passes it as siteKey and gains the little strip across
+         the bottom of the badge, in that place's full Settings
+         colour with white text (the .cat-site-strip CSS) —
+         GDH, WYG or HOME, even when the job says Gosford,
+         Wyong or WDH. A route job also passes its destination
+         as destinationKey: the two place strips stack under
+         the vehicle icon with a mini arrow pointing down from
+         the first place to the second (the .cat-route CSS),
+         each strip keeping its own colour. */
+      function categoryIconHtml(key, small, siteKey, destinationKey) {
         var cat = key && categoryByKey(key);
         if (!cat) return "";
         var site = siteKey && categoryByKey(siteKey);
-        var label = cat.meta + (site ? " from " + site.meta : "");
+        var destination = site && destinationKey && categoryByKey(destinationKey);
+        var label = cat.meta + (site
+          ? (destination ? " from " + site.meta + " to " + destination.meta
+                         : " from " + site.meta)
+          : "");
+        var stripHtml = function (place) {
+          return '<span class="cat-site-strip ' + place.key + '" aria-hidden="true">' +
+            esc(place.code) + "</span>";
+        };
         return '<span class="cat-icon ' + cat.key + (small ? " cat-icon-sm" : "") +
-          (site ? " has-site-strip" : "") +
+          (destination ? " has-route-strip" : site ? " has-site-strip" : "") +
           '" role="img" aria-label="' + esc(label) + '">' +
           CATEGORY_GLYPHS[cat.glyph] +
           '<span class="cat-code" aria-hidden="true">' + esc(cat.code) + "</span>" +
-          (site ? '<span class="cat-site-strip ' + site.key + '" aria-hidden="true">' +
-            esc(site.code) + "</span>" : "") +
+          (destination
+            ? '<span class="cat-route" aria-hidden="true">' + stripHtml(site) + stripHtml(destination) +
+              '<span class="cat-route-arrow"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">' +
+              '<path d="M6 1.5v8M2.8 6.2 6 9.4l3.2-3.2"/></svg></span></span>'
+            : site ? stripHtml(site) : "") +
           "</span>";
       }
       /* Custom category colours (Settings): one picked colour per
@@ -2124,7 +2255,7 @@
         var info = detectCategoryInfo(r.title, r.note);
         var category = info.key;
         return '<article class="card' + (category ? " site-" + category : "") + '" id="reminder-' + r.id + '" data-open="' + r.id + '">' +
-          '<div class="card-top">' + categoryIconHtml(category, false, info.site) +
+          '<div class="card-top">' + categoryIconHtml(category, false, info.site, info.destination) +
             '<div class="card-body">' +
               "<h3>" + reminderTitleHtml(r) + "</h3>" +
               (r.note ? '<p class="note">' + reminderNoteHtml(r) + "</p>" : "") +
@@ -2155,7 +2286,7 @@
             '<label class="tick" title="Mark complete" data-nodbl>' +
               '<input type="checkbox" data-act="complete-check" data-id="' + r.id + '" aria-label="Mark ' + esc(r.title) + ' complete" />' +
             "</label>" +
-            (category ? categoryIconHtml(category, false, info.site)
+            (category ? categoryIconHtml(category, false, info.site, info.destination)
               : '<span class="alarm-icon alarm-pulsing">' + icon("alarmClock", "icon-lg") + "</span>") +
             '<div class="body">' +
               "<h3>" + reminderTitleHtml(r) + "</h3>" +
@@ -2177,7 +2308,7 @@
         var info = detectCategoryInfo(r.title, r.note);
         var category = info.key;
         return '<div class="card done-card' + (category ? " site-" + category : "") + '" data-open="' + r.id + '">' +
-          '<div class="card-top">' + categoryIconHtml(category, true, info.site) +
+          '<div class="card-top">' + categoryIconHtml(category, true, info.site, info.destination) +
             '<div class="card-body">' +
               '<div class="done-head">' +
                 '<p class="title-line"><span class="done-tick" aria-hidden="true">' + icon("check") +
@@ -2754,7 +2885,7 @@
             '<div class="dialog detail-dialog' + (category ? " site-" + category : "") + '" role="dialog" aria-modal="true" aria-label="Reminder details: ' + esc(r.title) + '">' +
               '<div class="dialog-head"><div class="grow">' +
                 "<h2>Reminder details</h2>" +
-                '<div class="dialog-status"><p class="status-text" data-status-line style="color:' + statusColor + '">' + esc(statusLine) + "</p>" + categoryChipHtml(category) + categoryChipHtml(info.site) + "</div>" +
+                '<div class="dialog-status"><p class="status-text" data-status-line style="color:' + statusColor + '">' + esc(statusLine) + "</p>" + categoryChipHtml(category) + categoryChipHtml(info.site) + (info.destination ? '<span aria-hidden="true">\u2192</span>' + categoryChipHtml(info.destination) : "") + "</div>" +
               "</div>" +
               '<button type="button" class="mini-btn" id="detail-close" aria-label="Close details">' + icon("x") + "</button></div>" +
               '<span class="field-label" id="detail-title-label">Title</span>' +
@@ -2813,7 +2944,7 @@
                 '<div class="row"><dt>Due</dt><dd>' + esc(formatStamp(r.dueAt)) + "</dd></div>" +
                 '<div class="row"><dt>Set</dt><dd>' + esc(formatStamp(r.createdAt)) + "</dd></div>" +
                 '<div class="row"><dt>Snoozed</dt><dd>' + r.snoozeCount + "×</dd></div>" +
-                '<div class="row"><dt>Category</dt><dd>' + (category ? esc(categoryByKey(category).meta + (info.site ? " from " + categoryByKey(info.site).meta : "")) : "\u2014") + "</dd></div>" +
+                '<div class="row"><dt>Category</dt><dd>' + (category ? esc(categoryByKey(category).meta + (info.site ? " from " + categoryByKey(info.site).meta + (info.destination ? " to " + categoryByKey(info.destination).meta : "") : "")) : "\u2014") + "</dd></div>" +
                 (!pending && r.completedAt ? '<div class="row"><dt>Completed</dt><dd>' + esc(formatStamp(r.completedAt)) + "</dd></div>" : "") +
               "</dl>" +
               '<p class="form-error" id="detail-error" role="alert" hidden></p>' +
@@ -3240,7 +3371,7 @@
               '<button type="button" id="settings-time-12" data-time-format="12" aria-pressed="' + String(timeFormat === "12") + '">12-hour</button>' +
               '<button type="button" id="settings-time-24" data-time-format="24" aria-pressed="' + String(timeFormat === "24") + '">24-hour</button>' +
             '</div></div>' +
-            '<div class="setting-row"><div class="setting-copy"><strong>Reminder colours</strong><span>Reminders get the icon and colour of whichever of these words comes first in the title or information. When PTS, Uber or ANSW comes first and GDH or WYG second, the icon also gets a GDH or WYG strip across its bottom in that hospital\u2019s full colour below, with white text. Tap a colour to change it \u2014 your choices are remembered.</span></div>' +
+            '<div class="setting-row"><div class="setting-copy"><strong>Reminder colours</strong><span>Reminders get the icon and colour of whichever of these words comes first in the title or information. When PTS, Uber or ANSW comes first and GDH, WYG or HOME second, the icon also gets that place as a strip across its bottom in its full colour below, with white text \u2014 HOME is black with white writing. Add a second place (PTS WYG to GDH, PTS GDH to HOME) and both places stack on the icon with a mini arrow pointing down from the first to the second, each keeping its colour. Tap a colour to change it \u2014 your choices are remembered.</span></div>' +
             '<div class="colour-controls"><div class="colour-grid">' + colourItems + '</div>' +
               '<div class="colour-reset-row"><button type="button" class="btn-ghost" id="colours-reset"' +
               (coloursCustomised ? "" : " disabled") + '>Reset colours</button></div>' +
@@ -3351,8 +3482,17 @@
                 '<span>' + categoryChipHtml("answ") + '</span>' +
                 '<span>' + categoryChipHtml("pts") + '</span>' +
                 '<span>' + categoryChipHtml("uh") + '</span>' +
+                '<span>' + categoryChipHtml("home") + '</span>' +
               '</div>' +
-              '<p>Write GDH, Gosford, WYG, WDH, Wyong, ANSW, Ambulance, PTS, Patient Transport Service, UH, Uber or Uber Health in the title or information and the reminder gets that icon and colour \u2014 whichever comes first wins. When PTS, Uber or ANSW is the first trigger and GDH/Gosford or WYG/WDH/Wyong is the second, the icon also gets a little strip across its bottom reading GDH or WYG, in that hospital\u2019s full colour with white text. Change any of the colours in Settings.</p>' +
+              '<p>Write GDH, Gosford, WYG, WDH, Wyong, ANSW, Ambulance, PTS, Patient Transport Service, UH, Uber or Uber Health in the title or information and the reminder gets that icon and colour \u2014 whichever comes first wins. When PTS, Uber or ANSW is the first trigger and GDH/Gosford, WYG/WDH/Wyong or HOME is the second, the icon also gets a little strip across its bottom reading GDH, WYG or HOME, in that place\u2019s full colour with white text \u2014 HOME in black with white writing.</p>' +
+              '<p>Add a second place and the icon shows the route: both places stack under the vehicle with a mini arrow pointing down from the first to the second, each keeping its own colour. Writing them the other way round swaps the strips. Change any of the colours, HOME included, in Settings.</p>' +
+              '<div class="help-route-examples">' +
+                '<span class="help-route-example">' + categoryIconHtml("pts", false, "wyong", "gosford") + 'PTS WYG to GDH</span>' +
+                '<span class="help-route-example">' + categoryIconHtml("pts", false, "gosford", "wyong") + 'PTS GDH to WYG</span>' +
+                '<span class="help-route-example">' + categoryIconHtml("answ", false, "gosford", "home") + 'ANSW GDH to HOME</span>' +
+                '<span class="help-route-example">' + categoryIconHtml("uh", false, "home", "wyong") + 'Uber HOME to WYG</span>' +
+                '<span class="help-route-example">' + categoryIconHtml("pts", false, "home") + 'PTS HOME</span>' +
+              '</div>' +
             '</div>' +
             '<div class="dialog-actions"><button type="button" class="btn-accent save-btn" id="help-done">Got it</button></div>' +
           '</div></div>';

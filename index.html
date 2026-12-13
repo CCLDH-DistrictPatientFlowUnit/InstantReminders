@@ -903,9 +903,10 @@
          one. Writing the places the other way round
          ("PTS GDH to WYG") simply swaps the strips. The
          badge grows taller to fit both strips, and each
-         code is pushed to its strip's outer edge (top code
-         up, bottom code down) so the centred arrow has a
-         clear gap between the letters and covers none. */
+         code sits centred in its own strip — the top code
+         down towards the arrow, the bottom code up towards
+         it — with the arrow kept small enough to clear the
+         letters on both sides. */
       .cat-icon.has-route-strip {
         height: 82px; justify-content: flex-start; padding-top: 5px; gap: 0;
       }
@@ -917,20 +918,14 @@
       .cat-icon .cat-route .cat-site-strip {
         margin-top: 0; height: 20px;
       }
-      .cat-icon .cat-route .cat-site-strip:first-child {
-        align-items: flex-start; padding-top: 2px;
-      }
-      .cat-icon .cat-route .cat-site-strip:nth-child(2) {
-        align-items: flex-end; padding-bottom: 2px;
-      }
       .cat-icon .cat-route-arrow {
         position: absolute; left: 50%; top: 50%;
         transform: translate(-50%, -50%);
-        width: 14px; height: 14px; color: #ffffff;
+        width: 12px; height: 12px; color: #ffffff;
         display: flex; align-items: center; justify-content: center;
         filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
       }
-      .cat-icon .cat-route-arrow svg { width: 14px; height: 14px; display: block; }
+      .cat-icon .cat-route-arrow svg { width: 12px; height: 12px; display: block; }
       .cat-icon .cat-route-arrow path {
         fill: none; stroke: currentColor; stroke-width: 2.4;
         stroke-linecap: round; stroke-linejoin: round;
@@ -938,10 +933,8 @@
       .cat-icon.cat-icon-sm.has-route-strip { height: 66px; padding-top: 4px; }
       .cat-icon.cat-icon-sm.has-route-strip > svg { width: 28px; height: 18px; }
       .cat-icon.cat-icon-sm .cat-route .cat-site-strip { height: 17px; }
-      .cat-icon.cat-icon-sm .cat-route .cat-site-strip:first-child { padding-top: 1px; }
-      .cat-icon.cat-icon-sm .cat-route .cat-site-strip:nth-child(2) { padding-bottom: 1px; }
-      .cat-icon.cat-icon-sm .cat-route-arrow { width: 11px; height: 11px; }
-      .cat-icon.cat-icon-sm .cat-route-arrow svg { width: 11px; height: 11px; }
+      .cat-icon.cat-icon-sm .cat-route-arrow { width: 10px; height: 10px; }
+      .cat-icon.cat-icon-sm .cat-route-arrow svg { width: 10px; height: 10px; }
       /* Route examples in Help, so the look can be seen
          without setting a job first. */
       .help-route-examples {
